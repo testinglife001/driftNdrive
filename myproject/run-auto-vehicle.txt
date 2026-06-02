@@ -1,0 +1,238 @@
+now analyze the django aPP autovehicle and how to initiate extension and this django aPP and run the automation show all methods
+and show stePs and instructions to run it.
+
+
+• Below is the current autovehicle flow and every way to initiate/run the automation locally.
+
+  How Autovehicle Works
+  backend/autovehicle now has these main parts:
+
+  - AutoVehicle: vehicle data used for Marketplace/listing/group posts.
+  - AutomationJob: queue record for each automation run.
+  - AutomationLog: generic form/Marketplace logs.
+  - FacebookPostLog: FB group post logs.
+  - tasks.py: Celery task that runs the Playwright automation.
+  - extension/auto_filler.py: Playwright Marketplace/form filler.
+  - extension/fb_group_poster.py: Playwright FB group poster.
+  - browser_extension/: unpacked Chrome extension that creates automation jobs from the browser.
+  - Django admin actions: queue Marketplace/group jobs from admin.
+
+  The API/admin/extension only creates jobs. The actual browser automation happens inside the Celery worker terminal.
+
+  Install
+
+  cd "E:\audwit\coding dj-react\djreact-driftNdrive\myproject\backend"
+
+  python -m venv venv
+  .\venv\Scripts\Activate.ps1
+
+  python -m pip install --upgrade pip
+
+  pip install Django==5.2.8 djangorestframework==3.16.1 celery==5.6.2 django-celery-beat==2.9.0 redis==6.4.0 playwright==1.58.0
+  playwright-stealth==2.0.3 requests==2.31.0
+
+  python -m playwright install chromium
+
+  Start Local Services
+  Terminal 1, Redis:
+
+  cd "E:\audwit\coding dj-react\djreact-driftNdrive\myproject"
+  docker compose up -d redis
+
+  Terminal 2, Django:
+
+  cd "E:\audwit\coding dj-react\djreact-driftNdrive\myproject\backend"
+  .\venv\Scripts\Activate.ps1
+
+  $env:USE_CELERY="True"
+  $env:CELERY_BROKER_URL="redis://localhost:6380/0"
+  $env:CELERY_RESULT_BACKEND="redis://localhost:6380/1"
+  $env:AUTOVEHICLE_HEADLESS="False"
+
+  python manage.py migrate
+  python manage.py runserver 127.0.0.1:8000
+
+  Terminal 3, Facebook login profile:
+
+  cd "E:\audwit\coding dj-react\djreact-driftNdrive\myproject\backend"
+  .\venv\Scripts\Activate.ps1
+
+  python manage.py prepare_facebook_session --url "https://www.facebook.com/"
+
+  A Chromium window opens. Log into Facebook there. Visit/join/check the target groups. Press Enter in PowerShell when done.
+
+  Terminal 4, Celery worker:
+
+  cd "E:\audwit\coding dj-react\djreact-driftNdrive\myproject\backend"
+  .\venv\Scripts\Activate.ps1
+
+  $env:USE_CELERY="True"
+  $env:CELERY_BROKER_URL="redis://localhost:6380/0"
+  $env:CELERY_RESULT_BACKEND="redis://localhost:6380/1"
+  $env:AUTOVEHICLE_HEADLESS="False"
+
+  celery -A config worker -l info -P solo
+
+  Method 1: Django Admin
+  Create admin user:
+
+  python manage.py shell -c "from accounts.models import User; u,_=User.objects.get_or_create(email='admin@example.com',
+  defaults={'role':'admin','is_staff':True,'is_superuser':True}); u.set_password('Admin123!'); u.is_staff=True; u.is_superuser=True;
+  u.save(); print('admin@example.com / Admin123!')"
+
+  Open:
+
+  http://127.0.0.1:8000/admin/
+
+  Go to:
+
+  Autovehicle > Auto vehicles
+
+  Select vehicle rows, then choose one action:
+
+  Queue Marketplace listing jobs for review
+  Queue FB group post jobs for configured groups
+  Queue Marketplace and FB group jobs for review
+
+  Default FB groups are:
+
+  https://www.facebook.com/groups/1525111035935268
+  https://www.facebook.com/groups/1494416699026734/
+
+  Watch the Celery terminal.
+
+  Method 2: Terminal API
+  Marketplace:
+
+  $body = @{
+    vehicle_id = 1
+    mode = "marketplace_listing"
+    submit = $false
+  } | ConvertTo-Json
+
+  $marketplaceJob = Invoke-RestMethod -Method Post `
+    -Uri "http://127.0.0.1:8000/api/autovehicle/jobs/" `
+    -ContentType "application/json" `
+    -Body $body
+
+  $marketplaceJob
+
+  FB group 1:
+
+  $body = @{
+    vehicle_id = 1
+    mode = "group_post"
+    target_url = "https://www.facebook.com/groups/1525111035935268"
+    submit = $false
+  } | ConvertTo-Json
+
+  $groupJob1 = Invoke-RestMethod -Method Post `
+    -Uri "http://127.0.0.1:8000/api/autovehicle/jobs/" `
+    -ContentType "application/json" `
+    -Body $body
+
+  $groupJob1
+
+  FB group 2:
+
+  $body = @{
+    vehicle_id = 1
+    mode = "group_post"
+    target_url = "https://www.facebook.com/groups/1494416699026734/"
+    submit = $false
+  } | ConvertTo-Json
+
+  $groupJob2 = Invoke-RestMethod -Method Post `
+    -Uri "http://127.0.0.1:8000/api/autovehicle/jobs/" `
+    -ContentType "application/json" `
+    -Body $body
+
+  $groupJob2
+
+  Poll jobs:
+
+  Invoke-RestMethod -Uri "http://127.0.0.1:8000/api/autovehicle/jobs/$($marketplaceJob.id)/"
+  Invoke-RestMethod -Uri "http://127.0.0.1:8000/api/autovehicle/jobs/$($groupJob1.id)/"
+  Invoke-RestMethod -Uri "http://127.0.0.1:8000/api/autovehicle/jobs/$($groupJob2.id)/"
+
+  Method 3: Django Management Commands
+  Marketplace:
+
+  python manage.py run_automation fill_form --id 1 --url "https://www.facebook.com/marketplace/create/vehicle"
+
+  FB group 1:
+
+  python manage.py run_automation post_fb --id 1 --group "https://www.facebook.com/groups/1525111035935268"
+
+  FB group 2:
+
+  python manage.py run_automation post_fb --id 1 --group "https://www.facebook.com/groups/1494416699026734/"
+
+  These queue Celery jobs. Watch the Celery terminal.
+
+  Method 4: Unpacked Chrome Extension
+  Load this folder:
+
+  E:\audwit\coding dj-react\djreact-driftNdrive\myproject\backend\autovehicle\browser_extension
+
+  Chrome steps:
+
+  chrome://extensions
+  Developer mode ON
+  Load unpacked
+  Select backend/autovehicle/browser_extension
+
+  Then open the extension popup.
+
+  Use:
+
+  API base: http://127.0.0.1:8000/api/autovehicle
+  JWT access token optional: leave blank
+  Vehicle ID: 1
+  Mode: Marketplace or FB Group
+
+  For FB Group mode:
+
+  Add group URL
+
+  Each click adds another group URL input. Then click:
+
+  Start automation jobs
+
+  The extension creates one job per group URL.
+
+  Click:
+
+  Poll last job
+
+  to check statuses.
+
+  Method 5: Local Playwright Demo
+  This does not use Facebook. It verifies Playwright can fill a local demo form.
+
+  Headless:
+
+  python manage.py run_playwright_demo --headless
+
+  Visible browser:
+
+  python manage.py run_playwright_demo
+
+  Check Recent Jobs
+
+  python manage.py shell -c "from autovehicle.models import AutomationJob;
+  print(list(AutomationJob.objects.order_by('-id').values('id','mode','target_url','status','current_step','last_error')[:10]))"
+
+  Important Notes
+  Keep this while testing:
+
+  submit = false
+
+  That fills the Facebook post/listing and stops for manual review. Use submit=true only after you confirm the UI flow is stable.
+
+  If jobs fail, check:
+
+  backend/media/logs/
+
+  Screenshots are saved there for failed Playwright runs.
+  

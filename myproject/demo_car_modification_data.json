@@ -1,0 +1,255 @@
+{
+  "modification_categories": [
+    {
+      "id": 1,
+      "name": "Body Kit",
+      "slug": "body-kit",
+      "description": "Exterior body enhancement parts and aerodynamic kits"
+    },
+    {
+      "id": 2,
+      "name": "Performance",
+      "slug": "performance",
+      "description": "Engine, intake and exhaust performance upgrades"
+    },
+    {
+      "id": 3,
+      "name": "Interior",
+      "slug": "interior",
+      "description": "Cabin aesthetics and infotainment upgrades"
+    }
+  ],
+  "modifications": [
+    {
+      "id": 11,
+      "category": 1,
+      "name": "TRD Front Lip + Side Skirt Kit",
+      "description": "OEM-style TRD body kit for Toyota Axio/Fielder",
+      "technical_details": {
+        "material": "ABS",
+        "paint_code": "1F7",
+        "stage": "cosmetic"
+      }
+    },
+    {
+      "id": 12,
+      "category": 2,
+      "name": "HKS Catback Exhaust",
+      "description": "Performance muffler and pipe setup",
+      "technical_details": {
+        "diameter_mm": 60,
+        "hp_gain_est": 8,
+        "sound_level": "medium"
+      }
+    },
+    {
+      "id": 13,
+      "category": 3,
+      "name": "Android Head Unit 10-inch",
+      "description": "Touch infotainment with reverse camera support",
+      "technical_details": {
+        "ram_gb": 4,
+        "storage_gb": 64,
+        "supports_carplay": true
+      }
+    }
+  ],
+  "car_modifications": [
+    {
+      "id": 51,
+      "car": 8,
+      "modification": 11,
+      "brand_name": "TRD",
+      "notes": "Installed with matte-black side skirt trim",
+      "installed_at": "2026-03-19"
+    },
+    {
+      "id": 52,
+      "car": 8,
+      "modification": 12,
+      "brand_name": "HKS",
+      "notes": "No catalytic delete; daily-use sound profile",
+      "installed_at": "2026-03-22"
+    }
+  ],
+  "modification_asset_templates": [
+    {
+      "id": 71,
+      "modification": 11,
+      "name": "Axio Side Skirt Overlay",
+      "asset_type": "overlay_png",
+      "file": null,
+      "image_url": "https://cdn.example.com/mods/axio-side-skirt-overlay.png",
+      "default_view": "side",
+      "anchor_key": "side_skirt_left",
+      "default_x": 118,
+      "default_y": 246,
+      "default_scale": 1.0,
+      "default_rotation": 0,
+      "default_z_index": 14,
+      "is_active": true
+    },
+    {
+      "id": 72,
+      "modification": 12,
+      "name": "Axio Exhaust Tip Overlay",
+      "asset_type": "overlay_png",
+      "file": null,
+      "image_url": "https://cdn.example.com/mods/axio-exhaust-tip.png",
+      "default_view": "rear",
+      "anchor_key": "rear_exhaust",
+      "default_x": 478,
+      "default_y": 289,
+      "default_scale": 0.93,
+      "default_rotation": 0,
+      "default_z_index": 20,
+      "is_active": true
+    }
+  ],
+  "visual_mod_projects": [
+    {
+      "id": 101,
+      "car": 8,
+      "created_by": 3,
+      "name": "Axio Street Build V1",
+      "status": "draft",
+      "view_type": "side",
+      "notes": "Daily-driven look with subtle aero + wheel stance",
+      "base_color_hex": "#f1f5f9"
+    }
+  ],
+  "visual_mod_layers": [
+    {
+      "id": 1001,
+      "car": 8,
+      "project": 101,
+      "asset_type": "body_kit",
+      "asset_file": null,
+      "asset_url": "https://cdn.example.com/mods/axio-side-skirt-overlay.png",
+      "x_pos": 116,
+      "y_pos": 248,
+      "rotation": 0,
+      "scale": 1.0,
+      "color_hex": null,
+      "z_index": 14,
+      "is_visible": true,
+      "is_locked": false
+    },
+    {
+      "id": 1002,
+      "car": 8,
+      "project": 101,
+      "asset_type": "wheel",
+      "asset_file": null,
+      "asset_url": "https://cdn.example.com/mods/axio-wheel-17in.png",
+      "x_pos": 306,
+      "y_pos": 321,
+      "rotation": 0,
+      "scale": 1.12,
+      "color_hex": null,
+      "z_index": 18,
+      "is_visible": true,
+      "is_locked": false
+    },
+    {
+      "id": 1003,
+      "car": 8,
+      "project": 101,
+      "asset_type": "color_overlay",
+      "asset_file": null,
+      "asset_url": "",
+      "x_pos": 0,
+      "y_pos": 0,
+      "rotation": 0,
+      "scale": 1,
+      "color_hex": "#dbeafe",
+      "z_index": 2,
+      "is_visible": true,
+      "is_locked": false
+    }
+  ],
+  "visual_mod_project_snapshots": [
+    {
+      "id": 301,
+      "project": 101,
+      "name": "Before Wheel Upgrade",
+      "layer_state": [
+        {
+          "asset_type": "body_kit",
+          "x_pos": 116,
+          "y_pos": 248,
+          "rotation": 0,
+          "scale": 1,
+          "z_index": 14,
+          "is_visible": true
+        }
+      ],
+      "base_color_hex": "#f1f5f9",
+      "created_by": 3,
+      "created_at": "2026-05-07T11:20:00+06:00"
+    }
+  ],
+  "visual_mod_project_exports": [
+    {
+      "id": 401,
+      "project": 101,
+      "image_file": "visual_exports/axio-street-v1-side.png",
+      "metadata": {
+        "download_name": "axio-street-v1-side.png",
+        "view": "side",
+        "canvas": {
+          "width": 1280,
+          "height": 720
+        },
+        "generated_from_snapshot": 301
+      },
+      "created_by": 3,
+      "created_at": "2026-05-07T11:34:20+06:00"
+    }
+  ],
+  "frontend_form_payload_examples": {
+    "create_visual_project": {
+      "car": 8,
+      "name": "Axio Street Build V2",
+      "status": "draft",
+      "view_type": "side",
+      "notes": "Testing new spoiler and rim setup",
+      "base_color_hex": "#ffffff"
+    },
+    "create_visual_layer": {
+      "car": 8,
+      "project": 101,
+      "asset_type": "spoiler",
+      "asset_url": "https://cdn.example.com/mods/axio-spoiler-ducktail.png",
+      "x_pos": 438,
+      "y_pos": 180,
+      "rotation": 0,
+      "scale": 0.95,
+      "color_hex": "",
+      "z_index": 16,
+      "is_visible": true,
+      "is_locked": false
+    },
+    "create_car_modification_record": {
+      "car": 8,
+      "modification": 13,
+      "brand_name": "Pioneer",
+      "notes": "Wireless CarPlay enabled, reverse camera retained",
+      "installed_at": "2026-04-02"
+    },
+    "create_snapshot": {
+      "project": 101,
+      "name": "After Spoiler Add"
+    },
+    "create_export_multipart_fields": {
+      "project": 101,
+      "image_file": "<upload file .png>",
+      "metadata": "{\"download_name\":\"axio-street-v2-side.png\",\"view\":\"side\"}"
+    }
+  },
+  "frontend_form_credentials_example": {
+    "login_email": "mods-admin@dhakawheels.example",
+    "login_password": "DemoPass#2026",
+    "auth_header": "Bearer <JWT_ACCESS_TOKEN>"
+  }
+}

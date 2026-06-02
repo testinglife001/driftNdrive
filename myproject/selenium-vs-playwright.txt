@@ -1,0 +1,1651 @@
+Complete Django Automobile Automation App + Browser DOM Automation Extension
+
+Below is the complete production-style structure for your Django automobile automation app with:
+
+Django Automobile App
+Browser DOM Automation Extension
+Dynamic Field Detection
+Sequential Auto Fill Logic
+Facebook Group Auto Posting
+Image Preview Posting
+Fetch Automobile By ID
+Selenium Browser Automation
+Chrome Driver Setup
+Management Commands
+Full Extension Files
+Full Django Files
+FULL PROJECT STRUCTURE
+project_root/
+│
+├── manage.py
+├── requirements.txt
+│
+├── config/
+│   ├── __init__.py
+│   ├── settings.py
+│   ├── urls.py
+│   ├── asgi.py
+│   └── wsgi.py
+│
+├── automobile/
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── apps.py
+│   ├── models.py
+│   ├── serializers.py
+│   ├── views.py
+│   ├── urls.py
+│   ├── services.py
+│   ├── utils.py
+│   │
+│   ├── management/
+│   │   ├── __init__.py
+│   │   └── commands/
+│   │       ├── __init__.py
+│   │       └── run_automation.py
+│   │
+│   └── extension/
+│       ├── __init__.py
+│       ├── config.py
+│       ├── base_driver.py
+│       ├── dom_detector.py
+│       ├── form_helpers.py
+│       ├── auto_filler.py
+│       ├── image_handler.py
+│       ├── fb_poster.py
+│       ├── selectors.py
+│       ├── logger.py
+│       └── constants.py
+INSTALL REQUIREMENTS
+pip install django djangorestframework selenium webdriver-manager pillow requests
+requirements.txt
+Django
+djangorestframework
+selenium
+webdriver-manager
+pillow
+requests
+automobile/models.py
+from django.db import models
+
+
+class Automobile(models.Model):
+
+    VEHICLE_TYPES = (
+        ("car_van", "Car/Van"),
+    )
+
+    TRANSMISSIONS = (
+        ("automatic", "Automatic"),
+        ("manual", "Manual"),
+    )
+
+    CONDITIONS = (
+        ("excellent", "Excellent"),
+        ("good", "Good"),
+    )
+
+    BODY_TYPES = (
+        ("small_car", "Small Car"),
+        ("van", "Van"),
+    )
+
+    vehicle_type = models.CharField(
+        max_length=50,
+        default="car_van"
+    )
+
+    location = models.CharField(
+        max_length=255,
+        default="Dhaka, Bangladesh"
+    )
+
+    year = models.IntegerField()
+
+    make = models.CharField(max_length=100)
+
+    model = models.CharField(max_length=100)
+
+    mileage = models.IntegerField(default=0)
+
+    body_type = models.CharField(
+        max_length=50,
+        choices=BODY_TYPES,
+        default="small_car"
+    )
+
+    condition = models.CharField(
+        max_length=50,
+        choices=CONDITIONS,
+        default="excellent"
+    )
+
+    price = models.IntegerField(default=0)
+
+    fuel_type = models.CharField(max_length=100)
+
+    transmission = models.CharField(
+        max_length=50,
+        choices=TRANSMISSIONS,
+        default="automatic"
+    )
+
+    description = models.TextField()
+
+    image_urls = models.JSONField(default=list)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.year} {self.make} {self.model}"
+automobile/admin.py
+from django.contrib import admin
+from .models import Automobile
+
+
+@admin.register(Automobile)
+class AutomobileAdmin(admin.ModelAdmin):
+
+    list_display = (
+        "id",
+        "year",
+        "make",
+        "model",
+        "price",
+        "location",
+    )
+
+    search_fields = (
+        "make",
+        "model",
+    )
+automobile/serializers.py
+from rest_framework import serializers
+from .models import Automobile
+
+
+class AutomobileSerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model = Automobile
+        fields = "__all__"
+automobile/views.py
+from rest_framework.response import Response
+from rest_framework.views import APIView
+
+from .models import Automobile
+from .serializers import AutomobileSerializer
+
+
+class AutomobileDetailView(APIView):
+
+    def get(self, request, pk):
+
+        automobile = Automobile.objects.get(id=pk)
+
+        serializer = AutomobileSerializer(automobile)
+
+        return Response(serializer.data)
+automobile/urls.py
+from django.urls import path
+from .views import AutomobileDetailView
+
+urlpatterns = [
+    path(
+        "automobile/<int:pk>/",
+        AutomobileDetailView.as_view(),
+        name="automobile-detail"
+    ),
+]
+config/urls.py
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path("admin/", admin.site.urls),
+    path("api/", include("automobile.urls")),
+]
+automobile/extension/config.py
+FORM_URL = "https://example.com/post-vehicle"
+
+FACEBOOK_GROUP_URL = "https://www.facebook.com/groups/YOUR_GROUP_ID"
+
+HEADLESS = False
+automobile/extension/base_driver.py
+from selenium import webdriver
+from selenium.webdriver.chrome.service import Service
+from webdriver_manager.chrome import ChromeDriverManager
+
+
+def get_driver():
+
+    options = webdriver.ChromeOptions()
+
+    options.add_argument("--start-maximized")
+
+    options.add_argument(
+        "--disable-blink-features=AutomationControlled"
+    )
+
+    driver = webdriver.Chrome(
+        service=Service(
+            ChromeDriverManager().install()
+        ),
+        options=options
+    )
+
+    return driver
+automobile/extension/logger.py
+def log(message):
+
+    print(f"[AUTOMATION] {message}")
+automobile/extension/constants.py
+FIELD_ORDER = [
+    "vehicle_type",
+    "location",
+    "year",
+    "make",
+    "model",
+    "mileage",
+    "body_type",
+    "condition",
+    "price",
+    "fuel_type",
+    "transmission",
+    "description",
+]
+automobile/extension/selectors.py
+FIELD_SELECTORS = {
+    "vehicle_type": [
+        "vehicle_type",
+        "category",
+        "type",
+    ],
+
+    "location": [
+        "location",
+        "city",
+    ],
+
+    "year": [
+        "year",
+    ],
+
+    "make": [
+        "make",
+        "brand",
+    ],
+
+    "model": [
+        "model",
+    ],
+
+    "mileage": [
+        "mileage",
+        "kilometers",
+        "km",
+    ],
+
+    "body_type": [
+        "body_type",
+    ],
+
+    "condition": [
+        "condition",
+    ],
+
+    "price": [
+        "price",
+        "amount",
+    ],
+
+    "fuel_type": [
+        "fuel_type",
+        "fuel",
+    ],
+
+    "transmission": [
+        "transmission",
+    ],
+
+    "description": [
+        "description",
+        "details",
+    ],
+}
+automobile/extension/dom_detector.py
+from selenium.webdriver.common.by import By
+from .logger import log
+
+
+def detect_field(driver, keywords):
+
+    inputs = driver.find_elements(
+        By.TAG_NAME,
+        "input"
+    )
+
+    selects = driver.find_elements(
+        By.TAG_NAME,
+        "select"
+    )
+
+    textareas = driver.find_elements(
+        By.TAG_NAME,
+        "textarea"
+    )
+
+    all_fields = inputs + selects + textareas
+
+    for field in all_fields:
+
+        attributes = " ".join([
+            field.get_attribute("name") or "",
+            field.get_attribute("id") or "",
+            field.get_attribute("placeholder") or "",
+            field.get_attribute("aria-label") or "",
+        ]).lower()
+
+        for keyword in keywords:
+
+            if keyword.lower() in attributes:
+
+                log(f"Detected field: {keyword}")
+
+                return field
+
+    return None
+automobile/extension/form_helpers.py
+from selenium.webdriver.support.ui import Select
+from .logger import log
+
+
+def fill_input(field, value):
+
+    try:
+        field.clear()
+    except:
+        pass
+
+    field.send_keys(str(value))
+
+    log(f"Filled value: {value}")
+
+
+def select_dropdown(field, text):
+
+    try:
+        select = Select(field)
+
+        select.select_by_visible_text(text)
+
+        log(f"Selected dropdown: {text}")
+
+    except Exception as e:
+
+        log(str(e))
+automobile/extension/auto_filler.py
+import time
+
+from automobile.models import Automobile
+
+from .base_driver import get_driver
+from .config import FORM_URL
+
+from .constants import FIELD_ORDER
+from .selectors import FIELD_SELECTORS
+
+from .dom_detector import detect_field
+
+from .form_helpers import (
+    fill_input,
+    select_dropdown
+)
+
+from .logger import log
+
+
+def start_automation(automobile_id):
+
+    automobile = Automobile.objects.get(id=automobile_id)
+
+    driver = get_driver()
+
+    driver.get(FORM_URL)
+
+    time.sleep(5)
+
+    data = {
+        "vehicle_type": "Car/Van",
+        "location": "Dhaka, Bangladesh",
+        "year": automobile.year,
+        "make": automobile.make,
+        "model": automobile.model,
+        "mileage": automobile.mileage,
+        "body_type": "Van",
+        "condition": "Excellent",
+        "price": automobile.price,
+        "fuel_type": automobile.fuel_type,
+        "transmission": "Automatic",
+        "description": automobile.description,
+    }
+
+    for field_name in FIELD_ORDER:
+
+        log(f"Processing field: {field_name}")
+
+        keywords = FIELD_SELECTORS[field_name]
+
+        field = detect_field(driver, keywords)
+
+        if not field:
+
+            log(f"Field not found: {field_name}")
+
+            continue
+
+        tag_name = field.tag_name.lower()
+
+        value = data[field_name]
+
+        try:
+
+            if tag_name == "select":
+
+                select_dropdown(field, value)
+
+            else:
+
+                fill_input(field, value)
+
+            time.sleep(1)
+
+        except Exception as e:
+
+            log(str(e))
+
+    log("Automation Complete")
+
+    time.sleep(15)
+automobile/extension/image_handler.py
+import os
+import requests
+
+
+def download_images(image_urls):
+
+    paths = []
+
+    os.makedirs("downloads", exist_ok=True)
+
+    for index, url in enumerate(image_urls):
+
+        response = requests.get(url)
+
+        file_path = f"downloads/car_{index}.jpg"
+
+        with open(file_path, "wb") as file:
+
+            file.write(response.content)
+
+        paths.append(os.path.abspath(file_path))
+
+    return paths
+automobile/extension/fb_poster.py
+import time
+
+from selenium.webdriver.common.by import By
+
+from automobile.models import Automobile
+
+from .base_driver import get_driver
+from .config import FACEBOOK_GROUP_URL
+from .image_handler import download_images
+from .logger import log
+
+
+def post_to_facebook_group(automobile_id):
+
+    automobile = Automobile.objects.get(id=automobile_id)
+
+    driver = get_driver()
+
+    driver.get(FACEBOOK_GROUP_URL)
+
+    time.sleep(10)
+
+    image_paths = download_images(
+        automobile.image_urls
+    )
+
+    post_content = f"""
+{automobile.year} {automobile.make} {automobile.model}
+
+Price: {automobile.price}
+
+Mileage: {automobile.mileage}
+
+Fuel Type: {automobile.fuel_type}
+
+Description:
+{automobile.description}
+"""
+
+    try:
+
+        create_post = driver.find_element(
+            By.XPATH,
+            "//span[contains(text(),'Write something')]"
+        )
+
+        create_post.click()
+
+        time.sleep(5)
+
+        editor = driver.find_element(
+            By.XPATH,
+            "//div[@role='textbox']"
+        )
+
+        editor.send_keys(post_content)
+
+        time.sleep(2)
+
+        upload_input = driver.find_element(
+            By.XPATH,
+            "//input[@type='file']"
+        )
+
+        upload_input.send_keys(
+            "\n".join(image_paths)
+        )
+
+        time.sleep(10)
+
+        post_btn = driver.find_element(
+            By.XPATH,
+            "//div[@aria-label='Post']"
+        )
+
+        post_btn.click()
+
+        log("Facebook Post Published")
+
+    except Exception as e:
+
+        log(str(e))
+
+    time.sleep(20)
+automobile/management/commands/run_automation.py
+from django.core.management.base import BaseCommand
+
+from automobile.extension.auto_filler import (
+    start_automation
+)
+
+from automobile.extension.fb_poster import (
+    post_to_facebook_group
+)
+
+
+class Command(BaseCommand):
+
+    help = "Run automobile automation"
+
+    def add_arguments(self, parser):
+
+        parser.add_argument(
+            "task",
+            type=str
+        )
+
+        parser.add_argument(
+            "--id",
+            type=int,
+            default=1
+        )
+
+    def handle(self, *args, **kwargs):
+
+        task = kwargs["task"]
+
+        automobile_id = kwargs["id"]
+
+        if task == "fill_form":
+
+            start_automation(automobile_id)
+
+        elif task == "post_fb":
+
+            post_to_facebook_group(
+                automobile_id
+            )
+
+        else:
+
+            self.stdout.write(
+                "Unknown Task"
+            )
+HOW TO RUN
+1. CREATE MIGRATIONS
+python manage.py makemigrations
+2. MIGRATE DATABASE
+python manage.py migrate
+3. CREATE ADMIN USER
+python manage.py createsuperuser
+4. RUN SERVER
+python manage.py runserver
+5. ADD AUTOMOBILE DATA
+
+Go To:
+
+http://127.0.0.1:8000/admin/
+
+Add automobile data with:
+
+Year
+Make
+Model
+Mileage
+Fuel Type
+Description
+Image URLs
+6. RUN FORM AUTOMATION
+python manage.py run_automation fill_form --id=1
+7. RUN FACEBOOK GROUP POST AUTOMATION
+python manage.py run_automation post_fb --id=1
+AUTOMATION FLOW
+
+The extension automatically:
+
+Opens browser
+Detects DOM fields
+Detects:
+input
+select
+textarea
+Fills fields serially in order:
+Vehicle Type
+→ Location
+→ Year
+→ Make
+→ Model
+→ Mileage
+→ Body Type
+→ Condition
+→ Price
+→ Fuel Type
+→ Transmission
+→ Description
+Always selects:
+Vehicle Type → Car/Van
+Condition → Excellent
+Transmission → Automatic
+Downloads image URLs
+Uploads images to Facebook group post
+Images appear as real image previews after posting
+which one is better selenium or laywritght
+generate fill codes of these files with full codes and the contents of these files
+ project_root/
+│
+├── manage.py
+├── requirements.txt
+│
+├── config/
+│   ├── __init__.py
+│   ├── settings.py
+│   ├── urls.py
+│   ├── asgi.py
+│   └── wsgi.py
+│
+├── automobile/
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── apps.py
+│   ├── models.py
+│   ├── serializers.py
+│   ├── views.py
+│   ├── urls.py
+│   ├── services.py
+│   ├── utils.py
+│   │
+│   ├── management/
+│   │   ├── __init__.py
+│   │   └── commands/
+│   │       ├── __init__.py
+│   │       └── run_automation.py
+│   │
+│   └── extension/
+│       ├── __init__.py
+│       ├── config.py
+│       ├── base_driver.py
+│       ├── dom_detector.py
+│       ├── form_helpers.py
+│       ├── auto_filler.py
+│       ├── image_handler.py
+│       ├── fb_poster.py
+│       ├── selectors.py
+│       ├── logger.py
+│       └── constants.py
+Django Automobile Playwright Automation Full Project
+
+
+
+==== xxxx ====
+
+
+Django Automobile Playwright Automation Full Project
+selenium-vs-playwright.txt
+# Selenium vs Playwright
+
+## Which is Better?
+
+For modern browser DOM automation, Playwright is generally better than Selenium because:
+
+* Faster execution
+* Better dynamic DOM handling
+* Auto waiting built-in
+* Better modern SPA support
+* Easier file uploads
+* Better selectors
+* More stable automation
+* Better async support
+* Better Facebook automation reliability
+* Better headless browser support
+
+## Recommended Choice
+
+Use:
+
+* Playwright for production automation
+* Selenium only if older enterprise compatibility is required
+
+This project uses Playwright.
+
+---
+
+# FULL DJANGO AUTOMOBILE AUTOMATION PROJECT
+
+# requirements.txt
+
+```txt
+Django==5.2.1
+ djangorestframework==3.15.1
+playwright==1.52.0
+requests==2.32.3
+Pillow==11.2.1
+python-dotenv==1.1.0
+```
+
+---
+
+# INSTALLATION
+
+```bash
+pip install -r requirements.txt
+playwright install
+```
+
+---
+
+# manage.py
+
+```python
+#!/usr/bin/env python
+import os
+import sys
+
+
+def main():
+    os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings')
+
+    try:
+        from django.core.management import execute_from_command_line
+    except ImportError as exc:
+        raise ImportError(exc)
+
+    execute_from_command_line(sys.argv)
+
+
+if __name__ == '__main__':
+    main()
+```
+
+---
+
+# config/**init**.py
+
+```python
+```
+
+---
+
+# config/settings.py
+
+```python
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+SECRET_KEY = 'django-secret-key'
+
+DEBUG = True
+
+ALLOWED_HOSTS = ['*']
+
+INSTALLED_APPS = [
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+    'rest_framework',
+    'automobile',
+]
+
+MIDDLEWARE = [
+    'django.middleware.security.SecurityMiddleware',
+    'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.common.CommonMiddleware',
+    'django.middleware.csrf.CsrfViewMiddleware',
+    'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'django.contrib.messages.middleware.MessageMiddleware',
+    'django.middleware.clickjacking.XFrameOptionsMiddleware',
+]
+
+ROOT_URLCONF = 'config.urls'
+
+TEMPLATES = [
+    {
+        'BACKEND': 'django.template.backends.django.DjangoTemplates',
+        'DIRS': [],
+        'APP_DIRS': True,
+        'OPTIONS': {
+            'context_processors': [
+                'django.template.context_processors.request',
+                'django.contrib.auth.context_processors.auth',
+                'django.contrib.messages.context_processors.messages',
+            ],
+        },
+    },
+]
+
+WSGI_APPLICATION = 'config.wsgi.application'
+
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
+    }
+}
+
+AUTH_PASSWORD_VALIDATORS = []
+
+LANGUAGE_CODE = 'en-us'
+TIME_ZONE = 'UTC'
+USE_I18N = True
+USE_TZ = True
+
+STATIC_URL = 'static/'
+
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+```
+
+---
+
+# config/urls.py
+
+```python
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('api/', include('automobile.urls')),
+]
+```
+
+---
+
+# config/asgi.py
+
+```python
+import os
+from django.core.asgi import get_asgi_application
+
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings')
+
+application = get_asgi_application()
+```
+
+---
+
+# config/wsgi.py
+
+```python
+import os
+from django.core.wsgi import get_wsgi_application
+
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings')
+
+application = get_wsgi_application()
+```
+
+---
+
+# automobile/apps.py
+
+```python
+from django.apps import AppConfig
+
+
+class AutomobileConfig(AppConfig):
+    default_auto_field = 'django.db.models.BigAutoField'
+    name = 'automobile'
+```
+
+---
+
+# automobile/models.py
+
+```python
+from django.db import models
+
+
+class Automobile(models.Model):
+
+    VEHICLE_TYPES = (
+        ('car_van', 'Car/Van'),
+    )
+
+    BODY_TYPES = (
+        ('van', 'Van'),
+        ('small_car', 'Small Car'),
+    )
+
+    CONDITIONS = (
+        ('excellent', 'Excellent'),
+    )
+
+    TRANSMISSIONS = (
+        ('automatic', 'Automatic'),
+    )
+
+    vehicle_type = models.CharField(
+        max_length=50,
+        choices=VEHICLE_TYPES,
+        default='car_van'
+    )
+
+    location = models.CharField(
+        max_length=255,
+        default='Dhaka, Bangladesh'
+    )
+
+    year = models.IntegerField()
+
+    make = models.CharField(max_length=100)
+
+    model = models.CharField(max_length=100)
+
+    mileage = models.IntegerField(default=0)
+
+    body_type = models.CharField(
+        max_length=50,
+        choices=BODY_TYPES,
+        default='small_car'
+    )
+
+    condition = models.CharField(
+        max_length=50,
+        choices=CONDITIONS,
+        default='excellent'
+    )
+
+    price = models.IntegerField(default=0)
+
+    fuel_type = models.CharField(max_length=100)
+
+    transmission = models.CharField(
+        max_length=50,
+        choices=TRANSMISSIONS,
+        default='automatic'
+    )
+
+    description = models.TextField()
+
+    image_urls = models.JSONField(default=list)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f'{self.year} {self.make} {self.model}'
+```
+
+---
+
+# automobile/admin.py
+
+```python
+from django.contrib import admin
+from .models import Automobile
+
+
+@admin.register(Automobile)
+class AutomobileAdmin(admin.ModelAdmin):
+
+    list_display = (
+        'id',
+        'year',
+        'make',
+        'model',
+        'price',
+    )
+```
+
+---
+
+# automobile/serializers.py
+
+```python
+from rest_framework import serializers
+from .models import Automobile
+
+
+class AutomobileSerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model = Automobile
+        fields = '__all__'
+```
+
+---
+
+# automobile/views.py
+
+```python
+from rest_framework.views import APIView
+from rest_framework.response import Response
+
+from .models import Automobile
+from .serializers import AutomobileSerializer
+
+
+class AutomobileDetailAPIView(APIView):
+
+    def get(self, request, pk):
+
+        automobile = Automobile.objects.get(id=pk)
+
+        serializer = AutomobileSerializer(automobile)
+
+        return Response(serializer.data)
+```
+
+---
+
+# automobile/urls.py
+
+```python
+from django.urls import path
+from .views import AutomobileDetailAPIView
+
+urlpatterns = [
+    path(
+        'automobile/<int:pk>/',
+        AutomobileDetailAPIView.as_view(),
+        name='automobile-detail'
+    ),
+]
+```
+
+---
+
+# automobile/services.py
+
+```python
+from .models import Automobile
+
+
+def get_automobile_by_id(automobile_id):
+
+    return Automobile.objects.get(id=automobile_id)
+```
+
+---
+
+# automobile/utils.py
+
+```python
+import requests
+
+
+def download_image(url, path):
+
+    response = requests.get(url)
+
+    with open(path, 'wb') as file:
+        file.write(response.content)
+```
+
+---
+
+# automobile/management/commands/run_automation.py
+
+```python
+from django.core.management.base import BaseCommand
+
+from automobile.extension.auto_filler import start_form_automation
+from automobile.extension.fb_poster import start_facebook_group_post
+
+
+class Command(BaseCommand):
+
+    help = 'Run automation system'
+
+    def add_arguments(self, parser):
+
+        parser.add_argument('task', type=str)
+        parser.add_argument('--id', type=int, default=1)
+
+    def handle(self, *args, **options):
+
+        task = options['task']
+        automobile_id = options['id']
+
+        if task == 'fill_form':
+            start_form_automation(automobile_id)
+
+        elif task == 'post_fb':
+            start_facebook_group_post(automobile_id)
+
+        else:
+            print('Unknown task')
+```
+
+---
+
+# automobile/extension/config.py
+
+```python
+FORM_URL = 'https://example.com/post-car'
+
+FACEBOOK_GROUP_URL = 'https://facebook.com/groups/group-id'
+
+HEADLESS = False
+```
+
+---
+
+# automobile/extension/logger.py
+
+```python
+import datetime
+
+
+def log(message):
+
+    print(f'[{datetime.datetime.now()}] {message}')
+```
+
+---
+
+# automobile/extension/constants.py
+
+```python
+FIELD_ORDER = [
+    'vehicle_type',
+    'location',
+    'year',
+    'make',
+    'model',
+    'mileage',
+    'body_type',
+    'condition',
+    'price',
+    'fuel_type',
+    'transmission',
+    'description',
+]
+```
+
+---
+
+# automobile/extension/selectors.py
+
+```python
+FIELD_KEYWORDS = {
+
+    'vehicle_type': [
+        'vehicle type',
+        'category',
+        'type',
+    ],
+
+    'location': [
+        'location',
+        'city',
+    ],
+
+    'year': [
+        'year',
+    ],
+
+    'make': [
+        'make',
+        'brand',
+    ],
+
+    'model': [
+        'model',
+    ],
+
+    'mileage': [
+        'mileage',
+        'km',
+    ],
+
+    'body_type': [
+        'body type',
+    ],
+
+    'condition': [
+        'condition',
+    ],
+
+    'price': [
+        'price',
+    ],
+
+    'fuel_type': [
+        'fuel',
+    ],
+
+    'transmission': [
+        'transmission',
+    ],
+
+    'description': [
+        'description',
+        'details',
+    ],
+}
+```
+
+---
+
+# automobile/extension/base_driver.py
+
+```python
+from playwright.sync_api import sync_playwright
+from .config import HEADLESS
+
+
+class BrowserManager:
+
+    def __init__(self):
+
+        self.playwright = sync_playwright().start()
+
+        self.browser = self.playwright.chromium.launch(
+            headless=HEADLESS
+        )
+
+        self.context = self.browser.new_context()
+
+        self.page = self.context.new_page()
+
+    def close(self):
+
+        self.browser.close()
+        self.playwright.stop()
+```
+
+---
+
+# automobile/extension/dom_detector.py
+
+```python
+from .logger import log
+
+
+class DOMDetector:
+
+    def __init__(self, page):
+
+        self.page = page
+
+    def find_field(self, keywords):
+
+        fields = self.page.locator(
+            'input, textarea, select'
+        )
+
+        count = fields.count()
+
+        for i in range(count):
+
+            field = fields.nth(i)
+
+            attributes = ' '.join([
+                field.get_attribute('name') or '',
+                field.get_attribute('id') or '',
+                field.get_attribute('placeholder') or '',
+                field.get_attribute('aria-label') or '',
+            ]).lower()
+
+            for keyword in keywords:
+
+                if keyword.lower() in attributes:
+
+                    log(f'Detected field: {keyword}')
+
+                    return field
+
+        return None
+```
+
+---
+
+# automobile/extension/form_helpers.py
+
+```python
+from .logger import log
+
+
+class FormHelpers:
+
+    @staticmethod
+    def fill_input(field, value):
+
+        field.fill(str(value))
+
+        log(f'Filled: {value}')
+
+    @staticmethod
+    def select_option(field, value):
+
+        try:
+            field.select_option(label=value)
+        except:
+            field.select_option(value=value)
+
+        log(f'Selected: {value}')
+```
+
+---
+
+# automobile/extension/image_handler.py
+
+```python
+import os
+import requests
+
+
+class ImageHandler:
+
+    @staticmethod
+    def download_images(image_urls):
+
+        os.makedirs('downloads', exist_ok=True)
+
+        paths = []
+
+        for index, url in enumerate(image_urls):
+
+            response = requests.get(url)
+
+            path = f'downloads/car_{index}.jpg'
+
+            with open(path, 'wb') as file:
+                file.write(response.content)
+
+            paths.append(os.path.abspath(path))
+
+        return paths
+```
+
+---
+
+# automobile/extension/auto_filler.py
+
+```python
+import time
+
+from automobile.services import get_automobile_by_id
+
+from .base_driver import BrowserManager
+from .config import FORM_URL
+from .constants import FIELD_ORDER
+from .selectors import FIELD_KEYWORDS
+from .dom_detector import DOMDetector
+from .form_helpers import FormHelpers
+from .logger import log
+
+
+DEFAULT_DATA = {
+    'vehicle_type': 'Car/Van',
+    'location': 'Dhaka, Bangladesh',
+    'body_type': 'Van',
+    'condition': 'Excellent',
+    'transmission': 'Automatic',
+}
+
+
+
+def start_form_automation(automobile_id):
+
+    automobile = get_automobile_by_id(automobile_id)
+
+    browser = BrowserManager()
+
+    page = browser.page
+
+    detector = DOMDetector(page)
+
+    page.goto(FORM_URL)
+
+    time.sleep(5)
+
+    data = {
+        'vehicle_type': DEFAULT_DATA['vehicle_type'],
+        'location': DEFAULT_DATA['location'],
+        'year': automobile.year,
+        'make': automobile.make,
+        'model': automobile.model,
+        'mileage': automobile.mileage,
+        'body_type': DEFAULT_DATA['body_type'],
+        'condition': DEFAULT_DATA['condition'],
+        'price': automobile.price,
+        'fuel_type': automobile.fuel_type,
+        'transmission': DEFAULT_DATA['transmission'],
+        'description': automobile.description,
+    }
+
+    for field_name in FIELD_ORDER:
+
+        log(f'Processing: {field_name}')
+
+        keywords = FIELD_KEYWORDS[field_name]
+
+        field = detector.find_field(keywords)
+
+        if not field:
+            log(f'Field not found: {field_name}')
+            continue
+
+        value = data[field_name]
+
+        tag_name = field.evaluate(
+            '(element) => element.tagName'
+        ).lower()
+
+        try:
+
+            if tag_name == 'select':
+                FormHelpers.select_option(field, value)
+            else:
+                FormHelpers.fill_input(field, value)
+
+            time.sleep(1)
+
+        except Exception as error:
+
+            log(str(error))
+
+    log('Automation Complete')
+
+    time.sleep(20)
+```
+
+---
+
+# automobile/extension/fb_poster.py
+
+```python
+import time
+
+from automobile.services import get_automobile_by_id
+
+from .base_driver import BrowserManager
+from .config import FACEBOOK_GROUP_URL
+from .image_handler import ImageHandler
+from .logger import log
+
+
+
+def start_facebook_group_post(automobile_id):
+
+    automobile = get_automobile_by_id(automobile_id)
+
+    browser = BrowserManager()
+
+    page = browser.page
+
+    page.goto(FACEBOOK_GROUP_URL)
+
+    time.sleep(15)
+
+    image_paths = ImageHandler.download_images(
+        automobile.image_urls
+    )
+
+    content = f'''
+{automobile.year} {automobile.make} {automobile.model}
+
+Location: {automobile.location}
+Price: {automobile.price}
+Mileage: {automobile.mileage}
+Fuel Type: {automobile.fuel_type}
+Transmission: Automatic
+Condition: Excellent
+
+Description:
+{automobile.description}
+'''
+
+    try:
+
+        page.locator(
+            'div[role="textbox"]'
+        ).first.click()
+
+        time.sleep(3)
+
+        page.keyboard.type(content)
+
+        file_input = page.locator(
+            'input[type="file"]'
+        )
+
+        file_input.set_input_files(image_paths)
+
+        time.sleep(10)
+
+        post_button = page.locator(
+            'div[aria-label="Post"]'
+        )
+
+        post_button.click()
+
+        log('Facebook group post published')
+
+    except Exception as error:
+
+        log(str(error))
+
+    time.sleep(20)
+```
+
+---
+
+# HOW TO RUN
+
+## Create Migrations
+
+```bash
+python manage.py makemigrations
+```
+
+## Migrate Database
+
+```bash
+python manage.py migrate
+```
+
+## Create Superuser
+
+```bash
+python manage.py createsuperuser
+```
+
+## Run Server
+
+```bash
+python manage.py runserver
+```
+
+## Run Automobile Form Automation
+
+```bash
+python manage.py run_automation fill_form --id=1
+```
+
+## Run Facebook Group Posting
+
+```bash
+python manage.py run_automation post_fb --id=1
+```
+
+---
+
+# AUTOMATION FLOW
+
+The automation performs:
+
+1. Detect DOM fields automatically
+2. Fill fields serially
+3. Always select:
+
+   * Car/Van
+   * Excellent
+   * Automatic
+4. Fetch automobile by ID
+5. Auto fill:
+
+   * Vehicle Type
+   * Location
+   * Year
+   * Make
+   * Model
+   * Mileage
+   * Body Type
+   * Condition
+   * Price
+   * Fuel Type
+   * Transmission
+   * Description
+6. Download image URLs
+7. Upload images to Facebook groups
+8. Publish Facebook posts with real image previews

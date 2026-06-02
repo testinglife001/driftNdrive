@@ -1,0 +1,77 @@
+Analysis: Facebook Group Auto-Posting — Current Codebase vs. Facebook TOS
+1. Current Architecture Overview
+The project implements two parallel auto-posting pipelines to Facebook groups:
+
+Pipeline A: Server-Side Bot (backend/automobile/services/stealth_bot.py)
+Technology: Playwright + playwright-stealth running in a server/datacenter environment
+Behavior: Fully automated end-to-end posting — navigates to group URL, opens the composer, uploads images, types captions character-by-character with randomized delays, and programmatically clicks the Post button
+Trigger: Celery tasks (tasks.py, tasks_groups.py) call post_to_multiple_groups() server-side without human intervention
+Session Management: Loads Facebook session states from scraper/fb_states.json and rotates accounts
+Pipeline B: Browser Extension (extension/content.js v22)
+Technology: Chrome Extension Manifest V3 with content scripts injected into facebook.com/groups/*
+Behavior: Full state-machine DOM automation — detects "Write something" trigger, opens modal, pastes AI-generated caption via document.execCommand, unlocks Facebook’s Lexical editor, and auto-clicks the Post button using React fiber manipulation (__reactFiber prop injection) and multi-strategy click dispatch
+Evasion Techniques: visibilityState spoofing (to prevent background-tab pausing), viewport randomization, human-like mouse Bezier curves, and auto-tab-closing after posting
+Trigger: Extension popup fetches blast data from Django API and opens multiple group tabs sequentially
+Pipeline C: Deprecated Graph API (backend/automobile/services/facebook_groups.py)
+Still present but non-functional — Meta deprecated group posting APIs in 2024. The code attempts POST /{group_id}/feed which now returns permission errors for non-admin contexts.
+2. Does This Satisfy Facebook’s Terms & Anti-Spam Policy?
+No. Both active pipelines (Server Bot + Extension) explicitly violate multiple Facebook policies.
+
+Violations Detected
+Policy	Violation Detail
+Terms of Service §3.2 — "No automated access without permission"	Both pipelines use automated means (Playwright, DOM scripts) to access Facebook and submit content without Meta’s written permission.
+Platform Policy — Automated Posting	Facebook explicitly prohibits automated posting to groups. Since the 2024 API deprecation, no approved automated pathway exists for group posting.
+Anti-Spam Policy — Rapid Multi-Group Posting	The system is designed to post identical/near-identical content to multiple groups in rapid succession (post_delay() is insufficient). Facebook’s spam classifiers flag this as "coordinate inauthentic behavior."
+Authentic Identity	Account rotation pools (fb_states.json, account_manager.py) imply using multiple accounts to evade limits, violating Facebook’s "one account per authentic identity" rule.
+Circumvention of Security	The extension’s React fiber click injection, visibilityState spoofing, and simulateTabActive() are deliberate circumventions of Facebook’s client-side bot detection.
+Data Scraping	The scraper (scraper/scraper.js) harvests group posts and member activity without consent, violating Facebook’s scraping prohibitions.
+Risk Assessment
+Ban Timeline: The previous analysis (fbgroup-automation.txt) confirms bans within 2–3 days when posting to 50+ groups/day.
+Detection Vectors: Datacenter IP (server bot), headless browser signatures (despite stealth plugins), identical content hashes across groups, rapid tab cycling (extension), and synthetic event patterns (React fiber clicks).
+Escalation Risk: Repeated violations can trigger permanent account deletion and IP blacklisting, not just temporary blocks.
+3. What Would Make It Compliant & Safe?
+Facebook’s policies allow tools that assist humans (e.g., Grammarly, scheduling assistants) but prohibit tools that replace humans in the posting action. The only sustainable path is to reclassify the system from a bot to a human-assistance tool.
+
+Recommended Safe Architecture: "Draft & Assist" Model
+A. Eliminate Unsupervised Posting Actions
+Server Bot (stealth_bot.py): Must be deprecated for posting. Retain it only for read-only scraping/validation. A datacenter IP performing DOM clicks on Facebook is the highest-risk pattern.
+Extension (content.js): Must never click the Post button. The final click must be performed by the human user on their real browser session.
+B. Refactor to "Human-in-the-Loop" Workflow
+Backend Queue & Variation Engine:
+
+Pre-generate unique caption variations per group (using group name/category seeds) to avoid identical cross-posting.
+Enforce hard rate limits: max 5–8 groups per day, minimum 10-minute gaps between posts.
+Build a daily queue (GroupPost status = scheduled) with randomized time slots.
+Extension as Draft Assistant:
+
+Fetches the next scheduled group post from Django.
+Opens the group URL in a tab.
+Pre-fills the composer with the unique caption and uploads images.
+Displays a persistent overlay: "Please review and click Facebook’s Post button."
+Waits for the user to manually click Post.
+Reports back to Django: posted, skipped, or failed.
+Compliance Guard:
+
+Track group health (zero-click groups auto-disabled after 7 days).
+Detect rate-limit pages and pause posting for 24h.
+Warm-up prompts: if the user hasn’t engaged (liked/commented) in a group recently, require 1–2 manual engagements before the first post.
+C. Add Explicit Transparency
+Extension popup and Django admin must display a disclaimer: "This tool assists with drafting posts. You must manually click Post and comply with Facebook’s Community Standards."
+This reclassifies the tool as a productivity aid, not a bot.
+D. Maintain Manual Fallback
+Admin panel "Copy Post for Group" feature (plain text + image links) so users can post entirely manually if the extension fails or if they prefer full manual control.
+4. Summary Verdict
+Component	Current Status	Safe?
+stealth_bot.py (server-side posting)	High-risk automation	❌ Unsafe — datacenter IP, full DOM automation
+extension/content.js (auto-click Post)	High-risk automation	❌ Unsafe — React fiber injection, auto-clicking, spoofing
+facebook_groups.py (Graph API)	Deprecated/non-functional	⚠️ Obsolete — Meta closed this pathway in 2024
+scraper/scraper.js (group scraping)	Data harvesting	❌ Unsafe — violates scraping policy
+Backend queue/analytics models	Well-designed	✅ Safe — no policy issue with tracking/metadata
+Bottom line: The current codebase is built as a bot, not an assistant. To satisfy Facebook’s Terms and Anti-Spam policy, the architecture must shift so that the human user is the only entity who triggers the final Post action, while the system merely prepares, varies, schedules, and tracks.
+
+
+Start New Task
+Sponsored
+Sentry's
+Sentry's | Visual Debugging with User Sessi ...
+Sentry's Session Replay feature addresses the gap between abstract error logs and understanding

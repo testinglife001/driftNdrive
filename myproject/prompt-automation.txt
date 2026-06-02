@@ -1,0 +1,545 @@
+# Production-Ready Django + Playwright Browser DOM Automation System
+## Project Overview
+Generate a complete enterprise-grade Django Browser DOM Automation System inside:
+automobile/extension/
+The system must intelligently detect DOM fields dynamically and auto-fill automobile listing forms serially in this EXACT ORDER:
+Vehicle Type → Location → Year → Make → Model → Mileage → Body Type → Condition → Price → Fuel Type → Transmission → Description → Photos
+The automation system must be production-ready, modular, scalable, reusable, and capable of handling modern JavaScript websites including React, Vue, Angular, AJAX-based forms, Shadow DOM, dynamic dropdowns, and hidden upload elements.
+# CORE REQUIREMENTS
+Build a highly advanced browser automation engine using:
+* Django
+* Playwright
+* BeautifulSoup4
+* Dynamic DOM Detection
+* Intelligent Field Matching
+* Auto Dropdown Selection
+* Auto Retry System
+* Smart Waiting System
+* Dynamic Input Detection
+* Facebook Group Auto Posting System
+* Image URL Upload & Preview Rendering
+* Anti-Detection Browser Automation
+* Dynamic JavaScript Injection
+* Shadow DOM Handling
+* Iframe Handling
+* AJAX/SPA Form Support
+The automation system MUST work even when websites use:
+* different field names
+* different placeholders
+* different labels
+* dynamic IDs
+* dynamic classes
+* React/Vue-generated fields
+* hidden upload fields
+* lazy-loaded form elements
+
+# PROJECT STRUCTURE
+Generate COMPLETE FULL CODES for ALL files.
+project_root/
+│
+├── manage.py
+├── requirements.txt
+│
+├── config/
+│   ├── __init__.py
+│   ├── settings.py
+│   ├── urls.py
+│   ├── asgi.py
+│   └── wsgi.py
+│
+├── automobile/
+│   ├── __init__.py
+│   ├── apps.py
+│   ├── models.py
+│   ├── admin.py
+│   ├── views.py
+│   ├── serializers.py
+│   ├── services.py
+│   ├── utils.py
+│   │
+│   ├── extension/
+│   │   ├── __init__.py
+│   │   ├── base_browser.py
+│   │   ├── dom_detector.py
+│   │   ├── intelligent_matcher.py
+│   │   ├── field_sequence.py
+│   │   ├── auto_filler.py
+│   │   ├── dropdown_handler.py
+│   │   ├── dynamic_wait.py
+│   │   ├── field_injector.py
+│   │   ├── image_handler.py
+│   │   ├── facebook_poster.py
+│   │   ├── playwright_helpers.py
+│   │   ├── shadow_dom_handler.py
+│   │   ├── iframe_handler.py
+│   │   ├── ajax_handler.py
+│   │   ├── anti_detection.py
+│   │   ├── retry_engine.py
+│   │   ├── screenshot_manager.py
+│   │   ├── logger.py
+│   │   ├── config.py
+│   │   └── helpers.py
+│   │
+│   ├── management/
+│   │   ├── __init__.py
+│   │   └── commands/
+│   │       ├── __init__.py
+│   │       └── run_automation.py
+│   │
+│   └── migrations/
+│
+└── requirements.txt
+
+
+# AUTOMOBILE MODEL REQUIREMENTS
+Create a production-ready Vehicle model containing:
+* vehicle_type
+* location
+* year
+* make
+* model
+* mileage
+* body_type
+* condition
+* price
+* fuel_type
+* transmission
+* description
+* image_urls
+* created_at
+* updated_at
+Requirements:
+* Store multiple image URLs
+* Use JSONField for image URLs
+* Add indexes where appropriate
+* Include model methods
+* Add admin configuration
+* Add serializer support
+# PLAYWRIGHT REQUIREMENTS
+The automation MUST use:
+* Playwright Python
+* Chromium Browser
+* Persistent Browser Contexts
+* Browser Reuse
+* Async Playwright APIs
+* Headless & Non-Headless Modes
+* Stealth / Anti-Detection Setup
+Implement:
+* custom user-agent
+* browser fingerprint masking
+* disable automation detection
+* persistent session storage
+* cookie reuse
+* local storage reuse
+* stealth browser context
+# AUTOMATION WORKFLOW
+The automation MUST detect and fill fields STRICTLY in this order:
+1. Vehicle Type
+2. Location
+3. Year
+4. Make
+5. Model
+6. Mileage
+7. Body Type
+8. Condition
+9. Price
+10. Fuel Type
+11. Transmission
+12. Description
+13. Photos
+The system must NEVER skip sequence order.
+Each field MUST be validated before moving to the next field.
+# FIELD DETECTION SYSTEM
+Implement intelligent DOM field detection capable of detecting fields using:
+* label text
+* placeholder text
+* input name
+* input id
+* aria-label
+* nearby text
+* CSS selectors
+* XPath selectors
+* dropdown labels
+* React dynamic fields
+* Vue dynamic fields
+* Shadow DOM elements
+* iframe-contained inputs
+* hidden upload fields
+* dynamically rendered AJAX fields
+The system must dynamically scan the DOM and intelligently map fields.
+Implement:
+* fuzzy text matching
+* semantic field matching
+* keyword scoring
+* similarity ranking
+* confidence scoring
+* fallback selector strategies
+# VEHICLE TYPE LOGIC
+FIRST detect Vehicle Type field.
+Automatically select:
+Car
+OR
+Van
+
+Always prioritize:
+Car/Van
+If radio button exists:
+→ click radio button
+If dropdown exists:
+→ select matching dropdown option
+If autocomplete exists:
+→ type and select suggestion
+# LOCATION LOGIC
+Automatically fill:
+Dhaka, Bangladesh
+Support:
+* Google Places inputs
+* autocomplete fields
+* React location inputs
+* AJAX-loaded suggestions
+# YEAR LOGIC
+Fetch year dynamically from:
+Vehicle.objects.get(id=vehicle_id)
+The system must intelligently detect:
+* year dropdowns
+* text inputs
+* searchable selects
+* custom React selects
+# MAKE LOGIC
+Fetch make dynamically from database.
+Support:
+* dropdown selection
+* autocomplete typing
+* async suggestions
+* React searchable selects
+# MODEL LOGIC
+Fetch model dynamically from database.
+The automation engine must intelligently wait for model fields to appear after make selection.
+# MILEAGE LOGIC
+Detect Mileage field.
+IF mileage field DOES NOT EXIST:
+→ dynamically inject/create mileage field using JavaScript.
+Then populate mileage value from database.
+Support:
+* KM
+* miles
+* numeric-only inputs
+* masked inputs
+# BODY TYPE LOGIC
+Create/add Body Type field if missing.
+Automatically select:
+Van
+OR
+Small Car
+Support:
+* dropdowns
+* radio buttons
+* dynamic selects
+* React custom components
+# CONDITION LOGIC
+Always select:
+Excellent
+If field missing:
+→ dynamically inject field.
+Support:
+* radio buttons
+* dropdowns
+* clickable cards
+* custom selectors
+# PRICE LOGIC
+Fetch price dynamically from Vehicle database object.
+Support:
+* currency formatting
+* masked price inputs
+* dynamically formatted fields
+* live validation fields
+# FUEL TYPE LOGIC
+Create field if missing.
+Fetch fuel type dynamically from database.
+Support:
+* dropdowns
+* autocomplete
+* radio groups
+* dynamic AJAX suggestions
+# TRANSMISSION LOGIC
+Always select:
+Automatic
+If field missing:
+→ dynamically inject dropdown field.
+Support:
+* radio buttons
+* searchable selects
+* dynamic dropdowns
+# DESCRIPTION LOGIC
+Fetch description dynamically from Vehicle object.
+Support:
+* textarea
+* contenteditable div
+* React editors
+* rich text editors
+* Quill editors
+* Draft.js editors
+* TinyMCE
+* CKEditor
+The automation must intelligently detect editor type.
+# PHOTO HANDLING
+Fetch image URLs from Vehicle model.
+The automation MUST:
+1. Download images locally
+2. Convert images into proper files
+3. Upload via browser file input
+4. Detect hidden upload fields
+5. Upload multiple images
+6. Wait for upload completion
+7. Verify image previews appear
+8. Support drag-and-drop upload zones
+Implement:
+* temporary image storage
+* upload retry system
+* upload validation
+* image preview detection
+# DOM AUTOMATION ENGINE
+Implement advanced automation features:
+* intelligent sequential field filling
+* dynamic waiting system
+* retry mechanism
+* stale element recovery
+* automatic scrolling
+* hidden element interaction
+* iframe handling
+* shadow DOM traversal
+* AJAX loading support
+* SPA navigation handling
+* React hydration waiting
+* Vue rendering detection
+# PLAYWRIGHT AUTOMATION ENGINE
+Implement:
+* async Playwright architecture
+* reusable browser contexts
+* persistent sessions
+* page lifecycle management
+* popup handling
+* network idle detection
+* automatic timeout recovery
+* intelligent wait strategies
+* browser crash recovery
+Support:
+* Chromium
+* persistent user data dir
+* session restoration
+# FACEBOOK GROUP POST AUTOMATION
+Create advanced Facebook Group posting automation.
+Features:
+* open Facebook groups
+* create group post
+* paste vehicle description
+* upload multiple images
+* use image URLs from Vehicle model
+* verify image previews before publish
+* support multiple Facebook groups
+* delayed posting support
+* automatic publishing
+* persistent login sessions
+Implement:
+* Facebook navigation engine
+* group selector system
+* post editor detection
+* image upload verification
+* posting confirmation detection
+# FACEBOOK POST CONTENT FORMAT
+Generate formatted Facebook post content like:
+Year Make Model
+Mileage
+Fuel Type
+Transmission
+Price
+Location
+Description
+Images uploaded from image URLs MUST appear as Facebook image previews before publishing.
+# INTELLIGENT MATCHING SYSTEM
+
+Build an advanced intelligent matching engine using:
+
+* fuzzy matching
+* cosine similarity
+* keyword scoring
+* text normalization
+* semantic matching
+* confidence ranking
+
+The system must intelligently match fields even when labels differ.
+
+Examples:
+
+```text
+Mileage → KM Driven → Odometer → Distance
+Price → Cost → Amount
+Make → Brand
+Model → Variant
+```
+
+---
+
+# ADVANCED FEATURES
+
+Implement ALL:
+
+* dynamic field matcher
+* fuzzy text matching
+* automatic dropdown option matching
+* field validation
+* sequential execution engine
+* detailed structured logs
+* screenshot capture on failure
+* headless mode support
+* configurable delays
+* browser reuse
+* automatic retries
+* browser crash recovery
+* session persistence
+* intelligent DOM rescanning
+* JavaScript fallback injection
+* network idle detection
+* AJAX completion detection
+
+---
+
+# RETRY SYSTEM
+
+Implement enterprise-grade retry handling:
+
+* configurable retries
+* exponential backoff
+* stale element retries
+* timeout retries
+* selector fallback retries
+* upload retries
+* network recovery
+
+---
+
+# SCREENSHOT & LOGGING SYSTEM
+
+Generate:
+
+* structured logging
+* automation logs
+* error logs
+* debug logs
+* screenshot capture on failures
+* HTML dump capture
+* failed DOM snapshot saving
+
+Store logs in:
+
+```text
+logs/
+screenshots/
+debug/
+```
+
+---
+
+# CONFIGURATION SYSTEM
+
+Create configurable settings for:
+
+* headless mode
+* timeout values
+* retry counts
+* delays
+* browser executable paths
+* Facebook group URLs
+* upload directories
+* user agents
+
+Use environment variables where appropriate.
+
+---
+
+# MANAGEMENT COMMANDS
+
+Generate Django management commands:
+
+```bash
+python manage.py run_automation fill_form --id=1
+
+python manage.py run_automation facebook_post --id=1
+```
+
+Support additional options:
+
+```bash
+--headless
+--debug
+--delay
+--group
+--reuse-session
+```
+
+---
+
+# REQUIREMENTS.TXT
+
+Generate complete requirements.txt including:
+
+* Django
+* playwright
+* beautifulsoup4
+* requests
+* Pillow
+* fuzzywuzzy
+* python-Levenshtein
+* lxml
+* aiofiles
+* python-dotenv
+* fake-useragent
+* loguru
+* tenacity
+
+Include Playwright installation instructions:
+
+```bash
+playwright install
+```
+
+---
+
+# OUTPUT REQUIREMENTS
+
+Generate FULL COMPLETE CODES for ALL FILES.
+
+DO NOT generate partial snippets.
+
+Generate:
+
+* imports
+* classes
+* async functions
+* models
+* automation logic
+* helper methods
+* settings
+* management commands
+* retry systems
+* logging systems
+* DOM detection systems
+* image upload systems
+* Playwright browser systems
+* Facebook posting systems
+# IMPORTANT
+The generated code MUST be:
+* production-ready
+* modular
+* scalable
+* reusable
+* enterprise-grade
+* async architecture
+* clean code
+* professional
+* fully functional
+* properly structured
+* highly maintainable
+The system MUST use Playwright instead of Selenium everywhere.
+Do NOT use Selenium anywhere in the project.
+Use modern Playwright best practices throughout the entire architecture.

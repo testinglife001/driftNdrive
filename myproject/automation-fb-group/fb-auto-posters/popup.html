@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { width: 350px; font-family: sans-serif; padding: 15px; }
+        .group-input { margin-bottom: 8px; display: flex; }
+        input { flex-grow: 1; padding: 5px; }
+        .btn { cursor: pointer; padding: 8px; margin-top: 10px; width: 100%; }
+        #car-details { margin-top: 10px; font-size: 0.8em; color: #555; }
+    </style>
+</head>
+<body>
+    <h3>Automobile Poster</h3>
+    <input type="text" id="car-id" placeholder="Enter Automobile ID">
+    <button id="fetch-data" class="btn">Fetch Data</button>
+    <div id="car-details"></div>
+    
+    <hr>
+    <h4>Facebook Group URLs</h4>
+    <div id="url-container">
+        <div class="group-input"><input type="text" class="fb-url" placeholder="https://facebook.com/groups/..."></div>
+    </div>
+    <button id="add-url" style="width: 100%;">+ Add Another Group</button>
+    
+    <button id="start-post" class="btn" style="background: #1877F2; color: white;">Post to Groups</button>
+
+    <script src="popup.js"></script>
+</body>
+</html>

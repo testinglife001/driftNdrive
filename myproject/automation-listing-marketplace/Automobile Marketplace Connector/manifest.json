@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Automobile Marketplace Connector",
+  "version": "1.0",
+  "permissions": ["storage", "tabs", "activeTab"],
+  "host_permissions": [
+    "http://localhost:8000/*", 
+    "https://www.facebook.com/marketplace/create/vehicle/*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.facebook.com/marketplace/create/vehicle/*"],
+      "js": ["content.js"]
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+<!-- popup/popup.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auto → FB Marketplace</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <!-- Auth Section -->
+  <div id="auth-section" class="section">
+    <div class="header">
+      <span class="logo">🚗</span>
+      <span class="title">Auto → FB Marketplace</span>
+    </div>
+
+    <!-- Login Form -->
+    <div id="login-form">
+      <div class="field">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Your username" />
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Your password" />
+      </div>
+      <button id="login-btn" class="btn btn-primary">Log In</button>
+      <div id="login-error" class="error-text hidden"></div>
+    </div>
+
+    <!-- Logged In State -->
+    <div id="logged-in" class="hidden">
+      <div class="user-info">
+        <span>✅ Connected to Automobile</span>
+        <button id="logout-btn" class="btn btn-text">Log Out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rate Limit Status -->
+  <div id="rate-limit-section" class="section hidden">
+    <div class="rate-info">
+      <span class="rate-label">Listings Today</span>
+      <span class="rate-value"><span id="daily-count">0</span> / 25</span>
+    </div>
+    <div class="rate-bar">
+      <div id="rate-bar-fill" class="rate-bar-fill"></div>
+    </div>
+  </div>
+
+  <!-- Automobile Selection -->
+  <div id="auto-section" class="section hidden">
+    <div class="section-title">Select Automobile to List</div>
+
+    <!-- Search by ID -->
+    <div class="field">
+      <label for="auto-id">Automobile ID</label>
+      <div class="id-input-row">
+        <input
+          type="number"
+          id="auto-id"
+          placeholder="Enter ID"
+          min="1"
+        />
+        <button id="fetch-btn" class="btn btn-primary btn-small">Fetch</button>
+      </div>
+    </div>
+
+    <!-- Or browse list -->
+    <div class="divider-text">— or browse —</div>
+    <button id="browse-btn" class="btn btn-secondary btn-full">
+      Browse My Automobiles
+    </button>
+
+    <!-- Auto Preview -->
+    <div id="auto-preview" class="hidden">
+      <div class="preview-card">
+        <div id="preview-image" class="preview-image">No Image</div>
+        <div class="preview-details">
+          <div id="preview-title" class="preview-title"></div>
+          <div id="preview-price" class="preview-price"></div>
+          <div id="preview-meta" class="preview-meta"></div>
+        </div>
+      </div>
+      <button id="create-listing-btn" class="btn btn-primary btn-full">
+        🚀 Create Facebook Listing
+      </button>
+    </div>
+
+    <!-- Auto List -->
+    <div id="auto-list" class="hidden">
+      <div id="auto-list-items"></div>
+    </div>
+  </div>
+
+  <!-- Status Messages -->
+  <div id="status-section" class="section hidden">
+    <div id="status-message" class="status-msg"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

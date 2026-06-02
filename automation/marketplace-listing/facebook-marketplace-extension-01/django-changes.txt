@@ -1,0 +1,38 @@
+'''
+urls.py — add to your automobile app
+from django.urls import path, include
+from rest_framework.routers import DefaultRouter
+from . import views
+
+router = DefaultRouter()
+router.register(r'listings', views.ListingViewSet)
+urlpatterns = [path('api/', include(router.urls))]
+
+---
+# serializers.py — include Cloudinary effective_url
+class ListingSerializer(serializers.ModelSerializer):
+    images = serializers.SerializerMethodField()
+    thumbnail = serializers.SerializerMethodField()
+
+    def get_images(self, obj):
+        return [img.effective_url for img in obj.images.all()]
+
+    def get_thumbnail(self, obj):
+        first = obj.images.first()
+        return first.effective_url if first else None
+
+    class Meta:
+        model = Listing
+        fields = [
+            'id', 'title', 'price', 'description',
+            'year', 'make', 'model', 'mileage',
+            'location', 'images', 'thumbnail'
+        ]
+
+---
+# settings.py — allow extension origin in CORS
+CORS_ALLOWED_ORIGINS = [
+    "chrome-extension://YOUR_EXTENSION_ID",
+]
+# pip install django-cors-headers
+'''

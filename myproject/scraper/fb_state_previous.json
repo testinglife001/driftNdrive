@@ -1,0 +1,153 @@
+{
+  "cookies": [
+    {
+      "name": "datr",
+      "value": "CyLfaefPQOodTx21d9xMx48n",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": 1810790923.547588,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "sb",
+      "value": "CyLfaThSTcqsB79b00gt-Ps5",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": 1810790975.452007,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "wd",
+      "value": "1280x720",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": 1776835810,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "dpr",
+      "value": "1.0000000298023224",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": 1776835810,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "locale",
+      "value": "en_GB",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": 1776835750.57488,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "c_user",
+      "value": "61555300995029",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": 1807766975.731622,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "fr",
+      "value": "2IFrxNKABpRjhvdQj.AWdCnv7YcDI7HKJU5Sy6gJNsDQAIs2hK1TTBEu2f7EoO60sd2gk.Bp3yI_..AAA.0.0.Bp3yI_.AWeyZ7zW8YATY2qXXG1A1dLnAiI",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": 1784006975.73178,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "xs",
+      "value": "2%3A6watcSVtyCzjhw%3A2%3A1776230973%3A-1%3A-1%3A%3AAcxZud-mgw0S8EMaaWFuh7sshf0TIn1E3X8k2JYvMw",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": 1807766975.731897,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "presence",
+      "value": "C%7B%22t3%22%3A%5B%5D%2C%22utc3%22%3A1776231010900%2C%22v%22%3A1%7D",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    }
+  ],
+  "origins": [
+    {
+      "origin": "https://www.facebook.com",
+      "localStorage": [
+        {
+          "name": "CacheStorageVersion",
+          "value": "3b"
+        },
+        {
+          "name": "mw_encrypted_backups_restore_upsell_first_impression_time_key",
+          "value": "1776230978264"
+        },
+        {
+          "name": "Session",
+          "value": "9aephd:1776231045001"
+        },
+        {
+          "name": "banzai:last_storage_flush",
+          "value": "1776230926299.4001"
+        },
+        {
+          "name": "screen_time_period_logging_facebook",
+          "value": "{\"actorId\":\"61555300995029\",\"currentIntervalLastTick\":1776231011,\"currentIntervalStart\":1776230978,\"initRemoteAgg\":{\"timestamp\":1776230982,\"today_s\":4000},\"intervals\":[],\"lastCallbackAttempt\":1776230978,\"localStorageId\":\"36252941\",\"syncedL24HS\":null,\"syncedTodayS\":null}"
+        },
+        {
+          "name": "mutex_banzai",
+          "value": "ozt8yl:1776231006733"
+        },
+        {
+          "name": "last_headload_time",
+          "value": "1776231002624"
+        },
+        {
+          "name": "RSTData",
+          "value": "{}"
+        },
+        {
+          "name": "hb_timestamp",
+          "value": "1776230925670"
+        },
+        {
+          "name": "bdz_playback_state",
+          "value": "{\"session_key\":\"mnlbntkn\",\"buffer_length\":60}"
+        },
+        {
+          "name": "ares_last_signal_flush",
+          "value": "1775366980727"
+        },
+        {
+          "name": "signal_flush_timestamp",
+          "value": "1776230925727"
+        },
+        {
+          "name": "MqttGlobalStreamCounter:count-updated",
+          "value": "{\"__t\":1776231010630,\"__v\":[\"{\\\"key\\\":\\\"025e4833-a821-4bdb-93e1-23d781d35b56\\\",\\\"event\\\":\\\"UPDATE\\\",\\\"value\\\":{\\\"totalConnectionStreams\\\":1}}\"]}"
+        }
+      ]
+    }
+  ]
+}

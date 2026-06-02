@@ -1,0 +1,37 @@
+# Optional extras for automation/integrations.
+# Install directly only if you install base separately:
+#   pip install -r requirements-base.txt
+#   pip install -r more-requirements.txt
+
+# Browser automation
+playwright==1.54.0
+playwright-stealth==2.0.0
+selenium==4.28.1
+undetected-chromedriver==3.5.5
+
+# AI / media extras
+gTTS==2.5.4
+tqdm==4.67.3
+
+# Google APIs (YouTube/OAuth flows)
+google-api-python-client==2.186.0
+google-auth==2.41.1
+google-auth-oauthlib==1.2.3
+
+# Meta/Facebook SDK
+facebook_business==24.0.1
+
+# Async scraping/network helpers
+aiohttp==3.13.3
+aiohappyeyeballs==2.6.1
+aiosignal==1.4.0
+attrs==25.4.0
+frozenlist==1.8.0
+multidict==6.7.1
+propcache==0.4.1
+yarl==1.23.0
+
+# Optional utility/runtime extras
+python-crontab==3.3.0
+pycountry==26.2.16
+curlify==3.0.0

@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Auto Poster - Facebook Groups",
+  "version": "1.0.0",
+  "description": "Automates posting automobile listings from a Django admin panel to multiple Facebook groups via DOM simulation. Complies with Facebook TOS — no unauthorized API usage.",
+  "permissions": [
+    "tabs",
+    "activeTab",
+    "storage",
+    "scripting",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "https://www.facebook.com/*",
+    "https://m.facebook.com/*",
+    "YOUR_WEBSITE_DOMAIN/*",
+    "https://res.cloudinary.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.facebook.com/groups/*",
+        "https://m.facebook.com/groups/*"
+      ],
+      "js": [
+        "content/utils.js",
+        "content/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

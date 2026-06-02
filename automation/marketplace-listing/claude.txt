@@ -1,0 +1,90 @@
+Extension architecture
+File structure
+A Manifest V3 Chrome extension — all files in one folder ready to load unpacked.
+📁 automobile-fb-extension/
+├── manifest.json required
+├── popup.html UI
+├── popup.js UI logic
+├── background.js service worker
+├── content.js FB DOM injector
+├── styles.css
+└── 📁 icons/
+├── icon16.png
+├── icon48.png
+└── icon128.png
+Flow overview
+How data travels
+From your Django database all the way to Facebook's form fields.
+01
+Django API
+Returns car data as JSON via a new endpoint
+02
+Popup UI
+User picks a listing to post
+03
+Background script
+Coordinates tabs and message passing
+04
+Content script
+Fills Facebook's DOM with your data
+05
+Image fetch
+Cloudinary URL → Blob → FileList injection
+Code files
+manifest.json
+background.js
+content.js
+popup.js
+Django changes
+// manifest.json — Manifest V3
+{
+  "manifest_version": 3,
+  "name": "Car Earth → FB Marketplace",
+  "version": "1.0.0",
+  "permissions": [
+    "activeTab", "scripting",
+    "storage", "tabs"
+  ],
+  "host_permissions": [
+    "https://www.facebook.com/*",
+    "http://localhost:8000/*",   // dev
+    "https://yourapp.com/*"        // prod
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [{
+    "matches": ["https://www.facebook.com/marketplace/create/*"],
+    "js": ["content.js"],
+    "run_at": "document_idle"
+  }],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": { "48": "icons/icon48.png" }
+  }
+}
+Field mapping
+Django → Facebook form
+How each model field maps to a Facebook form element.
+title
+input[placeholder*="title" i] — setReactField
+price
+input[placeholder*="price" i] — numeric string
+category
+Click [aria-label*="category"], then pick "Vehicles" from [role="option"]
+location
+Type in location input → wait for autocomplete → click first suggestion
+description
+textarea[placeholder*="description" i] — setReactField
+year / make / model
+Match by aria-label text — vehicle subcategory fields
+images
+Cloudinary URL → fetch → Blob → DataTransfer → input[type="file"]
+tags
+Append comma-separated tags to description (tags field not DOM-stable)
+Rate limiting & compliance
+Stay within the rules
+Built-in 30-minute cooldown between posts in popup.js prevents burst posting. Store timestamps in chrome.storage.local so they persist across sessions.
+Never auto-click the final submit button. Always let the user review and manually publish. This is the critical compliance boundary — automation that posts without human confirmation violates FB Marketplace policy.
+Keep CORS in Django scoped to your exact extension ID. Never use CORS_ALLOW_ALL_ORIGINS = True in production — it exposes your token endpoint.
+Show popup.html ↗ How to install unpacked ↗ Handling FB selector drift ↗

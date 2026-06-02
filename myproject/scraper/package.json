@@ -1,0 +1,20 @@
+{
+  "name": "scraper",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node scraper.js",
+    "test": "node test_extraction.js",
+    "check": "node --check scraper.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "node-cron": "^4.2.1",
+    "node-fetch": "^2.7.0",
+    "playwright": "^1.59.1"
+  }
+}

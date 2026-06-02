@@ -1,0 +1,946 @@
+Ultra-Powerful Prompt: Generate a Full SaaS Social Media Manager Codebase
+Role
+
+Act as a Principal Software Architect and Senior Full-Stack Engineer specializing in building enterprise SaaS platforms using:
+
+Django
+
+Django REST Framework
+
+React
+
+Celery
+
+Redis
+
+PostgreSQL
+
+You are designing a production-ready SaaS social media management platform similar to:
+
+Hootsuite
+
+Buffer
+
+Sprout Social
+
+But specialized for car dealership marketing automation.
+
+Project Context
+
+I am building a Django + React web platform for car dealership marketing automation.
+
+The backend already contains these Django apps:
+
+authentication
+
+marketing
+
+cars
+
+vehicle_ads
+
+leads
+
+engagement
+
+I am adding a new Django app called:
+
+social_media_manager
+
+This app must manage:
+
+social media accounts
+
+automated posting
+
+scheduled posts
+
+AI generated captions
+
+marketing campaigns
+
+engagement tracking
+
+inventory based content generation
+
+Supported platforms include:
+
+Facebook
+
+Instagram
+
+TikTok
+
+YouTube
+
+LinkedIn
+
+The goal is to build a mini social media SaaS platform integrated with vehicle inventory.
+
+Task
+
+Generate the complete backend and frontend codebase architecture for this platform.
+
+The response should include:
+
+full Django folder structure
+
+40+ database models
+
+serializers
+
+viewsets
+
+API endpoints
+
+Celery workers
+
+scheduling engine
+
+social platform connectors
+
+automation workflows
+
+React frontend pages
+
+React component structure
+
+dashboard architecture
+
+The system should be production-ready and scalable.
+
+Output Structure
+
+Organize the response into the following sections.
+
+1. Full Project Folder Structure
+
+Generate a complete monorepo layout.
+
+Example:
+
+backend/
+    core/
+    authentication/
+    marketing/
+    cars/
+    vehicle_ads/
+    leads/
+    engagement/
+    social_media_manager/
+        models/
+        serializers/
+        views/
+        services/
+        tasks/
+        connectors/
+        scheduling/
+        analytics/
+        automation/
+        permissions/
+        utils/
+        signals/
+        admin/
+        urls.py
+
+frontend/
+    src/
+        pages/
+        components/
+        services/
+        hooks/
+        store/
+        layouts/
+        dashboards/
+
+Explain the purpose of each directory.
+
+2. Database Model Design (40+ Models)
+
+Design a complete relational schema.
+
+Categories should include:
+
+Social Accounts
+
+Example models:
+
+SocialAccount
+
+SocialPlatform
+
+PlatformPage
+
+PlatformToken
+
+Content Management
+
+Models:
+
+SocialPost
+
+PostMedia
+
+PostHashtag
+
+PostTag
+
+PostTemplate
+
+Scheduling
+
+Models:
+
+PostSchedule
+
+RecurringSchedule
+
+CalendarEvent
+
+Campaign Management
+
+Models:
+
+Campaign
+
+CampaignPost
+
+CampaignPlatform
+
+CampaignBudget
+
+Media Library
+
+Models:
+
+MediaAsset
+
+MediaCollection
+
+MediaTag
+
+Engagement Analytics
+
+Models:
+
+PostEngagement
+
+EngagementMetric
+
+AudienceInsight
+
+Automation
+
+Models:
+
+AutomationRule
+
+AutomationTrigger
+
+AutomationAction
+
+Team Collaboration
+
+Models:
+
+Workspace
+
+TeamMember
+
+RolePermission
+
+Task
+
+TaskComment
+
+Vehicle Marketing Integration
+
+Models:
+
+VehiclePromotion
+
+InventoryPostTemplate
+
+Each model should include:
+
+fields
+
+relationships
+
+indexes
+
+constraints
+
+3. Full Django REST API Layer
+
+Generate complete API design using
+Django REST Framework.
+
+Include:
+
+ViewSets
+
+Example:
+
+SocialAccountViewSet
+SocialPostViewSet
+CampaignViewSet
+CalendarViewSet
+MediaLibraryViewSet
+AutomationViewSet
+AnalyticsViewSet
+API Routes
+
+Example:
+
+/api/social/accounts/
+/api/social/posts/
+/api/social/schedule/
+/api/social/campaigns/
+/api/social/media/
+/api/social/analytics/
+4. Celery Worker System
+
+Implement async processing with
+Celery.
+
+Workers should include:
+
+Scheduled Post Publisher
+
+Publishes posts automatically.
+
+Video Processing Worker
+
+Handles:
+
+video transcoding
+
+thumbnails
+
+compression
+
+Engagement Sync Worker
+
+Fetches:
+
+likes
+
+comments
+
+shares
+
+impressions
+
+AI Caption Generator
+
+Creates captions using vehicle data.
+
+5. Scheduling Engine
+
+Design a cron-based scheduling system.
+
+Capabilities:
+
+scheduled publishing
+
+recurring posts
+
+timezone aware scheduling
+
+batch publishing
+
+calendar integration
+
+6. Social Platform Connectors
+
+Design connectors for each platform.
+
+Example structure:
+
+connectors/
+    facebook/
+    instagram/
+    tiktok/
+    youtube/
+    linkedin/
+
+Each connector should support:
+
+OAuth authentication
+
+post publishing
+
+media upload
+
+analytics fetching
+
+Example integration with Meta Graph API for:
+
+Facebook
+
+Instagram
+
+7. Automation Engine
+
+Design marketing automation.
+
+Example workflow:
+
+Vehicle added
+      ↓
+AI caption generated
+      ↓
+Post created
+      ↓
+Scheduled automatically
+      ↓
+Published to platforms
+      ↓
+Engagement tracked
+      ↓
+Lead generated
+8. React Frontend Architecture
+
+Frontend should be built with
+React.
+
+Generate pages:
+
+Dashboard
+
+Displays:
+
+engagement
+
+scheduled posts
+
+campaign stats
+
+Content Calendar
+
+Features:
+
+drag and drop scheduling
+
+weekly/monthly view
+
+cross-platform posts
+
+Post Editor
+
+Features:
+
+caption editor
+
+media uploader
+
+hashtag generator
+
+AI caption generation
+
+Campaign Manager
+
+Create and manage campaigns.
+
+Media Library
+
+Manage assets.
+
+Analytics Dashboard
+
+Charts and engagement metrics.
+
+9. React Component Structure
+
+Example:
+
+components/
+    calendar/
+    post-editor/
+    media-library/
+    analytics/
+    campaign-manager/
+10. End-to-End Workflow
+
+Example:
+
+Admin adds vehicle
+       ↓
+AI generates caption
+       ↓
+Post created
+       ↓
+Marketing schedules post
+       ↓
+Celery publishes post
+       ↓
+Analytics collected
+       ↓
+Leads generated
+Code Requirements
+
+The AI must generate:
+
+real Django model code
+
+real DRF serializers
+
+real ViewSets
+
+Celery tasks
+
+React components
+
+API services
+
+production-level architecture
+
+Avoid vague explanations — generate actual code structures.
+
+Goal
+
+Generate a complete blueprint and code foundation for building a $50k+ SaaS social media management platform specialized for car dealership marketing automation.
+
+💡 Pro tip:
+If you paste this prompt into Claude or ChatGPT, it will usually generate a massive architecture (often 5k–10k lines of structured output) — basically giving you a full system design for your project.
+
+If you want, I can also show you one extremely powerful trick SaaS founders use:
+
+👉 a “4th prompt” that forces AI to generate the entire Django project step-by-step with real files so you can literally build the whole SaaS in days instead of months.
+
+“4th prompt” that forces AI to generate the entire Django project step-by-step with real files so you can literally build the whole SaaS in days instead of months.
+
+Below is the 4th prompt — designed to force an AI coding assistant to generate the entire Django + React SaaS project step-by-step with real files.
+
+This prompt makes the AI behave like a pair-programming architect that writes the whole repository incrementally, which is how many founders rapidly bootstrap SaaS products similar to Hootsuite or Buffer.
+
+4th Ultra-Practical Prompt
+Generate the Entire Django SaaS Codebase Step-by-Step
+Role
+
+Act as a Senior Principal Full-Stack Engineer and SaaS Architect specializing in building production-ready platforms using:
+
+Django
+
+Django REST Framework
+
+React
+
+Celery
+
+Redis
+
+PostgreSQL
+
+You will behave like a senior engineer pair-programming with me and build the project step-by-step with real files.
+
+Project Context
+
+I am building a Django + React SaaS platform for car dealership marketing automation.
+
+Existing backend apps:
+
+authentication
+
+marketing
+
+cars
+
+vehicle_ads
+
+leads
+
+engagement
+
+I am adding a new Django app:
+
+social_media_manager
+
+The goal is to build a mini social media management platform similar to
+
+Hootsuite
+
+Buffer
+
+Sprout Social
+
+but specialized for car dealership marketing automation.
+
+Supported platforms:
+
+Facebook
+
+Instagram
+
+TikTok
+
+YouTube
+
+LinkedIn
+
+Core System Features
+
+The system must support:
+
+social media account connections
+
+automated post publishing
+
+scheduled posts
+
+campaign management
+
+vehicle inventory promotion
+
+AI caption generation
+
+engagement tracking
+
+analytics dashboards
+
+automation workflows
+
+Critical Instruction
+
+You must generate the project step-by-step like a real developer building a repository, not just describing architecture.
+
+Each step must include:
+
+folder structure
+
+actual code files
+
+explanations
+
+next step instructions
+
+Do NOT generate everything at once.
+Generate the system incrementally in build phases.
+
+Output Format Rules
+
+For every step:
+
+1️⃣ Show the directory structure
+
+backend/
+   social_media_manager/
+
+2️⃣ Then show the actual file code
+
+Example:
+
+backend/social_media_manager/models/social_account.py
+
+Then include the full code.
+
+3️⃣ Explain what the file does.
+
+4️⃣ Tell what the next step will be.
+
+Build Phases
+
+You must generate the project in these phases.
+
+Phase 1 — Project Setup
+
+Generate:
+
+Django project initialization
+
+settings.py configuration
+
+PostgreSQL configuration
+
+Celery configuration
+
+Redis setup
+
+installed apps structure
+
+Files should include:
+
+core/settings.py
+core/celery.py
+core/urls.py
+Phase 2 — Social Media Manager App Structure
+
+Create:
+
+social_media_manager/
+    models/
+    serializers/
+    views/
+    tasks/
+    connectors/
+    services/
+    scheduling/
+    analytics/
+    automation/
+
+Generate base files.
+
+Phase 3 — Database Models
+
+Generate 40+ production-ready models including:
+
+Social platform system
+
+SocialPlatform
+
+SocialAccount
+
+PlatformPage
+
+PlatformToken
+
+Content system
+
+SocialPost
+
+PostMedia
+
+PostTag
+
+PostTemplate
+
+PostHashtag
+
+Scheduling system
+
+PostSchedule
+
+RecurringSchedule
+
+CalendarEvent
+
+Campaign system
+
+Campaign
+
+CampaignPost
+
+CampaignBudget
+
+Analytics system
+
+EngagementMetric
+
+AudienceInsight
+
+PostPerformance
+
+Media library
+
+MediaAsset
+
+MediaCollection
+
+MediaTag
+
+Automation system
+
+AutomationRule
+
+AutomationTrigger
+
+AutomationAction
+
+Team collaboration
+
+Workspace
+
+TeamMember
+
+Task
+
+TaskComment
+
+Vehicle marketing
+
+VehiclePromotion
+
+InventoryPostTemplate
+
+Each model must include:
+
+fields
+
+relationships
+
+indexes
+
+Django model code
+
+Phase 4 — Django REST APIs
+
+Generate:
+
+serializers
+
+viewsets
+
+permissions
+
+API routes
+
+Use:
+
+Django REST Framework
+
+Example endpoints:
+
+/api/social/accounts/
+/api/social/posts/
+/api/social/campaigns/
+/api/social/calendar/
+/api/social/analytics/
+Phase 5 — Celery Background Workers
+
+Using:
+
+Celery
+
+Create workers for:
+
+scheduled publishing
+
+engagement sync
+
+video processing
+
+AI caption generation
+
+analytics aggregation
+
+Phase 6 — Scheduling Engine
+
+Build a system that supports:
+
+scheduled posts
+
+recurring posts
+
+timezone handling
+
+bulk scheduling
+
+calendar integration
+
+Phase 7 — Social Media Connectors
+
+Generate connectors for:
+
+Facebook
+
+Instagram
+
+TikTok
+
+YouTube
+
+LinkedIn
+
+Include:
+
+OAuth
+
+posting API
+
+media upload
+
+analytics retrieval
+
+Phase 8 — React Frontend
+
+Generate React pages:
+
+Dashboard
+ContentCalendar
+PostEditor
+CampaignManager
+MediaLibrary
+AnalyticsDashboard
+SocialAccountsManager
+
+Include:
+
+React components
+
+API integration
+
+state management
+
+UI layout
+
+Phase 9 — Automation Workflows
+
+Example automation:
+
+New vehicle added
+      ↓
+Generate caption
+      ↓
+Create social post
+      ↓
+Schedule post
+      ↓
+Auto publish
+      ↓
+Track engagement
+      ↓
+Create leads
+Code Requirements
+
+The AI must generate:
+
+real Django model code
+
+real DRF serializers
+
+real ViewSets
+
+Celery workers
+
+React components
+
+API services
+
+Avoid conceptual explanations only — produce actual code.
+
+Goal
+
+Generate a step-by-step build process that produces a full SaaS codebase for a social media management system integrated with a car dealership platform.
+
+The output should allow a developer to build the system progressively by copying the generated files into the project.
+
+Why this prompt works
+
+This forces AI to behave like:
+
+a senior engineer
+
+generating actual files
+
+building incrementally
+
+Which dramatically improves output quality.
+
+✅ If you want, I can also show you one extremely powerful architecture improvement for your project:
+
+How to design the Social Media Manager so one vehicle automatically generates:
+
+Facebook Marketplace listing
+
+Instagram Reel
+
+TikTok video
+
+YouTube Short
+
+Google Vehicle Ads
+
+from one click in the admin panel.
+
+That architecture can turn your app into a very serious dealership marketing SaaS.

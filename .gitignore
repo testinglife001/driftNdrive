@@ -1,0 +1,62 @@
+# Virtual Environments
+venv/
+ENV/
+.env
+*.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Node.js
+node_modules/
+dist/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Databases
+*.sqlite3
+db.sqlite3-journal
+
+# Secrets & Tokens (Explicitly ignore known sensitive paths)
+client_secret*.json
+token*.json
+youtube_token.json
+credentials.txt
+*.key
+*.pem
+myproject/my_client_secret.json.json
+myproject/run.txt
+myproject/backend_history_versions/
+
+# IDEs & OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Project Specific Large/Temp Folders
+myproject/backend/chrome_profile/
+myproject/backend/screenshots/
+myproject/backend/temp_images/
+myproject/backend/media/
+myproject/backend/medias/
+myproject/backend/celerybeat-schedule*
+logs/
+*.log

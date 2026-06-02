@@ -1,0 +1,97 @@
+{
+  "name": "Facebook Lead Hunter",
+  "nodes": [
+    {
+      "parameters": {
+        "triggerTimes": {
+          "item": [
+            {
+              "mode": "everyX",
+              "value": 5,
+              "unit": "minutes"
+            }
+          ]
+        }
+      },
+      "name": "Cron",
+      "type": "n8n-nodes-base.cron",
+      "typeVersion": 1,
+      "position": [200, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://jsonplaceholder.typicode.com/posts/1",
+        "responseFormat": "json"
+      },
+      "name": "Get Leads",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [400, 300]
+    },
+    {
+      "parameters": {
+        "resource": "chat",
+        "operation": "create",
+        "model": "gpt-4o-mini",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Classify this post:\n\n{{$json[\"title\"]}}\n\nReturn ONLY JSON:\n{\"intent\":\"buy_car|not_relevant\",\"car_model\":\"\",\"budget\":\"\",\"confidence\":0.0}"
+          }
+        ]
+      },
+      "name": "Detect Intent",
+      "type": "n8n-nodes-base.openAi",
+      "typeVersion": 1,
+      "position": [600, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{$json[\"intent\"]}}",
+              "operation": "equal",
+              "value2": "buy_car"
+            }
+          ]
+        }
+      },
+      "name": "Filter Buyers",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [800, 300]
+    },
+    {
+      "parameters": {
+        "resource": "chat",
+        "operation": "create",
+        "model": "gpt-4o-mini",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Write a short reply for this:\n{{$json[\"title\"]}}"
+          }
+        ]
+      },
+      "name": "Generate Reply",
+      "type": "n8n-nodes-base.openAi",
+      "typeVersion": 1,
+      "position": [1000, 300]
+    }
+  ],
+  "connections": {
+    "Cron": {
+      "main": [[{ "node": "Get Leads", "type": "main", "index": 0 }]]
+    },
+    "Get Leads": {
+      "main": [[{ "node": "Detect Intent", "type": "main", "index": 0 }]]
+    },
+    "Detect Intent": {
+      "main": [[{ "node": "Filter Buyers", "type": "main", "index": 0 }]]
+    },
+    "Filter Buyers": {
+      "main": [[{ "node": "Generate Reply", "type": "main", "index": 0 }]]
+    }
+  }
+}

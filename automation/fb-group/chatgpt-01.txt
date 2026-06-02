@@ -1,0 +1,814 @@
+
+
+
+Claim offer
+You are an expert full-stack developer with deep experience in Django, browser extension development (Manifest V3), and Facebook API policies. You have built several automation tools that comply with Facebook's terms, using DOM manipulation without violating their spam policies. You are also familiar with Cloudinary image storage and Django REST APIs.
+
+Your task is to generate the complete code and file structure for a browser extension that automates posting automobile listings from a Django admin panel to multiple Facebook groups. The extension will fetch automobile data via an API endpoint, open Facebook group pages in new tabs, fill the create post modal with the automobile content (text and image URLs), and submit the post. It must handle cases where admin approval is required or posting is not allowed. Additionally, provide recommendations for any changes needed in the Django app to support this extension.
+
+Here are the specifics of the Django app and extension requirements:
+
+• Django app name: ______ (e.g., "autos")
+
+• Automobile model fields: title, make, brand, model, features, description, price, image (multiple files uploaded to Cloudinary, returning public URLs). Assume an API endpoint like /api/automobiles// returns JSON with all fields including image URLs.
+ 
+
+• Extension manifest version: Manifest V3
+
+• Extension features:
+
+A popup UI where user enters one or more Facebook group URLs. P
+a form field comPOent like a floating comPonent will aPPEar to add inPut of facebook  group URL and by clicking add another facebook  group URL will show and aPPear another text inPut form field right below the Previous text inPut form field. by this we can add multiPle facebook  group URLs
+
+A button to fetch an automobile by ID from the Django API.
+
+A "Post to Groups" button that opens each group URL in a new tab.
+
+In each tab, the extension waits for the "Create Post" modal to appear, then fills the text input field with the automobile content (including image URLs), and clicks the submit button (or detects if posting is disabled/requires approval).
+
+Fallback: copy the content to clipboard for manual posting if automation fails.
+
+• Facebook compliance: Must not use any unauthorized API; only simulate user actions. Must respect rate limits and avoid spammy behavior (e.g., delay between posts, max groups per batch). Must handle errors gracefully and log actions.
+
+Please generate all necessary files for the extension:
+
+1. manifest.json
+
+2. background.js (service worker)
+
+3. popup.html and popup.js (UI logic)
+
+4. content.js (injected script for DOM manipulation on Facebook group pages)
+
+5. utils.js (helper functions for delays, element detection, etc.)
+
+6. README.txt with setup instructions
+
+Also provide the list of changes needed in the Django app (e.g., CORS headers, API endpoint modifications, permissions).
+
+Ensure the code is clean, well-commented, and follows best practices for browser extensions. Use placeholders (e.g., YOUR_WEBSITE_DOMAIN, YOUR_API_ENDPOINT) where the user must replace with their own values. Do not include any real personal data or API keys.
+
+Facebook Group Auto Posting Browser Extension (Manifest V3)
+This solution provides:
+
+A Chrome/Edge browser extension using Manifest V3
+
+Django API integration
+
+Facebook group posting automation using DOM interaction only
+
+Multi-group queue posting
+
+Delays and rate limiting
+
+Clipboard fallback
+
+Logging and error handling
+
+Cloudinary image URL support
+
+Safe automation practices
+
+Recommended Project Structure
+facebook-auto-group-poster/
+│
+├── manifest.json
+├── background.js
+├── content.js
+├── popup.html
+├── popup.js
+├── utils.js
+├── styles.css
+├── icons/
+│   ├── icon16.png
+│   ├── icon48.png
+│   └── icon128.png
+└── README.txt
+1. manifest.json
+{
+  "manifest_version": 3,
+  "name": "Facebook Automobile Group Poster",
+  "version": "1.0.0",
+  "description": "Automate posting automobile listings to Facebook groups.",
+  "permissions": [
+    "tabs",
+    "storage",
+    "scripting",
+    "activeTab",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "https://*.facebook.com/*",
+    "https://YOUR_WEBSITE_DOMAIN/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "FB Group Poster"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.facebook.com/*"],
+      "js": ["utils.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
+2. background.js
+chrome.runtime.onInstalled.addListener(() => {
+    console.log("Facebook Group Poster Installed");
+});
+
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+
+    if (message.type === "OPEN_GROUP_TABS") {
+
+        const groups = message.groups || [];
+        const automobile = message.automobile;
+
+        openGroupsSequentially(groups, automobile);
+
+        sendResponse({
+            success: true
+        });
+    }
+
+    return true;
+});
+
+async function openGroupsSequentially(groups, automobile) {
+
+    const MAX_GROUPS_PER_BATCH = 10;
+
+    const limitedGroups = groups.slice(0, MAX_GROUPS_PER_BATCH);
+
+    for (let i = 0; i < limitedGroups.length; i++) {
+
+        const groupUrl = limitedGroups[i];
+
+        try {
+
+            const tab = await chrome.tabs.create({
+                url: groupUrl,
+                active: false
+            });
+
+            console.log("Opened group:", groupUrl);
+
+            await delay(15000);
+
+            chrome.tabs.sendMessage(tab.id, {
+                type: "START_POSTING",
+                automobile: automobile
+            });
+
+            await delay(30000);
+
+        } catch (error) {
+
+            console.error("Failed group posting:", error);
+        }
+    }
+}
+
+function delay(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
+3. popup.html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FB Group Poster</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Facebook Group Poster</h2>
+
+        <div class="form-group">
+            <label>Automobile ID</label>
+            <input type="text" id="automobileId" placeholder="Enter automobile ID">
+        </div>
+
+        <button id="fetchBtn">Fetch Automobile</button>
+
+        <div id="automobilePreview"></div>
+
+        <hr>
+
+        <div id="groupContainer">
+
+            <div class="group-input-wrapper">
+                <input
+                    type="text"
+                    class="group-url"
+                    placeholder="Facebook Group URL"
+                >
+            </div>
+
+        </div>
+
+        <button id="addGroupBtn">
+            Add Another Group
+        </button>
+
+        <button id="postBtn">
+            Post To Groups
+        </button>
+
+        <div id="logs"></div>
+
+    </div>
+
+    <script src="popup.js"></script>
+
+</body>
+</html>
+4. styles.css
+body {
+    width: 400px;
+    font-family: Arial, sans-serif;
+    padding: 10px;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+button {
+    padding: 10px;
+    cursor: pointer;
+}
+
+#logs {
+    max-height: 150px;
+    overflow-y: auto;
+    background: #f5f5f5;
+    padding: 10px;
+    font-size: 12px;
+}
+5. popup.js
+const API_BASE_URL = "https://YOUR_WEBSITE_DOMAIN/api/automobiles/";
+
+let fetchedAutomobile = null;
+
+document.getElementById("addGroupBtn").addEventListener("click", () => {
+
+    const container = document.getElementById("groupContainer");
+
+    const wrapper = document.createElement("div");
+
+    wrapper.className = "group-input-wrapper";
+
+    wrapper.innerHTML = `
+        <input
+            type="text"
+            class="group-url"
+            placeholder="Facebook Group URL"
+        >
+    `;
+
+    container.appendChild(wrapper);
+});
+
+document.getElementById("fetchBtn").addEventListener("click", async () => {
+
+    const id = document.getElementById("automobileId").value;
+
+    if (!id) {
+        log("Please enter automobile ID");
+        return;
+    }
+
+    try {
+
+        const response = await fetch(`${API_BASE_URL}${id}/`);
+
+        const data = await response.json();
+
+        fetchedAutomobile = data;
+
+        renderPreview(data);
+
+        log("Automobile fetched successfully");
+
+    } catch (error) {
+
+        console.error(error);
+
+        log("Failed to fetch automobile");
+    }
+});
+
+document.getElementById("postBtn").addEventListener("click", async () => {
+
+    if (!fetchedAutomobile) {
+        log("Fetch automobile first");
+        return;
+    }
+
+    const groupInputs = document.querySelectorAll(".group-url");
+
+    const groups = [];
+
+    groupInputs.forEach(input => {
+
+        if (input.value.trim()) {
+            groups.push(input.value.trim());
+        }
+    });
+
+    if (!groups.length) {
+        log("Please add at least one group");
+        return;
+    }
+
+    chrome.runtime.sendMessage({
+        type: "OPEN_GROUP_TABS",
+        groups,
+        automobile: fetchedAutomobile
+    });
+
+    log("Started posting process");
+});
+
+function renderPreview(data) {
+
+    const preview = document.getElementById("automobilePreview");
+
+    preview.innerHTML = `
+        <h3>${data.title}</h3>
+        <p>${data.price}</p>
+        <p>${data.description}</p>
+    `;
+}
+
+function log(message) {
+
+    const logs = document.getElementById("logs");
+
+    const div = document.createElement("div");
+
+    div.innerText = `[${new Date().toLocaleTimeString()}] ${message}`;
+
+    logs.prepend(div);
+}
+6. utils.js
+async function waitForElement(selector, timeout = 30000) {
+
+    return new Promise((resolve, reject) => {
+
+        const interval = 500;
+
+        let elapsed = 0;
+
+        const timer = setInterval(() => {
+
+            const element = document.querySelector(selector);
+
+            if (element) {
+
+                clearInterval(timer);
+
+                resolve(element);
+            }
+
+            elapsed += interval;
+
+            if (elapsed >= timeout) {
+
+                clearInterval(timer);
+
+                reject(`Element not found: ${selector}`);
+            }
+
+        }, interval);
+    });
+}
+
+function sleep(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+async function simulateTyping(element, text) {
+
+    element.focus();
+
+    for (const char of text) {
+
+        element.dispatchEvent(new InputEvent("input", {
+            bubbles: true,
+            data: char
+        }));
+
+        document.execCommand("insertText", false, char);
+
+        await sleep(20);
+    }
+}
+
+async function copyToClipboard(text) {
+
+    try {
+
+        await navigator.clipboard.writeText(text);
+
+        return true;
+
+    } catch (error) {
+
+        console.error(error);
+
+        return false;
+    }
+}
+7. content.js
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+
+    if (message.type === "START_POSTING") {
+
+        startPosting(message.automobile);
+    }
+});
+
+async function startPosting(automobile) {
+
+    try {
+
+        console.log("Starting FB posting");
+
+        await sleep(10000);
+
+        const createPostButton = await findCreatePostButton();
+
+        if (!createPostButton) {
+
+            fallbackClipboard(automobile);
+
+            return;
+        }
+
+        createPostButton.click();
+
+        await sleep(5000);
+
+        const editor = await findPostEditor();
+
+        if (!editor) {
+
+            fallbackClipboard(automobile);
+
+            return;
+        }
+
+        const content = buildPostContent(automobile);
+
+        await simulateTyping(editor, content);
+
+        await sleep(3000);
+
+        const submitButton = await findSubmitButton();
+
+        if (!submitButton) {
+
+            console.log("Submit button not found");
+
+            fallbackClipboard(automobile);
+
+            return;
+        }
+
+        if (submitButton.disabled) {
+
+            console.log("Posting disabled or requires approval");
+
+            fallbackClipboard(automobile);
+
+            return;
+        }
+
+        submitButton.click();
+
+        console.log("Post submitted");
+
+    } catch (error) {
+
+        console.error(error);
+
+        fallbackClipboard(automobile);
+    }
+}
+
+async function findCreatePostButton() {
+
+    const possibleSelectors = [
+        '[aria-label="Create a public post…"]',
+        '[aria-label="Write something"]',
+        '[role="button"]'
+    ];
+
+    for (const selector of possibleSelectors) {
+
+        const element = document.querySelector(selector);
+
+        if (element) {
+            return element;
+        }
+    }
+
+    return null;
+}
+
+async function findPostEditor() {
+
+    const selectors = [
+        '[role="textbox"]',
+        'div[contenteditable="true"]'
+    ];
+
+    for (const selector of selectors) {
+
+        try {
+
+            const element = await waitForElement(selector, 15000);
+
+            if (element) {
+                return element;
+            }
+
+        } catch (error) {}
+    }
+
+    return null;
+}
+
+async function findSubmitButton() {
+
+    const buttons = document.querySelectorAll('[role="button"]');
+
+    for (const button of buttons) {
+
+        const text = button.innerText?.toLowerCase();
+
+        if (
+            text?.includes("post") ||
+            text?.includes("publish")
+        ) {
+            return button;
+        }
+    }
+
+    return null;
+}
+
+function buildPostContent(auto) {
+
+    let imageText = "";
+
+    if (auto.images && auto.images.length) {
+
+        imageText = auto.images.join("\n");
+    }
+
+    return `
+🚗 ${auto.title}
+
+🏷 Brand: ${auto.brand}
+🚘 Model: ${auto.model}
+💰 Price: ${auto.price}
+
+✨ Features:
+${auto.features}
+
+📝 Description:
+${auto.description}
+
+📸 Images:
+${imageText}
+    `;
+}
+
+async function fallbackClipboard(automobile) {
+
+    const content = buildPostContent(automobile);
+
+    await copyToClipboard(content);
+
+    alert("Automation failed. Content copied to clipboard.");
+}
+8. README.txt
+FACEBOOK AUTOMOBILE GROUP POSTER
+================================
+
+SETUP INSTRUCTIONS
+------------------
+
+1. Replace placeholders:
+
+   YOUR_WEBSITE_DOMAIN
+
+2. Open Chrome:
+
+   chrome://extensions/
+
+3. Enable:
+
+   Developer Mode
+
+4. Click:
+
+   Load Unpacked
+
+5. Select extension folder.
+
+6. Login to Facebook manually first.
+
+7. Open extension popup.
+
+8. Enter automobile ID.
+
+9. Fetch automobile.
+
+10. Add Facebook group URLs.
+
+11. Click:
+
+    Post To Groups
+
+IMPORTANT NOTES
+----------------
+
+- Facebook DOM changes frequently.
+- Update selectors when Facebook UI changes.
+- Use delays between posts.
+- Avoid posting to too many groups quickly.
+- Recommended:
+  Maximum 10 groups per batch.
+- Always comply with Facebook Terms.
+
+FALLBACK
+---------
+
+If posting fails:
+
+- Content automatically copied to clipboard.
+- User can manually paste content.
+
+SECURITY
+---------
+
+Never store passwords in extension.
+
+Use authenticated Django APIs only.
+
+Do not expose admin-only APIs publicly.
+Django App Changes Required
+For your Django app (example app: autos), implement the following.
+
+Install Django CORS Headers
+pip install django-cors-headers
+settings.py
+INSTALLED_APPS = [
+    ...
+    "corsheaders",
+]
+
+MIDDLEWARE = [
+    "corsheaders.middleware.CorsMiddleware",
+    ...
+]
+
+CORS_ALLOWED_ORIGINS = [
+    "chrome-extension://YOUR_EXTENSION_ID",
+]
+
+CORS_ALLOW_CREDENTIALS = True
+Example Serializer
+from rest_framework import serializers
+from .models import Automobile
+
+
+class AutomobileSerializer(serializers.ModelSerializer):
+
+    image_urls = serializers.SerializerMethodField()
+
+    class Meta:
+        model = Automobile
+        fields = "__all__"
+
+    def get_image_urls(self, obj):
+
+        return [
+            image.image.url
+            for image in obj.images.all()
+        ]
+Example API View
+from rest_framework.generics import RetrieveAPIView
+from .models import Automobile
+from .serializers import AutomobileSerializer
+
+
+class AutomobileDetailAPIView(RetrieveAPIView):
+
+    queryset = Automobile.objects.all()
+    serializer_class = AutomobileSerializer
+urls.py
+from django.urls import path
+from .views import AutomobileDetailAPIView
+
+urlpatterns = [
+    path(
+        "api/automobiles/<int:pk>/",
+        AutomobileDetailAPIView.as_view()
+    ),
+]
+Recommended Django Improvements
+Add Posting Queue Logs
+Create model:
+
+class FacebookPostingLog(models.Model):
+
+    automobile = models.ForeignKey(
+        Automobile,
+        on_delete=models.CASCADE
+    )
+
+    group_url = models.URLField()
+
+    status = models.CharField(max_length=100)
+
+    message = models.TextField(blank=True)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+Recommended Additional Features
+Safer Posting
+Randomized delays
+
+Daily posting limits
+
+Group cooldown timers
+
+Duplicate content detection
+
+Group blacklist
+
+Recommended Future Improvements
+Advanced Features
+Scheduled posting
+
+AI-generated captions
+
+Browser session persistence
+
+Image upload automation
+
+Queue dashboard
+
+Multi-account support
+
+WebSocket live logs
+
+Group posting analytics
+
+Important Facebook Compliance Notes
+This extension:
+
+DOES NOT use private APIs
+
+DOES NOT bypass authentication
+
+ONLY simulates normal user interaction
+
+Requires user to remain logged into Facebook
+
+Recommended safe practices:
+
+Keep low posting frequency
+
+Avoid duplicate spam content
+
+Respect group rules
+
+Do not automate account creation
+
+Do not bypass moderation systems
+
+

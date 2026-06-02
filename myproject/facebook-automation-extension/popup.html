@@ -1,0 +1,98 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Auto Publisher</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --ink: #162338;
+      --brand: #0068c9;
+      --line: #d5deea;
+    }
+    body {
+      margin: 0;
+      width: 360px;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      background: radial-gradient(circle at 20% 10%, #e5f0ff, var(--bg));
+      color: var(--ink);
+    }
+    .wrap {
+      padding: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 16px;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 13px;
+      box-sizing: border-box;
+      margin-bottom: 8px;
+    }
+    button {
+      width: 100%;
+      border: 0;
+      background: var(--brand);
+      color: #fff;
+      border-radius: 8px;
+      padding: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+    #status {
+      font-size: 12px;
+      white-space: pre-wrap;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>Facebook Automation</h1>
+      <label for="apiBaseUrl">Django API Base</label>
+      <input id="apiBaseUrl" value="http://127.0.0.1:8000/api/automobile" />
+
+      <label for="automobileId">Automobile ID</label>
+      <input id="automobileId" type="number" placeholder="e.g. 12" />
+
+      <label for="mode">Mode</label>
+      <select id="mode">
+        <option value="group_post">Facebook Group Posting</option>
+        <option value="marketplace_listing">Marketplace Vehicle Listing</option>
+      </select>
+
+      <label for="groupUrls">Group URLs (one per line, optional)</label>
+      <textarea id="groupUrls" rows="4" placeholder="https://www.facebook.com/groups/xxxxx"></textarea>
+
+      <button id="saveSettings">Save Settings</button>
+      <button id="startAutomation">Start Automation</button>
+    </div>
+
+    <div class="card">
+      <div id="status">Idle</div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

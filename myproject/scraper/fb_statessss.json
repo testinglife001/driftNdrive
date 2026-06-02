@@ -1,0 +1,161 @@
+{
+  "cookies": [
+    {
+      "name": "datr",
+      "value": "CB78aaWZ3_rp-__22Bm2mn0A",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": 1812690440.312087,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "sb",
+      "value": "CB78aeMdySHnMKaw9PFUqzR8",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": 1812690496.767018,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "locale",
+      "value": "en_GB",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": 1778735271.978825,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "ps_l",
+      "value": "1",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": 1812690472.72057,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "ps_n",
+      "value": "1",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": 1812690472.720735,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "c_user",
+      "value": "61589011478335",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": 1809666497.271612,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "xs",
+      "value": "35%3A8xqPpnHMBj_MJQ%3A2%3A1778130495%3A-1%3A-1%3A%3AAcxyhQZcM_NHswtVvWXhjsUqB3hTzAN6wf-pXPEaYw",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": 1809666497.272008,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "wd",
+      "value": "1600x900",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": 1778735312,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "dpr",
+      "value": "0.8000000556310027",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": 1778735312,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "fr",
+      "value": "1XSv4F2QzVFfizmXk.AWc60prP21E7vmk1wSvcHPzghzu36eysXWdLmctcSus6QBcmA30.Bp_B5A..AAA.0.0.Bp_B5M.AWe9Zog0pjI3fwwHpmztUUdOxPI",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": 1785906508.919699,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "presence",
+      "value": "C%7B%22t3%22%3A%5B%5D%2C%22utc3%22%3A1778130513144%2C%22v%22%3A1%7D",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    }
+  ],
+  "origins": [
+    {
+      "origin": "https://www.facebook.com",
+      "localStorage": [
+        {
+          "name": "screen_time_period_logging_facebook",
+          "value": "{\"actorId\":\"61589011478335\",\"currentIntervalLastTick\":1778130520,\"currentIntervalStart\":1778130498,\"initRemoteAgg\":{\"timestamp\":1778126215,\"today_s\":243},\"intervals\":[],\"lastCallbackAttempt\":1778130498,\"localStorageId\":\"17587317\",\"syncedL24HS\":null,\"syncedTodayS\":null}"
+        },
+        {
+          "name": "last_headload_time",
+          "value": "1778130510573"
+        },
+        {
+          "name": "RSTData",
+          "value": "{}"
+        },
+        {
+          "name": "hb_timestamp",
+          "value": "1778130471238"
+        },
+        {
+          "name": "bdz_playback_state",
+          "value": "{\"session_key\":\"mogql3of\",\"buffer_length\":60}"
+        },
+        {
+          "name": "mw_encrypted_backups_restore_upsell_first_impression_time_key",
+          "value": "1778130498712"
+        },
+        {
+          "name": "ares_last_signal_flush",
+          "value": "1777266499551"
+        },
+        {
+          "name": "signal_flush_timestamp",
+          "value": "1778130441263"
+        },
+        {
+          "name": "Session",
+          "value": "ml43a1:1778130551709"
+        },
+        {
+          "name": "banzai:last_storage_flush",
+          "value": "1778130442090.8"
+        }
+      ]
+    }
+  ]
+}

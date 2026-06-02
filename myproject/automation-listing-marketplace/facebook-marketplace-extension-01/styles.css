@@ -1,0 +1,23 @@
+body {
+  width: 320px;
+  font-family: Arial;
+  padding: 15px;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+button {
+  padding: 10px;
+  background: #1877f2;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+input {
+  padding: 10px;
+}

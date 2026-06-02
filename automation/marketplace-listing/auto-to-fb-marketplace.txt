@@ -1,0 +1,19 @@
+auto-to-fb-marketplace/
+├── manifest.json
+├── background/
+│   └── background.js
+├── content/
+│   ├── fb-marketplace.js
+│   └── fb-marketplace.css
+├── popup/
+│   ├── popup.html
+│   ├── popup.js
+│   └── popup.css
+├── lib/
+│   └── dom-helpers.js
+├── icons/
+│   ├── icon16.png
+│   ├── icon48.png
+│   └── icon128.png
+└── utils/
+    └── rate-limiter.js

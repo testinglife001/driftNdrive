@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=400,initial-scale=1" />
+  <title>FB Marketplace Auto Lister</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>🚗 Auto Lister</h1>
+
+    <!-- Rate-limit badge -->
+    <div id="rateLimitBadge" class="badge">
+      <span id="hourlyInfo">0/3 hourly</span> · <span id="dailyInfo">0/10 daily</span>
+    </div>
+
+    <!-- Main form -->
+    <div id="mainPanel">
+      <label for="autoIdInput">Automobile ID</label>
+      <input
+        id="autoIdInput"
+        type="number"
+        min="1"
+        placeholder="e.g. 42"
+        autofocus
+      />
+
+      <button id="startBtn" class="btn primary">▶ Start Listing</button>
+
+      <div id="statusBox" class="status-box hidden">
+        <div id="statusText">Initializing…</div>
+        <div id="progressBar" class="progress-bar">
+          <div id="progressFill" class="progress-fill" style="width:0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings toggle -->
+    <details id="settingsPanel">
+      <summary>⚙ Settings</summary>
+
+      <label for="apiBaseUrl">Django API Base URL</label>
+      <input id="apiBaseUrl" type="url" placeholder="http://localhost:8000" />
+
+      <label for="apiToken">API Token (optional)</label>
+      <input id="apiToken" type="text" placeholder="abc123…" />
+
+      <label for="maxHourly">Max listings / hour</label>
+      <input id="maxHourly" type="number" min="1" max="10" />
+
+      <label for="maxDaily">Max listings / day</label>
+      <input id="maxDaily" type="number" min="1" max="30" />
+
+      <button id="saveSettingsBtn" class="btn">Save Settings</button>
+      <span id="settingsSaved" class="saved-msg hidden">✓ Saved</span>
+    </details>
+
+    <!-- Log area -->
+    <details id="logPanel">
+      <summary>📋 Activity Log</summary>
+      <div id="logEntries" class="log-entries"></div>
+    </details>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

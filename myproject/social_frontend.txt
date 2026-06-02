@@ -1,0 +1,158 @@
+You are a Senior React SaaS Frontend Architect.
+
+I already have a working React frontend connected to a Django backend.
+
+Existing Django apps (ALREADY HAVE FRONTEND):
+- accounts
+- cars
+- vehicle_ads
+- marketing
+- engagement
+- leads
+- collaboration
+
+IMPORTANT:
+Do NOT modify or regenerate existing frontend modules unless required for integration.
+
+GOAL:
+Build ONLY the missing frontend for the "social_media_manager" Django app and integrate it into the existing React app.
+
+TECH STACK (STRICT):
+- React (Vite)
+- Tailwind CSS v3
+- Axios (use existing axiosInstance ONLY)
+- Context API (extend existing if needed)
+- React Router (extend routes only)
+- React Query
+- clsx
+- Headless UI
+- lucide-react
+
+INTEGRATION RULES:
+- Reuse existing layout (Sidebar, Topbar, Layout)
+- Reuse existing UI components if available
+- DO NOT create new axios instance
+- DO NOT duplicate auth logic
+- Follow existing folder structure
+- Only create missing components
+
+STEP 1 — ANALYZE EXISTING FRONTEND
+- detect folder structure
+- detect routing system
+- detect axiosInstance usage
+- detect reusable components
+
+STEP 2 — DETECT MISSING FEATURES
+Based on Django endpoints:
+/api/social/accounts/
+/api/social/posts/
+/api/social/campaigns/
+/api/social/calendar/
+/api/social/analytics/
+
+Identify missing frontend routes and components.
+
+STEP 3 — GENERATE MODULE STRUCTURE (ONLY NEW FILES)
+
+Create:
+
+components/social/
+- posts/
+- calendar/
+- media/
+- analytics/
+- accounts/
+- campaigns/
+
+pages/social/
+- SocialDashboard.jsx
+- ContentCalendar.jsx
+- SocialPostPage.jsx
+- CampaignManager.jsx
+- MediaLibrary.jsx
+- AnalyticsDashboard.jsx
+- SocialAccountsManager.jsx
+
+STEP 4 — FEATURE COMPONENTS
+
+Posts:
+- SocialPostEditor
+- SocialPostCard
+- SocialPostScheduler
+
+Calendar:
+- SocialCalendarView
+
+Media:
+- SocialMediaUploader
+- SocialMediaGrid
+
+Accounts:
+- SocialAccountCard
+- ConnectSocialAccountButton
+
+Analytics:
+- SocialAnalyticsCard
+- SocialChart
+
+Campaigns:
+- CampaignCard
+- CampaignForm
+
+STEP 5 — API INTEGRATION
+
+Use existing axiosInstance with:
+- loading state
+- error handling
+- React Query
+
+STEP 6 — ROUTING
+
+Add routes:
+
+/social/dashboard
+/social/calendar
+/social/posts
+/social/campaigns
+/social/media
+/social/analytics
+/social/accounts
+
+Do NOT break existing routes.
+
+STEP 7 — UI
+
+- Tailwind CSS v3
+- clsx
+- Headless UI
+- lucide-react
+- modern SaaS UI (like Linear / Notion)
+
+STEP 8 — PERFORMANCE
+
+- React Query caching
+- lazy loading pages
+
+OUTPUT RULES:
+
+- ONLY output NEW files
+- For each file:
+  - file path
+  - full code
+
+DO NOT:
+- overwrite existing files
+- repeat existing code
+
+CONTINUE automatically if output is long.
+
+FINAL:
+Make the UI feel like a premium SaaS product with:
+- animations
+- micro-interactions
+- modern UX
+- drag-drop calendar (like Buffer)
+- AI post generator UI
+- automation builder UI (IF → THEN)
+
+Start now.

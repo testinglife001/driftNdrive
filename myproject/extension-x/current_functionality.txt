@@ -1,0 +1,24 @@
+﻿What it already does (current functionality)
+
+Extension files:
+- extension/manifest.json
+  - MV3 manifest
+  - Permissions: scripting, tabs, activeTab
+  - Host permissions: https://www.facebook.com/*
+  - Content script runs on https://www.facebook.com/groups/*
+
+- extension/content.js
+  - Finds a post textbox via [role="textbox"] or contenteditable
+  - Reads clipboard text
+  - Inserts clipboard text into the textbox
+  - Auto-presses Enter to post
+  - Closes the tab after posting
+  - Retries up to 15 times while Facebook loads
+
+- extension/popup.html + extension/popup.js
+  - Popup has a “Paste Now” button
+  - On click, injects a script into the active tab
+  - The script pastes clipboard text into the first [role="textbox"] element
+
+- extension/background.js
+  - Automatically activates newly opened tabs

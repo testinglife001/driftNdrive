@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Auto Post - Automobile Listings",
+  "version": "1.0",
+  "description": "Automates automobile listing posts to Facebook Groups via Django API.",
+  "permissions": ["storage", "tabs", "activeTab", "scripting"],
+  "host_permissions": [
+    "https://www.facebook.com/*",
+    "http://your-django-api-url.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}

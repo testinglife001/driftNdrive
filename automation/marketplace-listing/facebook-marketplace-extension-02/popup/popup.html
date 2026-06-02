@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoMarket Lister</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">&#128663;</span>
+        <h1>AutoMarket Lister</h1>
+      </div>
+      <p class="subtitle">Create Facebook Marketplace listings from your Django app</p>
+    </header>
+
+    <!-- Status Bar -->
+    <div id="status-bar" class="status-bar status-idle">
+      <span id="status-dot" class="status-dot"></span>
+      <span id="status-text">Ready</span>
+    </div>
+
+    <!-- Rate Limit Info -->
+    <div class="rate-limit-info">
+      <span>Listings this hour: <strong id="listings-count">0</strong> / <strong id="max-listings">5</strong></span>
+      <div class="progress-bar">
+        <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Input Section -->
+    <div class="input-section">
+      <label for="auto-id-input">Automobile ID</label>
+      <div class="input-group">
+        <input
+          type="number"
+          id="auto-id-input"
+          placeholder="Enter automobile ID..."
+          min="1"
+        />
+        <button id="fetch-btn" class="btn btn-secondary" title="Preview data">
+          &#128269;
+        </button>
+      </div>
+    </div>
+
+    <!-- Preview Section (shown after fetching) -->
+    <div id="preview-section" class="preview-section hidden">
+      <h3>Preview</h3>
+      <div class="preview-grid">
+        <div class="preview-item">
+          <span class="preview-label">Title</span>
+          <span id="preview-title" class="preview-value">—</span>
+        </div>
+        <div class="preview-item">
+          <span class="preview-label">Year</span>
+          <span id="preview-year" class="preview-value">—</span>
+        </div>
+        <div class="preview-item">
+          <span class="preview-label">Make</span>
+          <span id="preview-make" class="preview-value">—</span>
+        </div>
+        <div class="preview-item">
+          <span class="preview-label">Model</span>
+          <span id="preview-model" class="preview-value">—</span>
+        </div>
+        <div class="preview-item">
+          <span class="preview-label">Price</span>
+          <span id="preview-price" class="preview-value">—</span>
+        </div>
+        <div class="preview-item">
+          <span class="preview-label">Images</span>
+          <span id="preview-images" class="preview-value">—</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Error Display -->
+    <div id="error-display" class="error-display hidden"></div>
+
+    <!-- Action Buttons -->
+    <div class="actions">
+      <button id="start-btn" class="btn btn-primary" disabled>
+        &#9654; Create Listing
+      </button>
+      <button id="resume-btn" class="btn btn-warning hidden">
+        &#9654; Resume After CAPTCHA
+      </button>
+      <button id="cancel-btn" class="btn btn-danger hidden">
+        &#10005; Cancel
+      </button>
+    </div>
+
+    <!-- Log Area -->
+    <div class="log-section">
+      <h4>Activity Log</h4>
+      <div id="log-area" class="log-area"></div>
+    </div>
+
+    <!-- Settings Toggle -->
+    <details class="settings">
+      <summary>Settings</summary>
+      <div class="settings-content">
+        <div class="setting-row">
+          <label for="api-base-input">Django API Base URL</label>
+          <input type="url" id="api-base-input" value="http://localhost:8000" />
+        </div>
+        <div class="setting-row">
+          <label for="max-listings-input">Max Listings / Hour</label>
+          <input type="number" id="max-listings-input" value="5" min="1" max="20" />
+        </div>
+        <div class="setting-row">
+          <label for="typing-speed-input">Typing Speed (ms/char)</label>
+          <input type="number" id="typing-speed-input" value="80" min="20" max="500" />
+        </div>
+        <div class="setting-row">
+          <label for="delay-min-input">Min Delay Between Actions (ms)</label>
+          <input type="number" id="delay-min-input" value="1000" min="500" max="5000" />
+        </div>
+        <div class="setting-row">
+          <label for="delay-max-input">Max Delay Between Actions (ms)</label>
+          <input type="number" id="delay-max-input" value="3000" min="1000" max="10000" />
+        </div>
+        <button id="save-settings-btn" class="btn btn-secondary">Save Settings</button>
+      </div>
+    </details>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <small>v1.0.0 — Use responsibly. Respect Facebook's Terms of Service.</small>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

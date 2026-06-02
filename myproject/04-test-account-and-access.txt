@@ -1,0 +1,21 @@
+TEST ACCESS DETAILS
+
+Web App URL:
+https://that-quickly-imitation.ngrok-free.dev/
+
+Reviewer Credentials:
+Email: reviewer_test@example.com
+Password: StrongPasswordHere123!
+
+Payment Requirement:
+None
+
+Membership Requirement:
+None
+
+Geo Restriction:
+None
+
+Additional Notes:
+- App is configured for review with Facebook Login.
+- Test user and app roles are preconfigured for review access.

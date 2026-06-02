@@ -1,0 +1,29 @@
+
+{
+  "manifest_version": 3,
+  "name": "Car Earth → FB Marketplace",
+  "version": "1.0.0",
+  "permissions": [
+    "activeTab", "scripting",
+    "storage", "tabs"
+  ],
+  "host_permissions": [
+    "https://www.facebook.com/*",
+    "http://localhost:8000/*",   
+    "https://yourapp.com/*"        
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [{
+    "matches": ["https://www.facebook.com/marketplace/create/*"],
+    "js": ["content.js"],
+    "run_at": "document_idle"
+  }],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AutoMarket Lister",
+    "default_icon": "icons/icon48.png"
+  }
+}
+  

@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "FB Marketplace Auto Lister",
+  "version": "1.0.0",
+  "description": "Automates Facebook Marketplace vehicle listings from your Django automobile database",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting",
+    "tabs",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://www.facebook.com/*",
+    "https://res.cloudinary.com/*",
+    "https://*.cloudinary.com/*",
+    "http://localhost:8000/*",
+    "http://127.0.0.1:8000/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "FB Marketplace Auto Lister"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.facebook.com/marketplace/*"],
+      "js": ["content/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["content/injected.js"],
+      "matches": ["https://www.facebook.com/*"]
+    }
+  ]
+}

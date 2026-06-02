@@ -1,0 +1,240 @@
+✦ Here is a comprehensive set of demo data for all the specified Django apps. This data is structured in a copy-paste ready format
+  for your Django Admin and Frontend forms, covering all fields and including a set of test credentials to use across the project.
+
+  ---
+
+  🔑 1. Project Credentials (Accounts App)
+
+  Use these to test authentication, roles, and workspace memberships.
+
+  Admin User
+   * Email: admin@dhakawheels.com
+   * Password: AdminPass123!
+   * Role: admin
+   * Profile: Phone: +8801711000000, Address: Baridhara, Dhaka, Bio: System Administrator.
+
+  Author / Manager User
+   * Email: manager@dhakawheels.com
+   * Password: ManagerPass123!
+   * Role: author
+   * Profile: Phone: +8801811000000, Address: Gulshan, Dhaka, Bio: Content and Inventory Manager.
+
+  Regular User / Customer
+   * Email: customer@example.com
+   * Password: CustomerPass123!
+   * Role: user
+   * Profile: Phone: +8801911000000, Address: Banani, Dhaka, Bio: Looking for a hybrid SUV.
+
+  ---
+
+  🏢 2. Collaboration App (Workspaces & Teams)
+
+  Organization
+   * Name: Dhaka Wheels Auto Group
+   * Slug: dhaka-wheels
+   * Description: Premium car dealership and auto marketing group.
+   * Owner: admin@dhakawheels.com
+
+  Workspace
+   * Organization: Dhaka Wheels Auto Group
+   * Name: Baridhara Showroom
+   * Slug: baridhara-showroom
+   * Timezone: Asia/Dhaka
+   * Owner: admin@dhakawheels.com
+
+  Workspace Role & Team Member
+   * Role Name: Marketing Lead
+   * Permissions: {"can_post": true, "can_manage_ads": true}
+   * Team Member: User: manager@dhakawheels.com, Workspace: Baridhara Showroom, Role: author
+
+  Task
+   * Workspace: Baridhara Showroom
+   * Title: Photograph the new Toyota Harrier 2021
+   * Description: Take 360-degree interior and exterior shots for the Facebook Catalog.
+   * Assigned To: manager@dhakawheels.com
+   * Status: todo
+
+  ---
+
+  🚗 3. Cars App (Core Inventory)
+
+  Car 1 (Hybrid SUV)
+   * Title: 2021 Toyota Harrier G Leather
+   * Brand: Toyota
+   * Model Name: Harrier
+   * Model Year: 2021
+   * Chassis Number: MXUA80-1234567
+   * Engine Capacity: 2000
+   * Mileage: 15500
+   * Auction Point: 4.5
+   * Fuel Type: Hybrid
+   * Transmission: Auto
+   * Color: Pearl White
+   * Interior Color: Black/Brown Leather
+   * Price: 8500000.00
+   * Currency: BDT
+   * Location: Baridhara, Dhaka
+   * Image URL: https://res.cloudinary.com/demo/image/upload/sample_car.jpg
+   * Publish Status: draft
+
+  Car 2 (Sedan)
+   * Title: 2019 Honda Premio F EX
+   * Brand: Honda
+   * Model Name: Premio
+   * Model Year: 2019
+   * Chassis Number: NZT260-7654321
+   * Engine Capacity: 1500
+   * Mileage: 32000
+   * Auction Point: 4.0
+   * Fuel Type: Octane
+   * Transmission: CVT
+   * Color: Black
+   * Interior Color: Beige
+   * Price: 3850000.00
+   * Currency: BDT
+   * Location: Baridhara, Dhaka
+   * Image URL: https://res.cloudinary.com/demo/image/upload/sample_sedan.jpg
+   * Publish Status: draft
+
+  ---
+
+  📲 4. Marketing App (Social & Ads)
+
+  Facebook Page
+   * Name: Dhaka Wheels Official
+   * Page ID: 105432189765432
+   * Instagram Business ID: 17841405309211
+   * User Access Token: EAAGm... (Paste test token)
+   * Active: True
+
+  Product (Marketing Catalog Item)
+   * Name: Harrier G Leather 2021
+   * Brand: Toyota
+   * Model Year: 2021
+   * Stock Code: DW-HR-001
+   * Price: 85 Lac
+   * Fuel Type: hybrid
+   * Auction Grade: 4.5
+   * Stock Status: ready
+   * Post Tone: vip
+   * Location: Baridhara, Dhaka
+
+  Generated Post
+   * Product: Harrier G Leather 2021
+   * Caption: 🌟 Arrived at Dhaka Wheels! The stunning 2021 Toyota Harrier G Leather in Pearl White. Unmatched luxury meets hybrid
+     efficiency. \n\n📍 Visit us at Baridhara to experience it today!
+   * Short Ad: Drive the 2021 Toyota Harrier today! Hybrid | Leather | 4.5 Grade. DM for price.
+   * Hashtags: #ToyotaHarrier #DhakaWheels #HybridSUV #CarEarth
+   * Status: ready
+
+  Ad Campaign
+   * Objective: OUTCOME_LEADS
+   * Daily Budget: 1500.00
+   * Ad Headline: Luxury Redefined: Toyota Harrier 2021
+   * Ad Body: Looking for a premium SUV? Get the 2021 Harrier G Leather at an unbeatable price.
+   * Target Location: Dhaka, Bangladesh
+   * Target Age Min: 25
+   * Target Age Max: 55
+   * Status: draft
+
+  ---
+
+  🏎️ 5. Automobile App (AI Content Automation)
+
+  Automobile
+   * Title: Toyota Harrier 2021 Review Video
+   * Description: Walkaround and interior review of the new Harrier.
+   * Image URLs (JSON): ["https://example.com/harrier1.jpg", "https://example.com/harrier2.jpg"]
+   * Status: draft
+
+  Automobile Content (Active Content)
+   * Slug: toyota-harrier-2021-review-video_content_00
+   * FB Post: Check out our latest 360 review of the Harrier! Link below 👇
+   * Reel Caption: Pure elegance. 🏎️💨 #Harrier #Dhaka
+   * Youtube Title: 2021 Toyota Harrier G Leather - Full Walkaround & Review | Dhaka Wheels
+   * Youtube Description: Welcome to Dhaka Wheels! Today we review the beautiful 2021 Toyota Harrier...
+   * Hashtags (JSON): ["#Toyota", "#Harrier2021", "#CarReview"]
+
+  ---
+
+  📢 6. Vehicle Ads App (Ad Generation Workflow)
+
+  Vehicle Ad
+   * Input Type: text
+   * Raw Vehicle Text: Toyota harrier 2021 G leather pearl color 2000cc hybrid auction grade 4.5 mileage 15k price 85 lac contact
+     01711000000 baridhara
+   * Extracted Text (AI Result): Toyota Harrier (2021), G Leather package, Pearl exterior...
+   * Model: Toyota Harrier
+   * Year: 2021
+   * Price: 85,000,000 BDT
+   * Contact Phone: 01711000000
+   * Features (JSON): ["Hybrid", "Leather Seats", "Pearl Exterior"]
+   * Generated Main Post: 🚗 FOR SALE: Toyota Harrier 2021! Grade 4.5, only 15k mileage...
+   * Status: generated
+
+  ---
+
+  🎯 7. Leads App (CRM)
+
+  Lead 1
+   * Car: 2021 Toyota Harrier G Leather (Link to Cars app)
+   * Name: Ahmed Rahman
+   * Phone: 01711-222333
+   * Email: ahmed.r@example.com
+   * Message: Is the Harrier still available? I would like to schedule a test drive this weekend.
+   * Source: facebook_lead_form
+   * Status: new
+
+  Lead 2
+   * Car: 2019 Honda Premio F EX
+   * Name: Sarah Khan
+   * Phone: 01811-444555
+   * Email: sarah.k@example.com
+   * Message: What is the final price for the Premio? Do you assist with bank loans?
+   * Source: website
+   * Status: contacted
+
+  ---
+
+  🔍 8. Prospecting App (Social Listening & Signals)
+
+  Prospect Watch Source
+   * Name: BD Car Enthusiasts Group
+   * Source Type: facebook_group
+   * Source URL: https://facebook.com/groups/bdcars
+   * Is Active: True
+
+  Prospect Keyword Rule
+   * Phrase: looking to buy
+   * Match Type: include
+   * Intent Hint: buy
+   * Weight: 10
+
+  Prospect Signal (Caught Lead)
+   * Raw Text: I am looking to buy a fresh condition Toyota Harrier or RAV4 within 90 Lac. Any trusted sellers here?
+   * Source Post URL: https://facebook.com/groups/bdcars/permalink/123456789/
+   * Author Name: Hasan Mahmud
+   * Detected Intent: buy
+   * Vehicle Model: Toyota Harrier / RAV4
+   * Budget Text: 90 Lac
+   * Lead Temperature: hot
+   * Status: new
+   * Suggested Reply: Hi Hasan! We have a stunning 2021 Toyota Harrier G Leather at Dhaka Wheels well within your budget. Let me know
+     if I can DM you the details!
+
+  ---
+
+  ❤️ 9. Engagement App (User Interactions)
+
+  Comparison Session
+   * User: customer@example.com
+   * Car A: 2021 Toyota Harrier G Leather
+   * Car B: 2019 Honda Premio F EX
+   * Title: SUV vs Sedan Daily Commute
+   * AI Summary: The Harrier offers superior luxury, a hybrid engine for better fuel economy in traffic, and higher ground clearance,
+     whereas the Premio is a cost-effective, reliable executive sedan.
+
+  Favorite
+   * User: customer@example.com
+   * Car: 2021 Toyota Harrier G Leather
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀

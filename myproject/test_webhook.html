@@ -1,0 +1,24 @@
+
+<button onclick="sendWebhook()">Send Test</button>
+
+<script>
+function sendWebhook() {
+  fetch("http://localhost:5678/webhook/prospect-alert", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      lead_score: 90,
+      lead_temperature: "hot",
+      vehicle_model: "Toyota Axio",
+      budget: "15 lakh",
+      raw_text: "Need Toyota Axio urgent",
+      post_url: "https://facebook.com/test",
+      group_name: "Drift & Drive"
+    })
+  })
+  .then(r => r.json())
+  .then(console.log)
+}
+</script>

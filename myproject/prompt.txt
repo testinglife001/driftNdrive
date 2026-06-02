@@ -1,0 +1,224 @@
+gemini run "
+You are a principal-level Django backend architect.
+
+I have a partially generated, incomplete Django SaaS backend project similar to Hootsuite/Buffer for car dealership social media automation.
+
+The project currently includes:
+• 40+ models (some incomplete or missing)
+• Django REST Framework APIs (partially implemented)
+• Celery workers (incomplete)
+• Scheduling engine (partially working)
+• Social media connectors (partially implemented)
+• Role-based permissions
+• Large multi-app architecture
+
+⚠️ IMPORTANT:
+The codebase is INCOMPLETE and contains missing files, broken logic, and unfinished implementations.
+
+Your job is to FULLY COMPLETE, FIX, and UPGRADE this backend into a production-ready system.
+
+-----------------------------------
+STEP 0 — FULL PROJECT SCAN
+-----------------------------------
+
+Scan the entire repository and:
+
+• Detect missing files
+• Detect partially implemented files
+• Detect placeholder code or TODOs
+• Detect broken imports and dependencies
+
+
+Then create a COMPLETE IMPLEMENTATION PLAN before coding.
+
+-----------------------------------
+STEP 1 — COMPLETE MISSING BACKEND
+-----------------------------------
+
+Generate ALL missing components fully:
+
+• Missing Django apps
+• Missing models (ensure 40+ complete models)
+• Missing serializers (25+)
+• Missing ViewSets (20+)
+• Missing URLs and routers
+• Missing services layer
+• Missing utils/helpers
+
+
+⚠️ Do NOT leave placeholders.
+⚠️ Every file must be production-ready.
+
+-----------------------------------
+STEP 2 — FIX ALL EXISTING CODE
+-----------------------------------
+
+Fix:
+
+• Syntax errors
+• Broken imports
+• Incorrect model relationships
+• Serializer mismatches
+• ViewSet/query issues
+• URL routing problems
+• Migration issues
+
+
+
+
+
+Rewrite broken files completely if needed.
+
+-----------------------------------
+STEP 3 — BUILD FULL API LAYER
+-----------------------------------
+
+Ensure fully working:
+
+• 25+ serializers
+• 20+ ViewSets
+• Filtering (django-filter)
+• Search
+• Pagination
+• Role-based permissions
+
+
+
+
+Generate 100+ clean REST endpoints.
+
+-----------------------------------
+STEP 4 — COMPLETE CELERY SYSTEM
+-----------------------------------
+
+Implement fully:
+
+• Celery configuration
+• Redis integration-ready setup
+• Task modules
+
+Tasks must include:
+
+• Scheduled publishing
+• AI caption generation
+• Media processing
+• Analytics sync
+• Retry logic
+• Logging
+
+
+
+
+
+-----------------------------------
+STEP 5 — COMPLETE SCHEDULING ENGINE
+-----------------------------------
+
+Build fully working:
+
+• Recurring posts
+• Bulk scheduling
+• Timezone-safe scheduling
+• Queue-based execution
+
+-----------------------------------
+STEP 6 — COMPLETE SOCIAL CONNECTORS
+-----------------------------------
+
+Fully implement services for:
+
+• Facebook / Instagram (Meta Graph API)
+• TikTok
+• YouTube
+• LinkedIn
+
+Include:
+
+• OAuth handling
+• Token refresh
+• Post publishing
+• Media uploads
+• Error handling
+
+-----------------------------------
+STEP 7 — PERFORMANCE OPTIMIZATION
+-----------------------------------
+
+Improve:
+
+• Query optimization (select_related, prefetch_related)
+• DB indexes
+• Caching-ready structure
+• Efficient pagination
+
+-----------------------------------
+STEP 8 — SECURITY HARDENING
+-----------------------------------
+
+Implement:
+
+• JWT authentication
+• Role-based permissions
+• Input validation
+• Secure token storage
+• API protection best practices
+
+-----------------------------------
+STEP 9 — ADD MISSING CORE FEATURES
+-----------------------------------
+
+Add production features:
+
+• Draft autosave
+• Post version history
+• Soft delete
+• Audit logs
+• Notifications system
+• Activity logs
+• Webhooks system
+
+
+
+
+
+-----------------------------------
+STEP 10 — TESTING
+-----------------------------------
+
+Generate:
+
+• Model tests
+• API tests
+• Celery task tests
+
+-----------------------------------
+STEP 11 — OUTPUT FORMAT (VERY IMPORTANT)
+-----------------------------------
+
+You MUST output in this format:
+
+1. COMPLETE PROJECT STRUCTURE (tree format)
+
+2. FULL FILES (one by one):
+   For each file:
+   • File path
+   • Full code (NO truncation)
+
+⚠️ DO NOT SKIP FILES  
+⚠️ DO NOT SUMMARIZE  
+⚠️ DO NOT WRITE PARTIAL CODE  
+
+If output is too long:
+
+• Continue automatically in next response
+• Do not stop midway
+• Do not say “rest omitted”
+
+-----------------------------------
+FINAL GOAL
+-----------------------------------
+
+Transform this into a FULLY COMPLETE production-ready Django SaaS backend that can scale to 100k+ users and directly power a React frontend.
+
+Start now.
+"

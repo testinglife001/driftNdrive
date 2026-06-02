@@ -1,0 +1,15 @@
+fb-auto-poster/
+├── manifest.json
+├── background.js
+├── popup/
+│   ├── popup.html
+│   ├── popup.css
+│   └── popup.js
+├── content/
+│   ├── content.js
+│   └── utils.js
+├── icons/
+│   ├── icon16.png        (create your own)
+│   ├── icon48.png        (create your own)
+│   └── icon128.png       (create your own)
+└── README.txt

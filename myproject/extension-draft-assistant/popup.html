@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FB Group Draft Assistant</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="popup-container">
+    <div class="disclaimer-banner">
+      <span class="disclaimer-icon">⚠️</span>
+      <p class="disclaimer-text">
+        This tool assists with drafting posts. You must manually click Post and comply with Facebook's Community Standards.
+      </p>
+    </div>
+
+    <header class="popup-header">
+      <h1>🛡️ Draft Assistant</h1>
+      <span class="version">v1.0.0</span>
+    </header>
+
+    <div class="status-section">
+      <div class="status-indicator" id="statusIndicator">
+        <span class="status-dot" id="statusDot"></span>
+        <span class="status-text" id="statusText">Checking...</span>
+      </div>
+    </div>
+
+    <div class="stats-section">
+      <h3>Today's Stats</h3>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span class="stat-value" id="postedCount">0</span>
+          <span class="stat-label">Posted</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="skippedCount">0</span>
+          <span class="stat-label">Skipped</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="remainingCount">-</span>
+          <span class="stat-label">Remaining</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="current-draft" id="currentDraft" style="display: none;">
+      <h3>Current Draft</h3>
+      <div class="draft-info">
+        <p><strong>Car:</strong> <span id="draftCar">-</span></p>
+        <p><strong>Group:</strong> <span id="draftGroup">-</span></p>
+        <p><strong>Status:</strong> <span id="draftStatus">-</span></p>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="btnStart">▶️ Start Assistant</button>
+      <button class="btn btn-secondary" id="btnStop" style="display: none;">⏹️ Stop</button>
+      <button class="btn btn-accent" id="btnFetch">🔄 Fetch Next Now</button>
+    </div>
+
+    <div class="settings-section">
+      <h3>Settings</h3>
+      <div class="setting-item">
+        <label for="apiBase">API Base URL:</label>
+        <input type="text" id="apiBase" value="http://127.0.0.1:8000/api/cars" />
+      </div>
+    </div>
+
+    <div class="log-section">
+      <h3>Activity Log</h3>
+      <div class="log-container" id="logContainer">
+        <p class="log-entry">Ready to assist...</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
+

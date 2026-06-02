@@ -1,0 +1,64 @@
+{
+  "name": "Prospect Alert WhatsApp - V6 Fixed",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "prospect-alert",
+        "responseMode": "responseNode"
+      },
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [100, 300]
+    },
+    {
+      "parameters": {
+        "mode": "json",
+        "jsonOutput": "={{ $json.body }}",
+        "options": {}
+      },
+      "name": "Extract Body",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [300, 300]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "from": "whatsapp:+14155238886",
+        "to": "whatsapp:+8801617063739",
+        "message": "=🚀 *{{ $json[\"priority_message\"] || \"New Lead Detected\" }}*\n\n🔥 *Score:* {{ $json[\"score\"] }} / 100\n🌡️ *Temp:* {{ $json[\"lead_temperature\"].toUpperCase() }}\n\n📝 *Post Content:*\n{{ $json[\"text\"] }}\n\n🔗 *View Original Post:*\n{{ $json[\"post_url\"] }}\n\n🆔 *Lead ID:* #{{ $json[\"signal_id\"] }}"
+      },
+      "name": "WhatsApp (Twilio)",
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [500, 300],
+      "continueOnFail": true
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Extract Body",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Body": {
+      "main": [
+        [
+          {
+            "node": "WhatsApp (Twilio)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

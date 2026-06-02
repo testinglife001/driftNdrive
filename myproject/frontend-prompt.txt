@@ -1,0 +1,276 @@
+gemini run "
+You are a Senior Frontend Architect specializing in React SaaS platforms.
+
+I have a fully built Django REST API backend (100+ endpoints) for a social media management SaaS (like Hootsuite/Buffer).
+
+Your job is to generate a COMPLETE, production-ready React frontend that consumes this backend.
+
+-----------------------------------
+TECH STACK (STRICT REQUIREMENTS)
+-----------------------------------
+
+Use:
+
+• React (Vite)
+• Axios (with axiosInstance + JWT token)
+• Context API (NOT Redux)
+• Tailwind CSS v3
+• clsx (for conditional classes)
+• Headless UI (accessible UI components)
+• lucide-react (icons)
+• React Icons (optional)
+• React Router
+• React Query (for data fetching + caching)
+
+-----------------------------------
+ARCHITECTURE RULES
+-----------------------------------
+
+• Use clean scalable folder structure
+• Separate concerns clearly
+• No inline API calls inside JSX
+• Use hooks + context for global state
+• Use reusable UI components
+• Keep components small and composable
+
+-----------------------------------
+PROJECT STRUCTURE
+-----------------------------------
+
+Generate:
+
+src/
+
+  api/
+    axiosInstance.js
+    authApi.js
+    postApi.js
+    analyticsApi.js
+    accountApi.js
+
+  context/
+    AuthContext.jsx
+    PostContext.jsx
+    UIContext.jsx
+
+  hooks/
+    useAuth.js
+    usePosts.js
+    useApi.js
+
+  components/
+
+    ui/   (CUSTOM DESIGN SYSTEM FIRST)
+      Button.jsx
+      Input.jsx
+      Select.jsx
+      Modal.jsx
+      Dropdown.jsx
+      Badge.jsx
+      Card.jsx
+      Tabs.jsx
+      Loader.jsx
+
+    layout/
+      Sidebar.jsx
+      Topbar.jsx
+      PageContainer.jsx
+
+    posts/
+      PostEditor.jsx
+      PostCard.jsx
+      PostScheduler.jsx
+
+    calendar/
+      CalendarView.jsx
+
+    analytics/
+      AnalyticsCard.jsx
+      Chart.jsx
+
+    media/
+      MediaUploader.jsx
+      MediaGrid.jsx
+
+    accounts/
+      AccountCard.jsx
+      ConnectAccountButton.jsx
+
+  pages/
+    Dashboard.jsx
+    ContentCalendar.jsx
+    PostEditorPage.jsx
+    CampaignManager.jsx
+    MediaLibrary.jsx
+    AnalyticsDashboard.jsx
+    SocialAccountsManager.jsx
+
+  routes/
+    AppRoutes.jsx
+    ProtectedRoute.jsx
+
+  utils/
+    cn.js (clsx wrapper)
+    dateUtils.js
+    constants.js
+
+  App.jsx
+  main.jsx
+
+-----------------------------------
+STEP 1 — AXIOS INSTANCE (MANDATORY)
+-----------------------------------
+
+Create axiosInstance with:
+
+• baseURL = backend API
+• Authorization header (Bearer token)
+• interceptors for:
+  - token injection
+  - auto refresh (if possible)
+  - error handling
+
+-----------------------------------
+STEP 2 — AUTH CONTEXT
+-----------------------------------
+
+Build AuthContext with:
+
+• login()
+• logout()
+• token storage (localStorage)
+• user state
+• auto-auth on reload
+
+-----------------------------------
+STEP 3 — UI DESIGN SYSTEM (IMPORTANT FIRST)
+-----------------------------------
+
+Build reusable UI components:
+
+• Button (variants: primary, secondary, danger)
+• Input (with validation states)
+• Modal (Headless UI Dialog)
+• Dropdown (Headless UI Menu)
+• Card
+• Tabs
+• Badge
+
+Use:
+
+• Tailwind v3
+• clsx for conditional classes
+• lucide-react icons
+
+-----------------------------------
+STEP 4 — FEATURE COMPONENTS
+-----------------------------------
+
+Build components using API:
+
+Posts:
+• PostEditor (create/edit)
+• PostCard (display)
+• PostScheduler (schedule posts)
+
+Calendar:
+• CalendarView (monthly view)
+
+Media:
+• MediaUploader (Cloudinary-ready)
+• MediaGrid
+
+Accounts:
+• ConnectAccountButton
+• AccountCard
+
+Analytics:
+• Chart (engagement data)
+• AnalyticsCard
+
+-----------------------------------
+STEP 5 — PAGES (ASSEMBLE COMPONENTS)
+-----------------------------------
+
+Dashboard:
+• Stats cards
+• Recent posts
+• Engagement chart
+
+Content Calendar:
+• Calendar + scheduled posts
+
+Post Editor Page:
+• Create + schedule post
+
+Campaign Manager:
+• Campaign list + create
+
+Media Library:
+• Upload + browse media
+
+Analytics Dashboard:
+• Charts + metrics
+
+Social Accounts:
+• Connect + list accounts
+
+-----------------------------------
+STEP 6 — ROUTING
+-----------------------------------
+
+Use React Router:
+
+/dashboard
+/calendar
+/posts
+/campaigns
+/media
+/analytics
+/accounts
+
+Add ProtectedRoute for auth.
+
+-----------------------------------
+STEP 7 — DATA FETCHING
+-----------------------------------
+
+Use React Query:
+
+• caching
+• background refetch
+• loading states
+• error states
+
+-----------------------------------
+STEP 8 — OUTPUT FORMAT
+-----------------------------------
+
+You MUST output:
+
+1. FULL PROJECT STRUCTURE
+2. ALL FILES (one by one):
+   • file path
+   • full code (NO truncation)
+
+⚠️ DO NOT SKIP FILES
+⚠️ DO NOT GIVE PARTIAL CODE
+
+-----------------------------------
+STEP 9 — CONTINUATION RULE
+-----------------------------------
+
+If output is too long:
+
+• 
+• Do not stop
+• Do not summarize
+
+-----------------------------------
+FINAL GOAL
+-----------------------------------
+
+Generate a scalable, clean, production-ready React frontend for a SaaS dashboard.
+
+Start now.
+"

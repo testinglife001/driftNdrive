@@ -1,0 +1,247 @@
+✦ This project, driftNdrive (also referred to as Dhakawheels or Car Earth), is a high-end car inventory and multi-channel social
+  media marketing automation platform. It is designed to help car dealerships manage their stock and autonomously generate, schedule,
+  and publish AI-powered marketing content across Facebook (Marketplace, Groups, Pages, Stories, Reels), Instagram, and YouTube.
+
+  Core Functionality Brief
+   * Inventory Management: Centralized tracking of vehicle technical specs, pricing, and high-quality media (images/videos) stored on
+     Cloudinary.
+   * AI Content Engine: Automatically generates professional marketing copies, SEO keywords, hashtags, and video scripts from raw car
+     data.
+   * Facebook Automation:
+       * Marketplace: Automates vehicle listings.
+       * Groups: "Draft & Assist" workflow using Chrome extensions to help humans post safely to Facebook Groups without getting
+         banned.
+       * Stealth Bot: Uses Playwright (headless browser) to simulate human behavior for automated interactions.
+   * Visual Customization: A "Visual Mod" system that allows users to apply layers (rims, colors, body kits) to car images for
+     marketing or pre-build visualization.
+   * Multi-Platform Sync: Integrates with Meta Catalogs, Facebook Ads, and YouTube.
+
+  ---
+
+  Demo Example Data (Django Admin Fields)
+
+  Below is a set of example data for the requested modules, structured according to the primary input fields found in the Django
+  admin.
+
+  1. cars app: Car Model
+  This is the core inventory model.
+
+  ┌───────────────────┬──────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Field             │ Example Value                                                                                │
+  ├───────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ Title             │ 2021 Toyota Harrier Z Leather Package                                                        │
+  │ Brand / Model     │ Toyota / Harrier                                                                             │
+  │ Model Year        │ 2021                                                                                         │
+  │ Chassis Number    │ AXUH80-1023456                                                                               │
+  │ Mileage           │ 12,000                                                                                       │
+  │ Engine Capacity   │ 2500 (cc)                                                                                    │
+  │ Fuel Type         │ Hybrid/Octane                                                                                │
+  │ Price             │ 58,50,000.00                                                                                 │
+  │ Location          │ Baridhara, Dhaka                                                                             │
+  │ Main Image        │ [Upload: harrier_front.jpg]                                                                  │
+  │ Generated Post    │ 🔥 Just In: 2021 Toyota Harrier Z! Experience luxury with panoramic sunroof and JBL sound... │
+  │ Marketplace Title │ 2021 Toyota Harrier Z - Hybrid - Low Mileage                                                 │
+  │ Publish Status    │ Draft                                                                                        │
+  └───────────────────┴──────────────────────────────────────────────────────────────────────────────────────────────┘
+
+  2. automobile app: Automobile & Content
+  High-level marketing-focused automobile records.
+
+  ┌────────────────────┬──────────────────────────────────────────────────────────────────────┐
+  │ Field (Automobile) │ Example Value                                                        │
+  ├────────────────────┼──────────────────────────────────────────────────────────────────────┤
+  │ Title              │ 2023 Honda CR-V Hybrid                                               │
+  │ Description        │ Fully loaded SUV with advanced safety features and premium interior. │
+  │ Primary Image      │ [Upload: crv_hero.png]                                               │
+  │ Status             │ Generated                                                            │
+  └────────────────────┴──────────────────────────────────────────────────────────────────────┘
+
+  ┌───────────────────────────┬──────────────────────────────────────────────────────────────────────────────────┐
+  │ Field (AutomobileContent) │ Example Value                                                                    │
+  ├───────────────────────────┼──────────────────────────────────────────────────────────────────────────────────┤
+  │ Slug                      │ honda-crv-2023-standard-content                                                  │
+  │ FB Post                   │ The wait is over! The 2023 Honda CR-V Hybrid is now available at our showroom... │
+  │ Reel Caption              │ Luxury meets efficiency. Check out the new CR-V! #HondaCRV #SUVLife              │
+  │ Marketplace Copy          │ Excellent condition 2023 Honda CR-V. Hybrid engine, 5-seater, Pearl White color. │
+  └───────────────────────────┴──────────────────────────────────────────────────────────────────────────────────┘
+
+  3. marketing app: Product & Facebook Page
+  Deep marketing integration with ad campaigns and catalogs.
+
+  ┌─────────────────┬───────────────────────────┐
+  │ Field (Product) │ Example Value             │
+  ├─────────────────┼───────────────────────────┤
+  │ Name            │ Toyota Land Cruiser Prado │
+  │ Model Year      │ 2018                      │
+  │ Auction Grade   │ 4.5 – Very Good           │
+  │ Price           │ 1.45 Crore                │
+  │ Post Tone       │ VIP / Luxury              │
+  │ Post Language   │ Bangla + English          │
+  └─────────────────┴───────────────────────────┘
+
+  ┌──────────────────────┬─────────────────────────────────┐
+  │ Field (FacebookPage) │ Example Value                   │
+  ├──────────────────────┼─────────────────────────────────┤
+  │ Name                 │ Dhakawheels Official            │
+  │ Page ID              │ 10293847561234                  │
+  │ Access Token         │ [EAAZ... Long-lived page token] │
+  │ Instagram ID         │ 178414012345678                 │
+  └──────────────────────┴─────────────────────────────────┘
+
+  4. vehicle_ads app: Vehicle Ad
+  Fast-track ad generation from raw input (Text/Image/Audio).
+
+  ┌─────────────────────┬──────────────────────────────────────────────────────────────────────────────────┐
+  │ Field               │ Example Value                                                                    │
+  ├─────────────────────┼──────────────────────────────────────────────────────────────────────────────────┤
+  │ Input Type          │ Text                                                                             │
+  │ Raw Vehicle Text    │ Toyota Premio F-EX 2017, Silver, 42k km, 1500cc, Auction 4, Baridhara.           │
+  │ Extracted Model     │ Toyota Premio F-EX                                                               │
+  │ Year                │ 2017                                                                             │
+  │ Generated Main Post │ Looking for a reliable sedan? Check out this pristine 2017 Toyota Premio F-EX... │
+  │ Hashtags            │ #ToyotaPremio #Pre-ownedCars #DhakaMarket #PremioFEX                             │
+  │ Status              │ Generated                                                                        │
+  └─────────────────────┴──────────────────────────────────────────────────────────────────────────────────┘
+
+  5. cars app: Visual Mod Project
+  Custom visual layers for car marketing.
+
+  ┌───────────────────┬───────────────────────────────┐
+  │ Field             │ Example Value                 │
+  ├───────────────────┼───────────────────────────────┤
+  │ Project Name      │ Harrier Stealth Build         │
+  │ Car               │ 2021 Toyota Harrier Z         │
+  │ View Type         │ Side View                     │
+  │ Layer: Asset Type │ Wheel                         │
+  │ Layer: Asset File │ [Upload: matte_black_rim.png] │
+  │ Layer: Scale/Pos  │ 1.2 / (X: 250, Y: 400)        │
+  └───────────────────┴───────────────────────────────┘
+  ---
+
+  Implementation Note
+  The project uses Cloudinary for media handling. When adding demo data in the Django admin, you can either upload files to the
+  CloudinaryField or provide URLs to existing assets in the image_url fields. The system is designed to prioritize the uploaded file
+  if both are present.
+▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+ > analyze the entire codebase and project and explain what it does vriefly. also provide a set of full demo details example data of
+   django app  automobile cars marketing product vehicle_ads  according to all the input fileds in django admin including image
+   urls. show full set of details example data in a list with copy paste ready format.
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+✦ This project is a Car Dealership Marketing & Automation System. It serves as a centralized hub for managing car inventory and
+  automating social media presence. Its primary purpose is to take a vehicle's technical data and use AI to generate high-quality
+  marketing content (captions, scripts, ad copies) which it then publishes to Facebook Marketplace, Groups, Pages, Instagram, and
+  YouTube. It includes a "Draft & Assist" workflow (via a Chrome Extension) to post safely to Facebook Groups without triggering
+  anti-spam bans, and a "Visual Mod" system to virtually customize car images.
+
+  ---
+
+  Full Demo Details: Example Data
+
+  Here is a comprehensive set of example data for each module, formatted for easy copying into the Django Admin fields.
+
+  1. App: cars (Model: Car)
+  This is the core inventory item used for overall tracking.
+
+   * Title: 2019 Toyota Premio F-EX Package - Pearl White
+   * Brand: Toyota
+   * Model Name: Premio
+   * Model Year: 2019
+   * Registration Year: 2021
+   * Chassis Number: NZT260-1045923
+   * Engine Number: 1NZ-FE-829341
+   * Auction Point: 4.5
+   * Grade: F-EX
+   * Mileage: 32,500
+   * Engine Capacity: 1500
+   * Color: Pearl White
+   * Interior Color: Beige
+   * Fuel Type: Octane
+   * Transmission: Auto (CVT)
+   * Seating Capacity: 5
+   * Features: Push Start, Beige Interior, Idling Stop, LED Headlights, Power Seats, Projection Lamps, Rear Camera, Wooden Panel.
+   * Price: 34,50,000.00
+   * Currency: BDT
+   * Location: Baridhara, Dhaka
+   * Image URL: https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&q=80&w=1000
+   * Generated Post: 💎 The Elegance of Toyota Premio F-EX 2019. Now available in pristine Pearl White. Experience the smooth CVT
+     transmission and premium beige interior. Fully loaded with modern safety features. Visit our Baridhara showroom today!
+   * Marketplace Title: 2019 Toyota Premio F-EX | Low Mileage | Push Start
+   * Marketplace Fuel Type: Gasoline
+   * Marketplace Transmission: Automatic
+
+  ---
+
+  2. App: automobile (Model: Automobile)
+  Marketing-centric vehicle record for multi-platform distribution.
+
+   * Title: 2022 Mitsubishi Montero Sport Black Edition
+   * Description: A rugged yet sophisticated SUV. The Black Edition features blacked-out rims, grille, and roof rails.
+   * Front View Image URL: https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&q=80&w=1000
+   * Rear View Image URL: https://images.pexels.com/photos/170811/pexels-photo-170811.jpeg?auto=compress&cs=tinysrgb&w=1000
+   * Interior View Image URL: https://images.pexels.com/photos/977003/pexels-photo-977003.jpeg?auto=compress&cs=tinysrgb&w=1000
+   * Image URLs (JSON): ["https://example.com/montero1.jpg", "https://example.com/montero2.jpg"]
+   * Status: Generated
+
+  ---
+
+  3. App: marketing (Model: Product)
+  Detailed sales product for Ad Campaigns and Meta Catalogs.
+
+   * Name: Lexus RX450h Luxury
+   * Brand: Lexus
+   * Model Year: 2020
+   * Grade: Luxury Package
+   * Color: Sonic Quartz
+   * Interior Color: Black Leather
+   * Stock Code: DHW-LX-2020
+   * Chassis Number: GYL25-0012345
+   * Price: 1.25 Crore
+   * Engine: 3500cc V6 Hybrid
+   * Fuel Type: hybrid
+   * Transmission: ecvt
+   * Drive Type: awd
+   * Mileage: 15,000 km
+   * Body Type: SUV
+   * Auction Grade: 5
+   * Stock Status: ready
+   * Features: Mark Levinson Audio, Panoramic View Monitor, 3-Eye LED, HUD, Power Back Door.
+   * Post Tone: vip
+   * Post Language: mixed
+  4. App: vehicle_ads (Model: VehicleAd)
+  Fast-track extraction model for turning raw text into structured ads.
+
+   * Input Type: text
+   * Raw Vehicle Text: Toyota Harrier 2021, Progress Metal Leather, White, 12k km, 2000cc, Auction 5,Gulshan. 017XXXXXXXX. 58 Lac.
+   * Model: Toyota Harrier
+   * Grade: Progress Metal Leather
+   * Year: 2021
+   * Engine: 2000cc
+   * Transmission: Auto
+   * Mileage: 12,000 km
+   * Color: White
+   * Auction Grade: 5
+   * Price: 58,00,000 BDT
+   * Contact Phone: +8801700000000
+   * Location: Gulshan, Dhaka
+   * Generated Main Post: 🌟 LUXURY DEFINED: 2021 Toyota Harrier Progress Metal Leather. Stunning White exterior with premium leather
+     interior. Only 12,000km driven with a perfect Auction 5 grade. A masterpiece of Japanese engineering awaits you in Gulshan.
+   * Hashtags (JSON): ["#ToyotaHarrier", "#LuxurySUV", "#DhakaCars", "#PremiumVehicle"]
+   * SEO Keywords (JSON): ["buy toyota harrier dhaka", "harrier 2021 price bangladesh", "luxury car showroom gulshan"]
+   * Status: Generated
+
+  ---
+
+  5. App: marketing (Model: GeneratedPost)
+  The AI-generated output for Facebook Pages.
+
+   * Product: [Select Lexus RX450h]
+   * Caption: 👑 Elevate your status with the 2020 Lexus RX450h Luxury. Where Japanese craftsmanship meets hybrid efficiency.
+      ✅ 3.5L V6 Hybrid Engine
+      ✅ Mark Levinson Surround Sound
+      ✅ Pristine Leather Interior
+      📍 Location: Gulshan, Dhaka. Call for a private viewing.
+   * Short Ad: Lexus RX450h 2020. Luxury hybrid SUV. 15k km. Gulshan. DM for price!
+   * Hashtags: #LexusRX #HybridLuxury #LexusDhaka #LuxuryLifestyle
+   * CTA: CONTACT_US
+   * Status: Ready
+   

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Group Poster</title>
+
+<style>
+
+body{
+width:400px;
+padding:15px;
+font-family:Arial;
+}
+
+.group-input{
+margin-bottom:10px;
+}
+
+button{
+margin-top:10px;
+}
+
+textarea{
+width:100%;
+height:150px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h3>Automobile Posting Assistant</h3>
+
+<label>Automobile ID</label>
+<input type="number" id="autoId">
+
+<button id="fetchBtn">
+Fetch Automobile
+</button>
+
+<hr>
+
+<div id="groupsContainer"></div>
+
+<button id="addGroupBtn">
+Add Group URL
+</button>
+
+<hr>
+
+<textarea id="preview"></textarea>
+
+<button id="copyBtn">
+Copy Content
+</button>
+
+<button id="postBtn">
+Open Groups
+</button>
+
+<script src="popup.js"></script>
+
+</body>
+</html>

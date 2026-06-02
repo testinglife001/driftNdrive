@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<button onclick="send()">Send Test</button>
+
+<script>
+function send() {
+  fetch("http://127.0.0.1:8000/api/prospects/ingest/", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      raw_text: "Need Toyota Axio urgent within 15 lakh",
+      post_url: "https://facebook.com/post/123"
+    })
+  })
+  .then(async res => {
+    const text = await res.text();
+    try {
+      const data = JSON.parse(text);
+      alert(JSON.stringify(data));
+    } catch(e) {
+      alert("Error: " + text);
+    }
+  })
+}
+</script>
+
+</body>
+</html>

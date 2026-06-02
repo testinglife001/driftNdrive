@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { width: 350px; font-family: sans-serif; padding: 15px; }
+        .group-input-container { margin-bottom: 10px; }
+        .input-row { display: flex; margin-bottom: 5px; }
+        input { flex-grow: 1; padding: 5px; }
+        button { cursor: pointer; padding: 8px; margin-top: 5px; }
+        .btn-add { background: #e7f3ff; color: #1877f2; border: none; width: 100%; }
+        .btn-fetch { background: #42b72a; color: white; border: none; width: 100%; }
+        .btn-post { background: #1877f2; color: white; border: none; width: 100%; margin-top: 15px; }
+        #status { font-size: 12px; margin-top: 10px; color: #666; }
+        .preview { border: 1px solid #ddd; padding: 5px; margin-top: 10px; display: none; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <h3>Automobile Poster</h3>
+    
+    <div>
+        <label>Automobile ID:</label>
+        <input type="number" id="autoId" placeholder="e.g. 101">
+        <button id="fetchBtn" class="btn-fetch">Fetch Data</button>
+    </div>
+
+    <div id="preview" class="preview"></div>
+
+    <hr>
+    
+    <label>Facebook Group URLs:</label>
+    <div id="urlContainer">
+        <div class="input-row">
+            <input type="text" class="group-url" placeholder="https://facebook.com/groups/...">
+        </div>
+    </div>
+    <button id="addUrlBtn" class="btn-add">+ Add Another Group</button>
+
+    <button id="postBtn" class="btn-post" disabled>Post to Groups</button>
+    <div id="status"></div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

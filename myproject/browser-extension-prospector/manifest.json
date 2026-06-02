@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Facebook Buyer-Intent Prospector",
+  "version": "1.0",
+  "description": "Scrapes Facebook buyer-intent posts from active tabs and sends leads to the backend.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8000/*",
+    "http://localhost:8000/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.facebook.com/*"
+      ],
+      "js": ["content.js"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}

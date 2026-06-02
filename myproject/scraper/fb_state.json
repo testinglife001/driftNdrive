@@ -1,0 +1,169 @@
+{
+  "cookies": [
+    {
+      "name": "datr",
+      "value": "a9sYaitdsLCO950MEkxAai2U",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": 1814573930.299674,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "sb",
+      "value": "a9sYahVuOjtxuBq1mDG3prU5",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": 1814574031.265409,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "locale",
+      "value": "en_GB",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": 1780618790.453097,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "c_user",
+      "value": "61589011478335",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": 1811550031.666061,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "xs",
+      "value": "17%3ANxtu7VeKF7k8cA%3A2%3A1780014029%3A-1%3A-1%3A%3AAcwtWH_kFgI_A8Cb-5Eie-Yq3yZaLgNUIzSymO1TIg",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": 1811550031.666287,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "fr",
+      "value": "13N8sivbtnpsGSgGL.AWfbOTXYveEEjaZuwwRmvFVThNXu91WBRJPEmXoAwhqbY-PnINs.BqGNvQ..AAA.0.0.BqGNvb.AWei6Sz9rnp0yxrMp-vG9kGB5m0",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": 1787790042.953958,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "dpr",
+      "value": "0.6666666865348816",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": 1780618936,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "presence",
+      "value": "C%7B%22t3%22%3A%5B%5D%2C%22utc3%22%3A1780014139191%2C%22v%22%3A1%7D",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "wd",
+      "value": "2560x1440",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": 1780618980,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    }
+  ],
+  "origins": [
+    {
+      "origin": "https://www.facebook.com",
+      "localStorage": [
+        {
+          "name": "ps:61571708114711:063db70b-338b-498b-86d8-bd36e23ff39d",
+          "value": "92d816da-46e2-4402-84ac-c771d4a65b8b:1780014190818"
+        },
+        {
+          "name": "mw_encrypted_backups_restore_upsell_first_impression_time_key",
+          "value": "1780014034724"
+        },
+        {
+          "name": "mutex_falco_queue_immediately^$61589011478335^#61589011478335^#^#hmac_ttl.1780014121.AR16hYir4vAN8SM_V0ZVcXdb7wjn9-T3p3oxCV6mpHy72_SD^$",
+          "value": "7d3zy7:1780014130676"
+        },
+        {
+          "name": "Session",
+          "value": "412pr8:1780014235877"
+        },
+        {
+          "name": "mutex_banzai",
+          "value": "7d3zy7:1780014139342"
+        },
+        {
+          "name": "banzai:last_storage_flush",
+          "value": "1780013934215"
+        },
+        {
+          "name": "ps:61552043841780:063db70b-338b-498b-86d8-bd36e23ff39d",
+          "value": "3b07e4fb-0031-4eb4-92df-54acd76f4e71:1780014123931"
+        },
+        {
+          "name": "screen_time_period_logging_facebook",
+          "value": "{\"actorId\":\"61589011478335\",\"currentIntervalLastTick\":1780014204,\"currentIntervalStart\":1780014139,\"initRemoteAgg\":{\"timestamp\":1780014097,\"today_s\":4536},\"intervals\":[{\"end\":1780014118,\"start\":1780014034}],\"lastCallbackAttempt\":1780014034,\"localStorageId\":\"75462485\",\"syncedL24HS\":null,\"syncedTodayS\":null}"
+        },
+        {
+          "name": "last_headload_time",
+          "value": "1780014046603"
+        },
+        {
+          "name": "RSTData",
+          "value": "{}"
+        },
+        {
+          "name": "hb_timestamp",
+          "value": "1780013963738"
+        },
+        {
+          "name": "bdz_playback_state",
+          "value": "{\"session_key\":\"mpbvzu1y\",\"buffer_length\":60}"
+        },
+        {
+          "name": "mutex_falco_queue_critical^$61589011478335^#61589011478335^#^#hmac_ttl.1780014121.AR16hYir4vAN8SM_V0ZVcXdb7wjn9-T3p3oxCV6mpHy72_SD^$",
+          "value": "7d3zy7:1780014130676"
+        },
+        {
+          "name": "ares_last_signal_flush",
+          "value": "1779150036454"
+        },
+        {
+          "name": "ps:593633780280223:063db70b-338b-498b-86d8-bd36e23ff39d",
+          "value": "c2507dff-e938-434a-97ff-7c6eb041edee:1780014195459"
+        },
+        {
+          "name": "signal_flush_timestamp",
+          "value": "1780013934162"
+        },
+        {
+          "name": "mutex_falco_queue_log^$61589011478335^#61589011478335^#^#hmac_ttl.1780014121.AR16hYir4vAN8SM_V0ZVcXdb7wjn9-T3p3oxCV6mpHy72_SD^$",
+          "value": "7d3zy7:1780014130675"
+        }
+      ]
+    }
+  ]
+}

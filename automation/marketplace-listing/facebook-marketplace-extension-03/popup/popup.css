@@ -1,0 +1,289 @@
+/* popup/popup.css */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 360px;
+  min-height: 200px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  background: #f0f2f5;
+  color: #1c1e21;
+}
+
+.section {
+  background: #ffffff;
+  padding: 16px;
+  border-bottom: 1px solid #e4e6eb;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.logo {
+  font-size: 24px;
+}
+
+.title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1877f2;
+}
+
+.field {
+  margin-bottom: 12px;
+}
+
+.field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #65676b;
+  margin-bottom: 4px;
+}
+
+.field input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #dddfe2;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.field input:focus {
+  border-color: #1877f2;
+}
+
+.id-input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.id-input-row input {
+  flex: 1;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, opacity 0.2s;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: #1877f2;
+  color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #166fe5;
+}
+
+.btn-secondary {
+  background: #e4e6eb;
+  color: #1c1e21;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #d8dadf;
+}
+
+.btn-text {
+  background: none;
+  color: #1877f2;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+.btn-small {
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #1c1e21;
+}
+
+.rate-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.rate-label {
+  font-size: 12px;
+  color: #65676b;
+}
+
+.rate-value {
+  font-size: 12px;
+  font-weight: 600;
+  color: #1c1e21;
+}
+
+.rate-bar {
+  height: 4px;
+  background: #e4e6eb;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.rate-bar-fill {
+  height: 100%;
+  background: #1877f2;
+  border-radius: 2px;
+  transition: width 0.3s;
+  width: 0%;
+}
+
+.section-title {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #1c1e21;
+}
+
+.divider-text {
+  text-align: center;
+  font-size: 12px;
+  color: #65676b;
+  margin: 12px 0;
+}
+
+.preview-card {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  background: #f0f2f5;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.preview-image {
+  width: 72px;
+  height: 54px;
+  background: #dddfe2;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: #65676b;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.preview-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.preview-title {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.preview-price {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1877f2;
+  margin-bottom: 2px;
+}
+
+.preview-meta {
+  font-size: 11px;
+  color: #65676b;
+}
+
+.auto-list-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.auto-list-item:hover {
+  background: #f0f2f5;
+}
+
+.auto-list-item-info {
+  flex: 1;
+}
+
+.auto-list-item-title {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.auto-list-item-price {
+  font-size: 12px;
+  color: #1877f2;
+  font-weight: 600;
+}
+
+.error-text {
+  font-size: 12px;
+  color: #e41e3f;
+  margin-top: 8px;
+}
+
+.status-msg {
+  font-size: 13px;
+  text-align: center;
+  padding: 8px;
+  border-radius: 6px;
+}
+
+.status-msg.success {
+  background: #e6f4ea;
+  color: #1e7e34;
+}
+
+.status-msg.error {
+  background: #fce4e4;
+  color: #e41e3f;
+}
+
+.status-msg.warning {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.hidden {
+  display: none !important;
+}

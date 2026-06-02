@@ -1,0 +1,126 @@
+﻿Safe, manual workflow upgrade plan (no changes applied)
+
+Goal:
+- Preview caption
+- Manual paste only
+- Status feedback
+- Group list + open
+- No auto-post
+
+1) Update extension/content.js (remove auto-post)
+- Only paste clipboard text into textbox
+- Send status to popup
+- Do NOT press Enter
+- Do NOT close the tab
+
+Example snippet:
+function findBox() {
+  return document.querySelector('[role="textbox"], div[contenteditable="true"]');
+}
+
+async function pasteOnly() {
+  const box = findBox();
+  if (!box) {
+    chrome.runtime.sendMessage({ type: "STATUS", message: "Textbox not found" });
+    return;
+  }
+
+  const text = await navigator.clipboard.readText();
+  box.focus();
+  document.execCommand("insertText", false, text);
+
+  chrome.runtime.sendMessage({ type: "STATUS", message: "Caption pasted" });
+}
+
+let tries = 0;
+const interval = setInterval(() => {
+  const box = findBox();
+  if (box) {
+    pasteOnly();
+    clearInterval(interval);
+  }
+  tries++;
+  if (tries > 10) clearInterval(interval);
+}, 1000);
+
+2) Update extension/popup.html (preview + status + group list)
+Add:
+- textarea preview
+- status line
+- buttons: Copy Caption, Paste to Page, Open Groups
+
+Example markup:
+<h3>Group Tool</h3>
+<textarea id="preview" rows="6" style="width:100%"></textarea>
+<p id="status">Ready</p>
+<button id="copy">Copy Caption</button>
+<button id="paste">Paste to Page</button>
+<button id="openGroups">Open Groups</button>
+
+3) Update extension/popup.js (manual flow)
+- Load clipboard text into preview
+- Copy button writes preview to clipboard
+- Paste button injects paste-only script
+- Open Groups button opens URLs
+- Show status messages
+
+Example logic:
+const GROUPS = [
+  "https://www.facebook.com/groups/1441695504068168/",
+  "https://www.facebook.com/groups/1956028118371695/",
+];
+
+const preview = document.getElementById("preview");
+const status = document.getElementById("status");
+
+async function loadClipboard() {
+  try {
+    const text = await navigator.clipboard.readText();
+    preview.value = text || "";
+    status.textContent = "Loaded from clipboard";
+  } catch {
+    status.textContent = "Clipboard access denied";
+  }
+}
+
+document.getElementById("copy").onclick = async () => {
+  await navigator.clipboard.writeText(preview.value || "");
+  status.textContent = "Copied";
+};
+
+document.getElementById("paste").onclick = async () => {
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  chrome.scripting.executeScript({
+    target: { tabId: tab.id },
+    function: async (text) => {
+      const box = document.querySelector('[role="textbox"], div[contenteditable="true"]');
+      if (!box) return;
+      box.focus();
+      document.execCommand("insertText", false, text);
+    },
+    args: [preview.value || ""],
+  });
+  status.textContent = "Paste attempted";
+};
+
+document.getElementById("openGroups").onclick = () => {
+  GROUPS.forEach((url) => chrome.tabs.create({ url, active: false }));
+  status.textContent = "Groups opened";
+};
+
+chrome.runtime.onMessage.addListener((msg) => {
+  if (msg.type === "STATUS") status.textContent = msg.message;
+});
+
+loadClipboard();
+
+Optional additions:
+- Add a “Reload clipboard” button
+- Add status “Textbox found” from content.js
+
+Resulting safe workflow:
+1) Copy caption from Automobile UI
+2) Open extension popup and confirm preview
+3) Open group tabs
+4) Click Paste to insert text
+5) Manually click Post

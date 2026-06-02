@@ -1,0 +1,19 @@
+<!-- templates/admin/vehicle_ads/change_form.html-->
+{% extends "admin/change_form.html" %}
+
+{% block object-tools %}
+{{ block.super }}
+
+<li>
+    <a href="preview/{{ original.id }}/" target="_blank">
+        🔍 Preview Post
+    </a>
+</li>
+
+<li>
+    <a href="regenerate/{{ original.id }}/">
+        🔄 Regenerate Boost Ad
+    </a>
+</li>
+
+{% endblock %}

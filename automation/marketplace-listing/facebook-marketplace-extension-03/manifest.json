@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "Auto-to-FB Marketplace",
+  "version": "1.0.0",
+  "description": "Automates Facebook Marketplace listing creation from your Automobile Django app",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://www.facebook.com/*",
+    "https://your-django-app-domain.com/*"
+  ],
+  "background": {
+    "service_worker": "background/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.facebook.com/marketplace/*"],
+      "js": [
+        "utils/rate-limiter.js",
+        "lib/dom-helpers.js",
+        "content/fb-marketplace.js"
+      ],
+      "css": ["content/fb-marketplace.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["lib/dom-helpers.js"],
+      "matches": ["https://www.facebook.com/*"]
+    }
+  ]
+}

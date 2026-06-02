@@ -1,0 +1,14 @@
+{% extends "admin/base_site.html" %}
+{% block title %}Copy Group Post — {{ item.slug }}{% endblock %}
+{% block content %}
+<h1>📋 Group Post — {{ item.slug }}</h1>
+<p><strong>Product:</strong> {{ item.product.display_name }}</p>
+<p><strong>Group:</strong> <a href="{{ item.group.group_url }}" target="_blank">{{ item.group.name }} ↗</a></p>
+<p><strong>Scheduled:</strong> {{ item.scheduled_for|default:"Not scheduled" }}</p>
+<hr>
+<div style="background:#f8f9fa;padding:20px;border-radius:8px;white-space:pre-wrap;font-family:monospace;font-size:14px;line-height:1.7;border:1px solid #dee2e6">{{ item.post_text }}</div>
+<br>
+<button onclick="navigator.clipboard.writeText(document.querySelector('div').innerText)" style="background:#6f42c1;color:#fff;padding:10px 24px;border:none;border-radius:6px;font-size:14px;cursor:pointer">📋 Copy to Clipboard</button>
+&nbsp;
+<a href="{{ item.group.group_url }}" target="_blank" style="background:#1877f2;color:#fff;padding:10px 24px;border-radius:6px;font-size:14px;text-decoration:none">Open Facebook Group ↗</a>
+{% endblock %}

@@ -1,0 +1,366 @@
+Worked for 3m 17s ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+• Below is a focused analysis of the apps you named (marketing product, cars, vehicle_ads, automobile, social_media_manager), plus
+  every frontend form submission I can find for those areas, and two full demo data sets you can use to test end‑to‑end.
+
+  Scope note
+  I’m focusing on the apps you listed and their forms/endpoints. This is the “full project” slice for those areas, not every
+  unrelated app in the repo.
+
+  Backend apps and models (summary)
+
+  Marketing (backend/marketing)
+
+  - FacebookPage: page_id, page_name, user/page tokens, instagram_business_id, active, last_error.
+  - Product: core marketing product; identity, pricing, engine/vehicle specs, marketing preferences, location, and AI review text.
+  - ProductImage: image or image_url + view_angle + SEO/alt/caption.
+  - GeneratedPost, PostImage (in file but truncated): generated post variants, content, status, media.
+  - FacebookStory: story content, status, schedule/publish metadata.
+  - FacebookReel: reel video_url + description + status + ids.
+  - BannerVideo: generated GIF/banner + poster + caption + status.
+  - AdAccount, AdCampaign: ad account creds, campaign targeting, creative fields, status, FB IDs.
+  - FacebookCatalog, CatalogListing: catalog sync metadata.
+  - FacebookGroup, GroupPostQueue: groups and group post queue items for blasting.
+
+  Cars (backend/cars)
+
+  - Car: full inventory listing. Identity, technical specs, price/location, Cloudinary media, AI copy, publish status, external IDs,
+    created_by.
+
+  Vehicle Ads (backend/vehicle_ads)
+
+  - VehicleAd: multi‑input ad generation (text/image/audio) + extracted vehicle data + generated content + status.
+
+  Automobile (backend/automobile)
+
+  - Automobile: title/description, media, active_content, status.
+  - AutomobileContent: generated content with FB/IG/YT fields + ids + urls + hashtags.
+  - ScheduledPost: content + publish_at + status.
+
+  Social Media Manager (backend/social_media_manager)
+
+  - SocialPlatform, SocialAccount, PlatformPage, PlatformFeature, PlatformToken.
+  - SocialPost, PostMedia, PostTemplate, PostTag, PostHashtag.
+  - SocialPostComment, SocialPostRevision, SocialPostCaptionHistory, PostPresence.
+  - MediaAsset, MediaFolder, MediaTag, MediaUsage.
+  - Campaign, CampaignPost, CampaignBudget.
+  - Compliance* models (alerts, policies, audit logs, risk scores, automation settings).
+  - Workspace models live in backend/collaboration and are used heavily by social features.
+
+  ———
+
+  Frontend form submissions (where data is posted)
+
+  Marketing
+
+  - Group Blaster: POST /api/marketing/groups/blast/ with product_id, group_ids.
+  - Create Story: POST /api/marketing/stories/create/ with product_id.
+  - Create Reel: POST /api/marketing/reels/create/ with product_id.
+  - Publish/Regenerate: various POST /api/marketing/... endpoints triggered by buttons.
+
+  Cars
+
+  - Add Car: POST /api/cars/ (multipart) with all car fields + main_image, video_clip.
+  - Edit Car: PUT/PATCH /api/cars/:id/ with same fields.
+  - Lead Form: POST /api/leads/ with car, name, phone, email, message, source.
+
+  Vehicle Ads
+
+  - New Ad: POST /api/vehicle-ads/generate/ (multipart) with vehicle_text or image or audio.
+  - Publish: POST /api/vehicle-ads/:id/publish/ with image_url (optional).
+  - Regenerate: POST /api/vehicle-ads/:id/regenerate/.
+
+  Automobile
+
+  - Create: POST /api/automobile/create/ with title, description.
+  - Generate/Publish actions are button‑triggered endpoints in the Automobile pages (no additional form fields).
+
+  Social Media Manager
+
+  - Organization create: POST /api/social/organizations/ with name, description.
+  - Workspace create: POST /api/social/workspaces/ with name, description, timezone, organization.
+  - Platform create: POST /api/social/platforms/ with username, slug, code, logo_url, time_slots, is_active.
+  - Account connect: POST /api/social/accounts/ with workspace, platform_id, username, user_id, access_token.
+  - Campaign create/update: POST/PATCH /api/social/campaigns/ with name, workspace, description, start_date, end_date, time_slots,
+    platform_time_slots, is_active.
+  - Social post create/update (SocialPostEditor): POST/PATCH /api/social/posts/ with core fields like workspace, account, title,
+    caption, status, scheduled_at, content_type, platform_variants, notes, hashtags, tags, time_slots_override, etc.
+  - Media upload: POST /api/social/media-assets/ with file + metadata.
+
+  ———
+
+  ## Demo Data Set A (end‑to‑end)
+
+  Marketing Product (backend/admin or API)
+
+  {
+    "name": "Toyota Harrier G",
+    "brand": "Toyota",
+    "model_year": "2021",
+    "grade": "G",
+    "color": "Pearl White",
+    "interior_color": "Beige",
+    "stock_code": "DW-HRR-2101",
+    "chassis_number": "ZSU60-0123456",
+    "price": "52.50 Lac",
+    "engine": "2.0L",
+    "fuel_type": "hybrid",
+    "transmission": "cvt",
+    "drive_type": "2wd",
+    "mileage": "32000",
+    "auction_grade": "4.5",
+    "stock_status": "ready",
+    "features": "Sunroof, LED, 360 Camera, Radar Cruise",
+    "target_audience": "Family, Executive",
+    "post_tone": "vip",
+    "post_language": "mixed",
+    "location": "Baridhara, Dhaka"
+  }
+
+  Marketing Group Blaster
+
+  {
+    "product_id": 1,
+    "group_ids": [3, 5, 7]
+  }
+
+  Car (Add Car Form)
+
+  {
+    "title": "2021 Toyota Harrier G",
+    "brand": "Toyota",
+    "model_name": "Harrier",
+    "model_year": 2021,
+    "registration_year": 2022,
+    "chassis_number": "ZSU60-0123456",
+    "engine_number": "8AR-FTS-9981",
+    "auction_point": "4.5",
+    "grade": "G",
+    "mileage": 32000,
+    "engine_capacity": 2000,
+    "color": "Pearl White",
+    "interior_color": "Beige",
+    "fuel_type": "Hybrid/Octane",
+    "transmission": "Auto",
+    "seating_capacity": 5,
+    "features": "Sunroof, LED, 360 Camera, Radar Cruise",
+    "price": 5250000,
+    "currency": "BDT",
+    "location": "Baridhara, Dhaka",
+    "publish_status": "draft",
+    "is_sold": false
+  }
+
+  Files: main_image (jpg), video_clip (mp4 optional).
+
+  Vehicle Ad (text input)
+
+  {
+    "input_type": "text",
+    "vehicle_text": "Toyota Harrier 2021 Hybrid, Pearl White, 32k km, Grade 4.5, price 52.5 lac, Baridhara."
+  }
+
+  Automobile (Create)
+
+  {
+    "title": "Harrier Content Automation",
+    "description": "Auto-generate FB/IG/YT content for Harrier campaigns."
+  }
+
+  Social Organization
+
+  {
+    "name": "Dhaka Wheels",
+    "description": "Main dealership org"
+  }
+
+  Social Workspace
+
+  {
+    "name": "Dhaka Wheels Marketing",
+    "description": "Core social team",
+    "timezone": "Asia/Dhaka",
+    "organization": 1
+  }
+
+  Social Platform
+
+  {
+    "username": "Facebook",
+    "slug": "facebook",
+    "code": "facebook",
+    "logo_url": "https://example.com/fb.png",
+    "time_slots": ["09:00", "13:00", "19:00"],
+    "is_active": true
+  }
+
+  Social Account
+
+  {
+    "workspace": 1,
+    "platform_id": 1,
+    "username": "dhakawheels",
+    "user_id": "1234567890",
+    "access_token": "EAAB..."
+  }
+
+  Social Campaign
+
+  {
+    "name": "Ramadan 2026 Specials",
+    "workspace": 1,
+    "description": "Daily premium listings for Ramadan",
+    "start_date": "2026-03-28",
+    "end_date": "2026-04-28",
+    "time_slots": ["09:00", "19:00"],
+    "platform_time_slots": {
+      "facebook": ["09:00", "19:00"]
+    },
+    "is_active": true
+  }
+
+  Social Post
+
+  {
+    "workspace": 1,
+    "account": 1,
+    "title": "Harrier 2021 Premium",
+    "caption": "Luxury + efficiency. DM for details.",
+    "status": "draft",
+    "content_type": "image",
+    "hashtags": ["harrier", "toyota", "dhaka"],
+    "notes": {"blocks": []}
+  }
+
+  ———
+
+  ## Demo Data Set B (end‑to‑end)
+
+  Marketing Product
+
+  {
+    "name": "Honda Civic RS",
+    "brand": "Honda",
+    "model_year": "2019",
+    "grade": "RS",
+    "color": "Midnight Blue",
+    "interior_color": "Black",
+    "stock_code": "DW-CVC-1902",
+    "chassis_number": "FC1-889977",
+    "price": "28.75 Lac",
+    "engine": "1.5L Turbo",
+    "fuel_type": "petrol",
+    "transmission": "automatic",
+    "drive_type": "2wd",
+    "mileage": "42000",
+    "auction_grade": "4",
+    "stock_status": "on_way",
+    "features": "Turbo, Paddle Shift, Sunroof",
+    "target_audience": "Young professionals",
+    "post_tone": "standard",
+    "post_language": "english",
+    "location": "Uttara, Dhaka"
+  }
+
+  Marketing Group Blaster
+
+  {
+    "product_id": 2,
+    "group_ids": [2, 4]
+  }
+
+  Car (Add Car Form)
+
+  {
+    "title": "2019 Honda Civic RS Turbo",
+    "brand": "Honda",
+    "model_name": "Civic",
+    "model_year": 2019,
+    "registration_year": 2020,
+    "chassis_number": "FC1-889977",
+    "engine_number": "L15B7-5522",
+    "auction_point": "4",
+    "grade": "RS",
+    "mileage": 42000,
+    "engine_capacity": 1500,
+    "color": "Midnight Blue",
+    "interior_color": "Black",
+    "fuel_type": "Octane",
+    "transmission": "Auto",
+    "seating_capacity": 5,
+    "features": "Turbo, Paddle Shift, Sunroof",
+    "price": 2875000,
+    "currency": "BDT",
+    "location": "Uttara, Dhaka",
+    "publish_status": "draft",
+    "is_sold": false
+  }
+
+  Files: main_image (jpg), video_clip (mp4 optional).
+
+  Vehicle Ad (image input)
+
+  {
+    "input_type": "image",
+    "image": "<upload a clear car listing photo>"
+  }
+
+  Automobile (Create)
+
+  {
+    "title": "Civic RS Automation",
+    "description": "Generate posts + reels + YT metadata for Civic RS."
+  }
+
+  Social Organization
+
+  {
+    "name": "Dhaka Wheels East",
+    "description": "East branch"
+  }
+
+  Social Workspace
+
+  {
+    "name": "East Social Team",
+    "description": "Branch social ops",
+    "timezone": "Asia/Dhaka",
+    "organization": 2
+  }
+
+  Social Platform
+
+  {
+    "username": "Instagram",
+    "slug": "instagram",
+    "code": "instagram",
+    "logo_url": "https://example.com/ig.png",
+    "time_slots": ["10:00", "20:00"],
+    "is_active": true
+  }
+
+  Social Account
+
+  {
+    "workspace": 2,
+    "platform_id": 2,
+    "username": "dhakawheels.east",
+    "user_id": "99887766",
+    "access_token": "IGQV..."
+  }
+
+  Social Campaign
+
+  {
+  }
+
+  Social Post
+
+    "account": 2,
+    "title": "Civic RS Turbo",
+    "content_type": "image",
+    "hashtags": ["civic", "honda", "turbo"],
+    "notes": {"blocks": []}
+  }
+
+  ———

@@ -1,0 +1,127 @@
+﻿[
+    {
+        "File":  "package.json",
+        "HistoryFile":  "C:\\Users\\nazmu\\AppData\\Roaming\\Code\\User\\History\\-2ed493c7\\OQWN.json",
+        "Timestamp":  "2026-03-13 17:06:35 +06:00"
+    },
+    {
+        "File":  "src\\api\\automobile.js",
+        "HistoryFile":  "C:\\Users\\nazmu\\AppData\\Roaming\\Code\\User\\History\\acc6e1d\\TMDI.js",
+        "Timestamp":  "2026-03-24 12:28:04 +06:00"
+    },
+    {
+        "File":  "src\\api\\axiosInstance.js",
+        "HistoryFile":  "C:\\Users\\nazmu\\AppData\\Roaming\\Code\\User\\History\\275feab5\\Mdef.js",
+        "Timestamp":  "2026-03-13 20:33:23 +06:00"
+    },
+    {
+        "File":  "src\\App.jsx",
+        "HistoryFile":  "C:\\Users\\nazmu\\AppData\\Roaming\\Code\\User\\History\\-5ae64212\\ohYG.jsx",
+        "Timestamp":  "2026-04-27 04:17:37 +06:00"
+    },
+    {
+        "File":  "src\\auth\\AuthContext.jsx",
+        "HistoryFile":  "C:\\Users\\nazmu\\AppData\\Roaming\\Code\\User\\History\\-676bcd4b\\WfIv.jsx",
+        "Timestamp":  "2026-03-13 20:35:21 +06:00"
+    },
+    {
+        "File":  "src\\axios\\axiosInstance.js",
+        "HistoryFile":  "C:\\Users\\nazmu\\AppData\\Roaming\\Code\\User\\History\\-5b057127\\1Ax9.js",
+        "Timestamp":  "2026-03-13 20:33:33 +06:00"
+    },
+    {
+        "File":  "src\\components\\cars\\CarCard.jsx",
+        "HistoryFile":  "C:\\Users\\nazmu\\AppData\\Roaming\\Code\\User\\History\\7d82c03a\\HYcj.jsx",
+        "Timestamp":  "2026-04-16 08:02:01 +06:00"
+    },
+    {
+        "File":  "src\\components\\GroupBlastPanel.jsx",
+        "HistoryFile":  "C:\\Users\\nazmu\\AppData\\Roaming\\Code\\User\\History\\329f1d87\\IinQ.jsx",
+        "Timestamp":  "2026-03-24 13:04:15 +06:00"
+    },
+    {
+        "File":  "src\\components\\GroupLauncher.jsx",
+        "HistoryFile":  "C:\\Users\\nazmu\\AppData\\Roaming\\Code\\User\\History\\6e1436bb\\vgb9.jsx",
+        "Timestamp":  "2026-03-24 12:24:49 +06:00"
+    },
+    {
+        "File":  "src\\components\\layout\\Navbar.jsx",
+        "HistoryFile":  "C:\\Users\\nazmu\\AppData\\Roaming\\Code\\User\\History\\-323544af\\SYB0.jsx",
+        "Timestamp":  "2026-03-13 20:21:09 +06:00"
+    },
+    {
+        "File":  "src\\components\\social\\media\\SocialMediaGrid.jsx",
+        "HistoryFile":  "C:\\Users\\nazmu\\AppData\\Roaming\\Code\\User\\History\\-5f02c6ca\\JKGI.jsx",
+        "Timestamp":  "2026-03-24 12:19:45 +06:00"
+    },
+    {
+        "File":  "src\\components\\social\\media\\SocialMediaUploader.jsx",
+        "HistoryFile":  "C:\\Users\\nazmu\\AppData\\Roaming\\Code\\User\\History\\-253ee722\\eBz9.jsx",
+        "Timestamp":  "2026-03-24 12:19:31 +06:00"
+    },
+    {
+        "File":  "src\\context\\AuthContext.jsx",
+        "HistoryFile":  "C:\\Users\\nazmu\\AppData\\Roaming\\Code\\User\\History\\-1f7a90ac\\zct9.jsx",
+        "Timestamp":  "2026-03-13 20:35:37 +06:00"
+    },
+    {
+        "File":  "src\\index.css",
+        "HistoryFile":  "C:\\Users\\nazmu\\AppData\\Roaming\\Code\\User\\History\\44666f3\\gXOH.css",
+        "Timestamp":  "2026-03-13 18:45:27 +06:00"
+    },
+    {
+        "File":  "src\\main.jsx",
+        "HistoryFile":  "C:\\Users\\nazmu\\AppData\\Roaming\\Code\\User\\History\\-493336f2\\sv3T.jsx",
+        "Timestamp":  "2026-03-13 20:19:05 +06:00"
+    },
+    {
+        "File":  "src\\pages\\auth\\Login.jsx",
+        "HistoryFile":  "C:\\Users\\nazmu\\AppData\\Roaming\\Code\\User\\History\\7542aea2\\duLg.jsx",
+        "Timestamp":  "2026-03-13 20:36:23 +06:00"
+    },
+    {
+        "File":  "src\\pages\\auth\\Register.jsx",
+        "HistoryFile":  "C:\\Users\\nazmu\\AppData\\Roaming\\Code\\User\\History\\-72412ad4\\I5LY.jsx",
+        "Timestamp":  "2026-03-13 20:35:53 +06:00"
+    },
+    {
+        "File":  "src\\pages\\AutomationDashboard.jsx",
+        "HistoryFile":  "C:\\Users\\nazmu\\AppData\\Roaming\\Code\\User\\History\\-23f89d41\\JLsD.jsx",
+        "Timestamp":  "2026-03-24 13:11:40 +06:00"
+    },
+    {
+        "File":  "src\\pages\\AutomobileDetail.jsx",
+        "HistoryFile":  "C:\\Users\\nazmu\\AppData\\Roaming\\Code\\User\\History\\-2a5aa1de\\tqoG.jsx",
+        "Timestamp":  "2026-03-24 12:31:39 +06:00"
+    },
+    {
+        "File":  "src\\pages\\dashboard\\AdGenerator.jsx",
+        "HistoryFile":  "C:\\Users\\nazmu\\AppData\\Roaming\\Code\\User\\History\\-2f9595c9\\47cb.jsx",
+        "Timestamp":  "2026-03-18 15:47:23 +06:00"
+    },
+    {
+        "File":  "src\\pages\\dashboard\\DashboardHome.jsx",
+        "HistoryFile":  "C:\\Users\\nazmu\\AppData\\Roaming\\Code\\User\\History\\-129efd26\\yCSH.jsx",
+        "Timestamp":  "2026-04-16 08:01:22 +06:00"
+    },
+    {
+        "File":  "src\\pages\\social\\FBManager.jsx",
+        "HistoryFile":  "C:\\Users\\nazmu\\AppData\\Roaming\\Code\\User\\History\\3f6a13ef\\53Gp.jsx",
+        "Timestamp":  "2026-04-27 04:15:51 +06:00"
+    },
+    {
+        "File":  "src\\pages\\user\\Profile.jsx",
+        "HistoryFile":  "C:\\Users\\nazmu\\AppData\\Roaming\\Code\\User\\History\\2bf5e485\\jwqj.jsx",
+        "Timestamp":  "2026-03-13 20:36:56 +06:00"
+    },
+    {
+        "File":  "src\\pages\\vehicle_ads\\AdGenerator.jsx",
+        "HistoryFile":  "C:\\Users\\nazmu\\AppData\\Roaming\\Code\\User\\History\\-7860d80\\Dw5r.jsx",
+        "Timestamp":  "2026-03-18 15:48:14 +06:00"
+    },
+    {
+        "File":  "tailwind.config.js",
+        "HistoryFile":  "C:\\Users\\nazmu\\AppData\\Roaming\\Code\\User\\History\\-3b2a4ab8\\9JbT.js",
+        "Timestamp":  "2026-03-13 18:45:18 +06:00"
+    }
+]

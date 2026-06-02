@@ -1,0 +1,201 @@
+Prerequisites
+  Run these first.
+
+  Terminal 1, Redis:
+
+  cd "E:\audwit\coding dj-react\djreact-driftNdrive\myproject"
+  docker compose up -d redis
+
+  Terminal 2, Django:
+
+  cd "E:\audwit\coding dj-react\djreact-driftNdrive\myproject\backend"
+  .\venv\Scripts\Activate.ps1
+
+  $env:USE_CELERY="True"
+  $env:CELERY_BROKER_URL="redis://localhost:6380/0"
+  $env:CELERY_RESULT_BACKEND="redis://localhost:6380/1"
+  $env:AUTOVEHICLE_HEADLESS="False"
+
+  python manage.py migrate
+  python manage.py runserver 127.0.0.1:8000
+
+  Terminal 3, Facebook Playwright login:
+
+  cd "E:\audwit\coding dj-react\djreact-driftNdrive\myproject\backend"
+  .\venv\Scripts\Activate.ps1
+
+  python manage.py prepare_facebook_session --url "https://www.facebook.com/"
+
+  Log into Facebook in the opened Chromium window. Join/check both groups. Press Enter in PowerShell.
+
+  Terminal 4, Celery worker:
+
+  cd "E:\audwit\coding dj-react\djreact-driftNdrive\myproject\backend"
+  .\venv\Scripts\Activate.ps1
+
+  $env:USE_CELERY="True"
+  $env:CELERY_BROKER_URL="redis://localhost:6380/0"
+  $env:CELERY_RESULT_BACKEND="redis://localhost:6380/1"
+  $env:AUTOVEHICLE_HEADLESS="False"
+
+  celery -A config worker -l info -P solo
+
+  1. Django Admin Actions
+  Create admin user:
+
+  cd "E:\audwit\coding dj-react\djreact-driftNdrive\myproject\backend"
+  .\venv\Scripts\Activate.ps1
+
+  python manage.py shell -c "from accounts.models import User; u,_=User.objects.get_or_create(email='admin@example.com',
+  defaults={'role':'admin','is_staff':True,'is_superuser':True}); u.set_password('Admin123!'); u.is_staff=True; u.is_superuser=True;
+  u.save(); print('admin@example.com / Admin123!')"
+
+  Open:
+
+  http://127.0.0.1:8000/admin/
+
+  Go to:
+
+  Autovehicle > Auto vehicles
+
+  Select vehicle rows, then choose one action:
+
+  Queue Marketplace listing jobs for review
+  Queue FB group post jobs for configured groups
+  Queue Marketplace and FB group jobs for review
+
+  Watch the Celery terminal.
+
+  2. Terminal API Commands
+  Login:
+
+  Remove-Variable headers, login, token, marketplaceJob, groupJob1, groupJob2 -ErrorAction SilentlyContinue
+
+  Invoke-RestMethod -Method Post `
+    -Uri "http://127.0.0.1:8000/api/accounts/dev-seed/"
+
+  $login = Invoke-RestMethod -Method Post `
+    -Uri "http://127.0.0.1:8000/api/accounts/login/" `
+    -ContentType "application/json" `
+    -Body '{"email":"demo_admin@example.com","password":"Demo123!"}'
+
+  $token = $login.access
+  $headers = @{ Authorization = "Bearer $token"; Accept = "application/json" }
+
+  Marketplace:
+
+  $body = @{
+    vehicle_id = 1
+    mode = "marketplace_listing"
+    submit = $false
+  } | ConvertTo-Json
+
+  $marketplaceJob = Invoke-RestMethod -Method Post `
+    -Uri "http://127.0.0.1:8000/api/autovehicle/jobs/" `
+    -Headers $headers `
+    -ContentType "application/json" `
+    -Body $body
+
+  $marketplaceJob
+
+  FB group 1:
+
+  $body = @{
+    vehicle_id = 1
+    mode = "group_post"
+    target_url = "https://www.facebook.com/groups/1525111035935268"
+    submit = $false
+  } | ConvertTo-Json
+
+  $groupJob1 = Invoke-RestMethod -Method Post `
+    -Uri "http://127.0.0.1:8000/api/autovehicle/jobs/" `
+    -Headers $headers `
+    -ContentType "application/json" `
+    -Body $body
+
+  $groupJob1
+
+  FB group 2:
+
+  $body = @{
+    vehicle_id = 1
+    mode = "group_post"
+    target_url = "https://www.facebook.com/groups/1494416699026734/"
+    submit = $false
+  } | ConvertTo-Json
+
+  $groupJob2 = Invoke-RestMethod -Method Post `
+    -Uri "http://127.0.0.1:8000/api/autovehicle/jobs/" `
+    -Headers $headers `
+    -ContentType "application/json" `
+    -Body $body
+
+  $groupJob2
+
+  Poll:
+
+  Invoke-RestMethod -Uri "http://127.0.0.1:8000/api/autovehicle/jobs/$($marketplaceJob.id)/" -Headers $headers
+  Invoke-RestMethod -Uri "http://127.0.0.1:8000/api/autovehicle/jobs/$($groupJob1.id)/" -Headers $headers
+  Invoke-RestMethod -Uri "http://127.0.0.1:8000/api/autovehicle/jobs/$($groupJob2.id)/" -Headers $headers
+
+  3. Django Management Commands
+  Marketplace:
+
+  python manage.py run_automation fill_form --id 1 --url "https://www.facebook.com/marketplace/create/vehicle"
+
+  FB group 1:
+
+  python manage.py run_automation post_fb --id 1 --group "https://www.facebook.com/groups/1525111035935268"
+
+  FB group 2:
+
+  python manage.py run_automation post_fb --id 1 --group "https://www.facebook.com/groups/1494416699026734/"
+
+  These queue Celery jobs. Watch the Celery terminal.
+
+  4. Unpacked Chrome Extension
+  Load extension folder:
+
+  E:\audwit\coding dj-react\djreact-driftNdrive\myproject\backend\autovehicle\browser_extension
+
+  Chrome steps:
+
+  chrome://extensions
+  Developer mode ON
+  Load unpacked
+  Select backend/autovehicle/browser_extension
+
+  Get token from terminal:
+
+  $login = Invoke-RestMethod -Method Post `
+    -Uri "http://127.0.0.1:8000/api/accounts/login/" `
+    -ContentType "application/json" `
+    -Body '{"email":"demo_admin@example.com","password":"Demo123!"}'
+
+  $login.access
+
+  In extension popup:
+
+  API base: http://127.0.0.1:8000/api/autovehicle
+  JWT access token: paste $login.access
+  Vehicle ID: 1
+  Mode: Marketplace or FB Group
+  Target URL: group URL if FB Group mode
+
+  Click:
+
+  Start automation job
+
+  5. Local Playwright Demo
+  Safe demo, no Facebook:
+
+  cd "E:\audwit\coding dj-react\djreact-driftNdrive\myproject\backend"
+  .\venv\Scripts\Activate.ps1
+
+  python manage.py run_playwright_demo --headless
+
+  Visible browser:
+
+  python manage.py run_playwright_demo
+
+  Keep submit = $false for real Facebook jobs until review mode is stable.

@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Facebook Auto Automobile Publisher",
+  "description": "Fast and robust Facebook Group + Marketplace vehicle automation using Django payloads.",
+  "version": "1.0.0",
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "http://localhost:8000/*",
+    "http://127.0.0.1:8000/*",
+    "https://www.facebook.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Auto Publisher",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.facebook.com/*"],
+      "js": ["content.js", "marketplace.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

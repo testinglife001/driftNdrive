@@ -1,0 +1,379 @@
+gemini run "
+You are a Senior React SaaS Frontend Architect.
+
+I already have a working React frontend connected to a Django backend.
+
+Existing Django apps (ALREADY HAVE FRONTEND):
+• accounts
+• cars  
+• vehicle_ads
+• marketing
+• engagement
+• leads
+• collaboration
+
+⚠️ IMPORTANT:
+Do NOT regenerate or modify existing frontend modules unless necessary for integration.
+
+-----------------------------------
+GOAL
+-----------------------------------
+
+Build ONLY the missing frontend for:
+
+➡️ social_media_manager Django app
+
+This module should integrate seamlessly into the existing React app.
+
+-----------------------------------
+TECH STACK (STRICT)
+-----------------------------------
+
+Use:
+
+• React (Vite)
+• Axios (use existing axiosInstance)
+• Context API (extend existing context if needed)
+• Tailwind CSS v3
+• clsx
+• Headless UI
+• lucide-react
+• React Router (extend existing routes)
+• React Query
+
+-----------------------------------
+INTEGRATION RULES (CRITICAL)
+-----------------------------------
+
+• do not use Reuse existing layout (Sidebar, Topbar, Layout)
+• do not use existing UI components if available
+• create new UI components
+• Follow current folder structure conventions
+• DO NOT duplicate auth logic
+• DO NOT create a new axios instance
+• Extend existing routing system
+
+-----------------------------------
+STEP 1 — ANALYZE EXISTING FRONTEND
+-----------------------------------
+
+Detect:
+
+• Existing folder structure
+• Existing API utilities
+• Existing routing system
+
+Then adapt your code to match the same structure.
+
+-----------------------------------
+STEP 2 — ADD NEW MODULE STRUCTURE
+-----------------------------------
+
+Create ONLY:
+
+src/
+
+ api/
+    axiosInstance.js
+    authApi.js
+    postApi.js
+    analyticsApi.js
+    accountApi.js
+
+  context/
+    AuthContext.jsx
+    PostContext.jsx
+    UIContext.jsx
+    SocialContext.jsx   (if needed)
+
+  hooks/
+    useAuth.js
+    usePosts.js
+    useApi.js
+
+  components/
+
+    ui/   (CUSTOM DESIGN SYSTEM FIRST)
+      Button.jsx
+      Input.jsx
+      Select.jsx
+      Modal.jsx
+      Dropdown.jsx
+      Badge.jsx
+      Card.jsx
+      Tabs.jsx
+      Loader.jsx
+
+    layout/
+      Sidebar.jsx
+      Topbar.jsx
+      PageContainer.jsx
+
+    posts/
+      PostEditor.jsx
+      PostCard.jsx
+      PostScheduler.jsx
+
+    calendar/
+      CalendarView.jsx
+
+    analytics/
+      AnalyticsCard.jsx
+      Chart.jsx
+
+    media/
+      MediaUploader.jsx
+      MediaGrid.jsx
+
+    accounts/
+      AccountCard.jsx
+      ConnectAccountButton.jsx
+
+  
+
+  components/social/
+
+    posts/
+      SocialPostEditor.jsx
+      SocialPostCard.jsx
+      SocialPostScheduler.jsx
+
+    calendar/
+      SocialCalendarView.jsx
+
+    media/
+      SocialMediaUploader.jsx
+      SocialMediaGrid.jsx
+
+    analytics/
+      SocialAnalyticsCard.jsx
+      SocialChart.jsx
+
+    accounts/
+      SocialAccountCard.jsx
+      ConnectSocialAccountButton.jsx
+
+    campaigns/
+      CampaignCard.jsx
+      CampaignForm.jsx
+
+  pages/social/
+
+    SocialDashboard.jsx
+    ContentCalendar.jsx
+    SocialPostPage.jsx
+    CampaignManager.jsx
+    MediaLibrary.jsx
+    AnalyticsDashboard.jsx
+    SocialAccountsManager.jsx
+
+  utils/
+    cn.js (clsx wrapper)
+    dateUtils.js
+    constants.js
+
+Build reusable UI components:
+
+• Button (variants: primary, secondary, danger)
+• Input (with validation states)
+• Modal (Headless UI Dialog)
+• Dropdown (Headless UI Menu)
+• Card
+• Tabs
+• Badge
+
+Use:
+
+• Tailwind v3
+• clsx for conditional classes
+• lucide-react icons
+
+
+-----------------------------------
+STEP 4 — FEATURE COMPONENTS
+-----------------------------------
+
+Build components using API:
+
+Posts:
+• PostEditor (create/edit)
+• PostCard (display)
+• PostScheduler (schedule posts)
+
+Calendar:
+• CalendarView (monthly view)
+
+Media:
+• MediaUploader (Cloudinary-ready)
+• MediaGrid
+
+Accounts:
+• ConnectAccountButton
+• AccountCard
+
+Analytics:
+• Chart (engagement data)
+• AnalyticsCard
+
+-----------------------------------
+STEP 5 — PAGES (ASSEMBLE COMPONENTS)
+-----------------------------------
+
+Dashboard:
+• Stats cards
+• Recent posts
+• Engagement chart
+
+Content Calendar:
+• Calendar + scheduled posts
+
+Post Editor Page:
+• Create + schedule post
+
+Campaign Manager:
+• Campaign list + create
+
+Media Library:
+• Upload + browse media
+
+Analytics Dashboard:
+• Charts + metrics
+
+Social Accounts:
+• Connect + list accounts
+
+
+-----------------------------------
+STEP 3 — API INTEGRATION
+-----------------------------------
+
+Use axiosInstance with JWT token.
+
+Connect to backend endpoints:
+
+/api/social/accounts/
+/api/social/posts/
+/api/social/campaigns/
+/api/social/calendar/
+/api/social/analytics/
+
+Each component must:
+
+• fetch data via API layer
+• handle loading/error states
+• use React Query where needed
+
+-----------------------------------
+STEP 4 — FEATURE IMPLEMENTATION
+-----------------------------------
+
+Posts:
+• Create/edit post
+• Schedule post
+• Attach media
+
+Calendar:
+• Monthly view of scheduled posts
+
+Media:
+• Upload media (Cloudinary-ready)
+• Display media grid
+
+Accounts:
+• Connect social accounts
+• Display connected platforms
+
+Analytics:
+• Engagement charts
+• Metrics cards
+
+Campaigns:
+• Create campaign
+• Assign posts to campaign
+
+-----------------------------------
+STEP 5 — ROUTING INTEGRATION
+-----------------------------------
+
+Extend existing routes:
+
+/social/dashboard
+/social/calendar
+/social/posts
+/social/campaigns
+/social/media
+/social/analytics
+/social/accounts
+
+Add routes WITHOUT breaking existing ones.
+
+-----------------------------------
+STEP 6 — UI REQUIREMENTS
+-----------------------------------
+
+• Use Tailwind CSS v3
+• Use clsx for dynamic classes
+• Use Headless UI for modals/dropdowns
+• Use lucide-react for icons
+
+Ensure:
+
+• Clean SaaS dashboard look
+• Responsive layout
+• Consistent design with existing UI
+
+-----------------------------------
+STEP 7 — PERFORMANCE
+-----------------------------------
+
+Implement:
+
+• React Query caching
+• Lazy loading pages
+• Optimized API calls
+
+-----------------------------------
+STEP 8 — OUTPUT FORMAT
+-----------------------------------
+
+You MUST output:
+
+1. ONLY NEW FILES to be added
+2. For each file:
+   • File path
+   • Full code
+
+⚠️ DO NOT repeat existing project files  
+⚠️ DO NOT overwrite existing modules unnecessarily  
+
+-----------------------------------
+STEP 9 — CONTINUATION
+-----------------------------------
+
+If output is long:
+
+• Continue automatically
+• Do not stop midway
+• Do not summarize
+
+-----------------------------------
+FINAL GOAL
+-----------------------------------
+🧠 FRONTEND IMPROVEMENT PLAN (VERY IMPORTANT) frontend feel like a $50k–$200k SaaS product:
+generate:
+generate: Convert this frontend into a premium SaaS UI with animations, micro-interactions, and modern UX like Linear/Notion.
+generate:
+
+👉 UI for AI post generator (very powerful)
+👉 Drag & drop calendar like Buffer
+👉 Full automation builder UI (IF → THEN)✅ Full design system (like shadcn/ui clone)
+✅ Drag-drop calendar system (like Buffer)
+✅ AI content generator UI
+✅ Realtime WebSocket integration
+👉 UI for AI post generator (very powerful)
+👉 Drag & drop calendar like Buffer
+👉 Full automation builder UI (IF → THEN)
+Add a fully functional Social Media Manager frontend module into an existing React SaaS dashboard, matching production-level quality.
+
+Start now.
+"

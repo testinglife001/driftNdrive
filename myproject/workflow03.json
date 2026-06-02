@@ -1,0 +1,103 @@
+{
+  "name": "CarearthBD — Prospect WhatsApp Alert",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "prospect-alert",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-trigger",
+      "name": "Webhook (from Django)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [260, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "number": [
+            {
+              "value1": "={{ $json.lead_score }}",
+              "operation": "largerEqual",
+              "value2": 30
+            }
+          ]
+        }
+      },
+      "id": "score-filter",
+      "name": "Score ≥ 30?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Build a clean, readable WhatsApp message for the sales team\nconst d = $input.first().json;\n\nconst emoji = d.lead_temperature === 'hot'  ? '🔥' :\n              d.lead_temperature === 'warm' ? '⚡' : '🟡';\n\nconst lines = [\n  `${emoji} *NEW CAR BUYER LEAD* ${emoji}`,\n  ``,\n  `*Score:* ${d.lead_score}/100  |  *Temp:* ${(d.lead_temperature || 'cold').toUpperCase()}`,\n  `*Vehicle:* ${d.vehicle_model || 'Not specified'}`,\n  `*Budget:* ${d.budget || 'Not mentioned'}`,\n  ``,\n  `*Post:*`,\n  (d.raw_text || '').substring(0, 500),\n  ``,\n  `*Group:* ${d.group_name || ''}`,\n  `*Link:* ${d.post_url || ''}`,\n  ``,\n  `*Suggested Reply:*`,\n  d.suggested_reply || 'Hi! We noticed your post. We have great options available. What specs are you looking for?',\n  ``,\n  `_CarearthBD Prospecting System_`\n];\n\nreturn [{\n  json: {\n    ...d,\n    whatsapp_message: lines.join('\\n')\n  }\n}];"
+      },
+      "id": "build-message",
+      "name": "Build WhatsApp Message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [700, 220]
+    },
+    {
+      "parameters": {
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "twilioApi",
+        "operation": "send",
+        "from": "whatsapp:+14155238886",
+        "to": "=whatsapp:+880YOUR_NUMBER_HERE",
+        "message": "={{ $json.whatsapp_message }}"
+      },
+      "id": "twilio-whatsapp",
+      "name": "Send WhatsApp (Twilio)",
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [920, 220]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={ \"status\": \"alert_sent\" }"
+      },
+      "id": "respond-ok",
+      "name": "Respond OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [1140, 220]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={ \"status\": \"score_too_low\" }"
+      },
+      "id": "respond-skip",
+      "name": "Respond Skip",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [700, 420]
+    }
+  ],
+  "connections": {
+    "Webhook (from Django)": {
+      "main": [[{ "node": "Score ≥ 30?", "type": "main", "index": 0 }]]
+    },
+    "Score ≥ 30?": {
+      "main": [
+        [{ "node": "Build WhatsApp Message", "type": "main", "index": 0 }],
+        [{ "node": "Respond Skip",           "type": "main", "index": 0 }]
+      ]
+    },
+    "Build WhatsApp Message": {
+      "main": [[{ "node": "Send WhatsApp (Twilio)", "type": "main", "index": 0 }]]
+    },
+    "Send WhatsApp (Twilio)": {
+      "main": [[{ "node": "Respond OK", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

@@ -1,0 +1,6 @@
+.env
+client_secret.json
+client_secret*.json
+token.json
+token*.json
+youtube_token.json

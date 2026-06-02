@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Automobile Group Posting Assistant",
+  "version": "1.0.0",
+  "description": "Assist posting automobile listings to Facebook groups.",
+  "permissions": [
+    "storage",
+    "tabs",
+    "activeTab",
+    "clipboardWrite",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://www.facebook.com/*",
+    "http://localhost:8000/*",
+    "https://your-domain.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Group Posting Assistant"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.facebook.com/groups/*"
+      ],
+      "js": [
+        "utils.js",
+        "content.js"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,307 @@
+<!--
+  popup.html — User interface for the Auto Poster extension.
+
+  Layout:
+    1. API Settings (base URL, token)
+    2. Automobile fetch (ID input + Fetch button + preview)
+    3. Facebook Group URLs (dynamic floating inputs with add/remove)
+    4. Posting settings (delay, options)
+    5. Action button (Post to Groups)
+    6. Live status log
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=420, initial-scale=1.0" />
+  <title>Auto Poster</title>
+  <style>
+    /* ---- Reset & Base ---- */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 420px;
+      min-height: 300px;
+      max-height: 600px;
+      overflow-y: auto;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 13px;
+      color: #1f2937;
+      background: #f9fafb;
+    }
+
+    /* ---- Header ---- */
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      background: linear-gradient(135deg, #1e40af, #3b82f6);
+      color: white;
+    }
+    .header h1 { font-size: 16px; font-weight: 700; }
+    .header .icon { font-size: 22px; }
+
+    /* ---- Sections ---- */
+    .section {
+      padding: 12px 16px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .section-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #6b7280;
+      margin-bottom: 8px;
+    }
+
+    /* ---- Labels & Inputs ---- */
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: #374151;
+      margin-bottom: 4px;
+    }
+    input[type="text"],
+    input[type="url"],
+    input[type="number"],
+    input[type="password"] {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    input:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 2px rgba(59,130,246,0.15);
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .input-row input { flex: 1; }
+
+    /* ---- Buttons ---- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 7px 14px;
+      border: none;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, opacity 0.15s;
+      white-space: nowrap;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background: #3b82f6;
+      color: white;
+    }
+    .btn-primary:hover:not(:disabled) { background: #2563eb; }
+
+    .btn-secondary {
+      background: #e5e7eb;
+      color: #374151;
+    }
+    .btn-secondary:hover:not(:disabled) { background: #d1d5db; }
+
+    .btn-success {
+      background: #16a34a;
+      color: white;
+      width: 100%;
+      padding: 10px 14px;
+      font-size: 14px;
+    }
+    .btn-success:hover:not(:disabled) { background: #15803d; }
+
+    .btn-danger {
+      background: #ef4444;
+      color: white;
+    }
+    .btn-danger:hover:not(:disabled) { background: #dc2626; }
+
+    .btn-add {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px dashed #93c5fd;
+      width: 100%;
+      padding: 8px;
+    }
+    .btn-add:hover:not(:disabled) { background: #dbeafe; }
+
+    .btn-icon {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border-radius: 50%;
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    /* ---- Group URL List ---- */
+    .group-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .group-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      animation: slideIn 0.2s ease-out;
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(-8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .group-item input { flex: 1; }
+
+    /* ---- Automobile Preview ---- */
+    .auto-preview {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 10px;
+      margin-top: 8px;
+      display: none;
+    }
+    .auto-preview.visible { display: block; }
+    .auto-preview .title {
+      font-weight: 700;
+      font-size: 14px;
+      color: #0c4a6e;
+    }
+    .auto-preview .meta {
+      margin-top: 4px;
+      font-size: 12px;
+      color: #0369a1;
+    }
+    .auto-preview .images-badge {
+      display: inline-block;
+      margin-top: 4px;
+      background: #0284c7;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 11px;
+    }
+
+    /* ---- Status Log ---- */
+    .status-log {
+      max-height: 120px;
+      overflow-y: auto;
+      background: #111827;
+      color: #d1d5db;
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-family: "SF Mono", "Fira Code", monospace;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+    .status-log .log-entry { margin-bottom: 2px; }
+    .status-log .log-error { color: #f87171; }
+    .status-log .log-success { color: #4ade80; }
+    .status-log .log-info { color: #60a5fa; }
+
+    /* ---- Misc ---- */
+    .spacer { height: 8px; }
+    .text-muted { color: #9ca3af; font-size: 11px; }
+    .flex-between { display: flex; justify-content: space-between; align-items: center; }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <div class="header">
+    <span class="icon">🚗</span>
+    <h1>Auto Poster</h1>
+  </div>
+
+  <!-- ===== API SETTINGS ===== -->
+  <div class="section">
+    <div class="section-title">API Settings</div>
+
+    <label for="apiBaseUrl">Django API Base URL</label>
+    <input type="url" id="apiBaseUrl" placeholder="http://localhost:8000" />
+
+    <div class="spacer"></div>
+
+    <label for="apiToken">API Token <span class="text-muted">(optional)</span></label>
+    <input type="password" id="apiToken" placeholder="Token …" />
+  </div>
+
+  <!-- ===== FETCH AUTOMOBILE ===== -->
+  <div class="section">
+    <div class="section-title">Automobile Listing</div>
+
+    <label for="autoId">Automobile ID</label>
+    <div class="input-row">
+      <input type="number" id="autoId" min="1" placeholder="e.g. 42" />
+      <button class="btn btn-primary" id="fetchBtn">Fetch</button>
+    </div>
+
+    <div class="auto-preview" id="autoPreview">
+      <div class="title" id="autoTitle"></div>
+      <div class="meta" id="autoMeta"></div>
+      <span class="images-badge" id="autoImages"></span>
+    </div>
+  </div>
+
+  <!-- ===== FACEBOOK GROUP URLs ===== -->
+  <div class="section">
+    <div class="section-title">Facebook Group URLs</div>
+
+    <div class="group-list" id="groupList">
+      <!-- Dynamic group URL inputs will be inserted here -->
+    </div>
+
+    <button class="btn btn-add" id="addGroupBtn">＋ Add Group URL</button>
+  </div>
+
+  <!-- ===== POST SETTINGS ===== -->
+  <div class="section">
+    <div class="section-title">Posting Settings</div>
+
+    <label for="postDelay">Delay between posts (seconds)</label>
+    <input type="number" id="postDelay" min="10" max="300" value="30" />
+    <p class="text-muted" style="margin-top:4px;">
+      Minimum 10 s to comply with Facebook rate limits.
+    </p>
+  </div>
+
+  <!-- ===== ACTION ===== -->
+  <div class="section">
+    <button class="btn btn-success" id="postBtn" disabled>
+      🚀 Post to Groups
+    </button>
+  </div>
+
+  <!-- ===== STATUS LOG ===== -->
+  <div class="section">
+    <div class="flex-between">
+      <div class="section-title" style="margin-bottom:0">Status</div>
+      <button class="btn btn-secondary btn-icon" id="clearLogBtn" title="Clear log">🗑</button>
+    </div>
+    <div class="spacer"></div>
+    <div class="status-log" id="statusLog">
+      <div class="log-entry log-info">Ready.</div>
+    </div>
+  </div>
+
+  <!-- ===== SCRIPT ===== -->
+  <script src="popup.js"></script>
+</body>
+</html>

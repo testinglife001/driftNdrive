@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auto Poster</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+
+  <!-- ───── Header ───── -->
+  <header class="header">
+    <h1>🚗 Auto Poster</h1>
+    <p class="subtitle">Post automobile listings to Facebook groups</p>
+  </header>
+
+  <!-- ───── API Configuration (collapsible) ───── -->
+  <section class="section">
+    <button class="section-toggle" id="apiToggle" aria-expanded="false">
+      <span>⚙️ API Configuration</span>
+      <span class="chevron">▸</span>
+    </button>
+    <div class="section-body collapsed" id="apiBody">
+      <label for="apiBaseUrl">API Base URL</label>
+      <input
+        type="url"
+        id="apiBaseUrl"
+        placeholder="https://YOUR_WEBSITE_DOMAIN"
+      />
+      <label for="apiKey">API Key <span class="optional">(optional)</span></label>
+      <input
+        type="password"
+        id="apiKey"
+        placeholder="Token…"
+      />
+      <button class="btn btn-secondary btn-sm" id="saveApiBtn">Save Settings</button>
+    </div>
+  </section>
+
+  <!-- ───── Fetch Automobile ───── -->
+  <section class="section">
+    <h2 class="section-title">📦 Fetch Automobile</h2>
+    <div class="input-row">
+      <input
+        type="number"
+        id="autoId"
+        placeholder="Automobile ID"
+        min="1"
+      />
+      <button class="btn btn-primary" id="fetchBtn">Fetch</button>
+    </div>
+    <div id="autoPreview" class="preview hidden"></div>
+  </section>
+
+  <!-- ───── Facebook Group URLs ───── -->
+  <section class="section">
+    <h2 class="section-title">👥 Facebook Groups</h2>
+    <div id="groupUrlsContainer">
+      <!-- Dynamic group URL inputs are rendered here -->
+    </div>
+    <button class="btn btn-secondary btn-sm" id="addGroupBtn">+ Add Group</button>
+    <p class="hint">Max 10 groups per batch · URLs must match facebook.com/groups/…</p>
+  </section>
+
+  <!-- ───── Actions ───── -->
+  <section class="section actions">
+    <button class="btn btn-primary btn-lg" id="postBtn" disabled>
+      🚀 Post to Groups
+    </button>
+  </section>
+
+  <!-- ───── Progress / Log ───── -->
+  <section class="section">
+    <h2 class="section-title">📋 Status</h2>
+    <div id="logArea" class="log-area">
+      <p class="log-placeholder">Ready.</p>
+    </div>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>

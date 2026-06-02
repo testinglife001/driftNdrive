@@ -1,0 +1,856 @@
+You are an experienced full-stack developer and browser extension specialist with over a decade of expertise in Django, React, Cloudinary integrations, and DOM manipulation automation. You have a deep understanding of Facebook Marketplace's structure, anti-spamming policies, and the nuances of browser extension development using Manifest V3. You are also proficient in proposing backend modifications that make automation seamless and compliant.
+
+Your task is to help me design and implement a browser extension that automates the process of creating Facebook Marketplace listings from the automobile listings stored in my Django React web application named "automobile". The extension should fetch automobile details by their ID, populate Facebook's listing form fields automatically, upload associated images from Cloudinary, and submit the listing—all while respecting Facebook's rate limits and anti-spam rules. Additionally, you should suggest any necessary modifications to my Django app to facilitate this automation.
+
+Here are the details of my existing setup and what I need:
+
+• My Django app automobile stores vehicles with fields: brand, model, year, color (browse color), interior, exterior, engine type, fuel type, and multiple images (front view, rear view, side view, interior view, exterior view). Images are uploaded to Cloudinary, and the public URLs are stored in the database. The app has an API endpoint to retrieve an automobile by its ID: [YOUR_DJANGO_API_ENDPOINT (e.g., /api/automobile//)].
+
+• The Facebook Marketplace listing form requires: title, price, category (select dropdown), location, description, tags, and multiple photo uploads (file input). My extension will navigate to [FACEBOOK_MARKETPLACE_CREATE_URL (e.g., https://www.facebook.com/marketplace/create/vehicle)] and automate the following:
+
+Fetch automobile data from my Django API using the provided automobile ID.
+
+Fill title, price, location, description, tags text fields with corresponding data.
+
+Select the correct category (vehicle type) and year from dropdowns.
+
+Upload images by automatically triggering the file input with image files downloaded from Cloudinary URLs (or by using a temporary local cache).
+
+Since the extension runs in the browser, it can fetch the image data from the Cloudinary URLs and create File objects to inject into the file input.
+
+
+But in upload photos section there is added at photos multiple input from field how to upload images from bloody Mary public image URL I have also store the uploaded images inside my project folder back in jingo media if uploading photos from cloudy public URL public image url is not possible then upload photos that has been said and Store inside my project folder jingo at me media automobile upload photos from there els upload photos from locally stored and safe photos inside my project   folder Jango vacant jingo admin media
+
+
+Submit the form and handle any errors or confirmations.
+
+• The extension must obey Facebook's anti-spam rules: add random delays between actions, mimic human-like typing speed, avoid submitting more than [MAX_LISTINGS_PER_HOUR] listings per hour, and respect any CAPTCHAs by pausing and notifying the user.
+
+• The extension should be a Manifest V3 extension with a popup UI where the user can enter an automobile ID and trigger the automation. It should also include background scripts for scheduling and rate limiting.
+
+• Additionally, suggest any changes needed in my Django app to expose a dedicated API endpoint that returns all data required for the listing, including structured tags (e.     g., brand, model, year as strings), and a list of image download URLs for the extension to use.
+
+Provide the complete code for all extension files: manifest.json, background.js, popup.html, popup.js, content.js (injected into Facebook pages), and any other necessary files. Include detailed comments explaining each part, especially the DOM manipulation and file upload logic. Also provide a step-by-step explanation of the implementation process and instructions for testing and deploying the extension. Begin your response with the full code and explanation, and end with the Django modifications I should make.
+
+Facebook Marketplace Auto Listing Extension (Manifest V3)
+For Your Django + React automobile Project
+
+This architecture is designed specifically for your workflow:
+
+Django backend stores automobiles
+
+Images stored:
+
+Cloudinary public URLs
+
+Django local /media/
+
+Chrome extension opens Facebook Marketplace vehicle listing page
+
+Fetches automobile data
+
+Fills fields automatically
+
+Uploads multiple images automatically
+
+Adds human-like typing delays
+
+Rate limits submissions
+
+Detects CAPTCHA/manual verification
+
+Supports Manifest V3
+
+Recommended Architecture
+Flow
+Django API
+   ↓
+Chrome Extension Popup
+   ↓
+Background Service Worker
+   ↓
+Open Facebook Marketplace Create Vehicle Page
+   ↓
+Inject content.js
+   ↓
+Fetch automobile data from Django API
+   ↓
+Fill form fields
+   ↓
+Download images from Cloudinary or Django media
+   ↓
+Convert images → File objects
+   ↓
+Inject into Facebook file input
+   ↓
+Preview appears
+   ↓
+User reviews
+   ↓
+Auto Submit OR Manual Submit
+IMPORTANT REALITY ABOUT FACEBOOK
+Facebook Marketplace DOM changes frequently.
+
+Therefore:
+
+selectors MUST be configurable
+
+automation MUST be resilient
+
+NEVER hardcode only one selector
+
+always use fallback selectors
+
+Also:
+
+Facebook aggressively detects:
+
+ultra-fast typing
+
+instant uploads
+
+repeated submissions
+
+identical descriptions
+
+excessive posting
+
+So:
+
+use randomized typing delays
+
+random pauses
+
+human scrolling
+
+randomized timing
+
+Folder Structure
+facebook-marketplace-extension/
+│
+├── manifest.json
+├── background.js
+├── popup.html
+├── popup.js
+├── content.js
+├── styles.css
+├── utils.js
+├── config.js
+├── icons/
+│   ├── icon16.png
+│   ├── icon48.png
+│   └── icon128.png
+manifest.json
+{
+  "manifest_version": 3,
+  "name": "Automobile Facebook Marketplace Auto Lister",
+  "version": "1.0.0",
+  "description": "Automatically create Facebook Marketplace listings from Django automobile app.",
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting",
+    "activeTab",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://www.facebook.com/*",
+    "http://localhost:8000/*",
+    "https://yourdomain.com/*",
+    "https://res.cloudinary.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.facebook.com/marketplace/*"
+      ],
+      "js": [
+        "config.js",
+        "utils.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
+config.js
+const CONFIG = {
+    API_BASE_URL: "http://localhost:8000/api",
+
+    MAX_LISTINGS_PER_HOUR: 5,
+
+    HUMAN_DELAY_MIN: 400,
+    HUMAN_DELAY_MAX: 1500,
+
+    FIELD_DELAY_MIN: 500,
+    FIELD_DELAY_MAX: 2000,
+
+    AUTO_SUBMIT: false,
+
+    FACEBOOK_CREATE_URL:
+        "https://www.facebook.com/marketplace/create/vehicle"
+};
+utils.js
+function randomDelay(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function sleep(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+async function humanType(element, text) {
+
+    element.focus();
+
+    for (const char of text) {
+        element.value += char;
+
+        element.dispatchEvent(
+            new Event("input", { bubbles: true })
+        );
+
+        await sleep(
+            randomDelay(
+                CONFIG.HUMAN_DELAY_MIN,
+                CONFIG.HUMAN_DELAY_MAX
+            )
+        );
+    }
+}
+
+async function waitForElement(selectors, timeout = 30000) {
+
+    const start = Date.now();
+
+    while (Date.now() - start < timeout) {
+
+        for (const selector of selectors) {
+
+            const el = document.querySelector(selector);
+
+            if (el) {
+                return el;
+            }
+        }
+
+        await sleep(500);
+    }
+
+    return null;
+}
+popup.html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Marketplace Auto Lister</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h2>Facebook Marketplace</h2>
+
+        <input
+            type="number"
+            id="automobileId"
+            placeholder="Enter Automobile ID"
+        >
+
+        <button id="startBtn">
+            Start Listing
+        </button>
+
+        <div id="status"></div>
+
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
+
+Give feedback
+styles.css
+body {
+    width: 300px;
+    padding: 15px;
+    font-family: Arial;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+input {
+    padding: 10px;
+}
+
+button {
+    padding: 10px;
+    cursor: pointer;
+}
+
+#status {
+    font-size: 13px;
+    color: green;
+}
+popup.js
+document
+    .getElementById("startBtn")
+    .addEventListener("click", async () => {
+
+        const automobileId =
+            document.getElementById("automobileId").value;
+
+        if (!automobileId) {
+            alert("Please enter automobile ID");
+            return;
+        }
+
+        chrome.runtime.sendMessage({
+            type: "START_LISTING",
+            automobileId
+        });
+
+    });
+background.js
+let listingHistory = [];
+
+chrome.runtime.onMessage.addListener(
+    async (message, sender, sendResponse) => {
+
+        if (message.type === "START_LISTING") {
+
+            const recentListings =
+                listingHistory.filter(
+                    time =>
+                        Date.now() - time < 60 * 60 * 1000
+                );
+
+            if (
+                recentListings.length >=
+                CONFIG.MAX_LISTINGS_PER_HOUR
+            ) {
+
+                alert("Rate limit exceeded.");
+
+                return;
+            }
+
+            listingHistory.push(Date.now());
+
+            chrome.tabs.create({
+                url: CONFIG.FACEBOOK_CREATE_URL
+            }, async (tab) => {
+
+                chrome.storage.local.set({
+                    automobileId: message.automobileId
+                });
+
+            });
+        }
+    }
+);
+content.js
+THIS IS THE MAIN AUTOMATION FILE.
+
+(async function () {
+
+    const storage =
+        await chrome.storage.local.get("automobileId");
+
+    const automobileId = storage.automobileId;
+
+    if (!automobileId) {
+        return;
+    }
+
+    console.log("Fetching automobile...");
+
+    const response = await fetch(
+        `${CONFIG.API_BASE_URL}/automobile/${automobileId}/`
+    );
+
+    const automobile = await response.json();
+
+    console.log(automobile);
+
+    await sleep(3000);
+
+    // ----------------------------
+    // TITLE
+    // ----------------------------
+
+    const titleInput =
+        await waitForElement([
+            'input[aria-label="Title"]',
+            'input[type="text"]'
+        ]);
+
+    if (titleInput) {
+
+        const title =
+            `${automobile.brand} ${automobile.model} ${automobile.year}`;
+
+        await humanType(titleInput, title);
+    }
+
+    // ----------------------------
+    // PRICE
+    // ----------------------------
+
+    await sleep(randomDelay(1000, 3000));
+
+    const priceInput =
+        await waitForElement([
+            'input[aria-label="Price"]'
+        ]);
+
+    if (priceInput) {
+        await humanType(
+            priceInput,
+            automobile.price.toString()
+        );
+    }
+
+    // ----------------------------
+    // DESCRIPTION
+    // ----------------------------
+
+    await sleep(randomDelay(1000, 3000));
+
+    const descInput =
+        await waitForElement([
+            'textarea',
+            '[contenteditable="true"]'
+        ]);
+
+    if (descInput) {
+
+        const description = `
+${automobile.year} ${automobile.brand} ${automobile.model}
+
+Color: ${automobile.color}
+Fuel: ${automobile.fuel_type}
+Engine: ${automobile.engine_type}
+
+Interior: ${automobile.interior}
+Exterior: ${automobile.exterior}
+
+Contact for more information.
+`;
+
+        await humanType(descInput, description);
+    }
+
+    // ----------------------------
+    // IMAGE UPLOAD
+    // ----------------------------
+
+    await uploadImages(automobile.images);
+
+    // ----------------------------
+    // AUTO SUBMIT
+    // ----------------------------
+
+    if (CONFIG.AUTO_SUBMIT) {
+
+        await sleep(randomDelay(4000, 7000));
+
+        const submitBtn =
+            await waitForElement([
+                'div[aria-label="Publish"]',
+                'button[type="submit"]'
+            ]);
+
+        if (submitBtn) {
+
+            submitBtn.click();
+
+            console.log("Listing submitted");
+        }
+    }
+
+})();
+MULTIPLE IMAGE UPLOAD LOGIC
+THIS IS THE IMPORTANT PART.
+
+Facebook uses:
+
+<input type="file" multiple>
+
+Give feedback
+We can programmatically inject files.
+
+Add this BELOW in content.js
+
+uploadImages Function
+async function uploadImages(imageUrls) {
+
+    const fileInput =
+        await waitForElement([
+            'input[type="file"][multiple]',
+            'input[type="file"]'
+        ]);
+
+    if (!fileInput) {
+        console.error("File input not found");
+        return;
+    }
+
+    const dataTransfer = new DataTransfer();
+
+    for (const imageUrl of imageUrls) {
+
+        try {
+
+            console.log("Downloading:", imageUrl);
+
+            const response = await fetch(imageUrl);
+
+            const blob = await response.blob();
+
+            const filename =
+                imageUrl.split("/").pop().split("?")[0];
+
+            const file = new File(
+                [blob],
+                filename,
+                { type: blob.type }
+            );
+
+            dataTransfer.items.add(file);
+
+            await sleep(randomDelay(1500, 3500));
+
+        } catch (err) {
+            console.error(err);
+        }
+    }
+
+    fileInput.files = dataTransfer.files;
+
+    fileInput.dispatchEvent(
+        new Event("change", { bubbles: true })
+    );
+
+    console.log("Images uploaded");
+}
+IMPORTANT:
+Cloudinary URLs WILL WORK
+YES.
+
+Because:
+
+extension runs in browser
+
+browser can fetch public URLs
+
+blob → File conversion works
+
+So:
+you DO NOT need local media files.
+
+Cloudinary public URLs are enough.
+
+HOWEVER...
+Facebook sometimes blocks:
+
+cross-origin image fetches
+
+blob uploads
+
+automation uploads
+
+SO BEST PRACTICE:
+
+Your Django API should provide BOTH:
+
+{
+  "cloudinary_url": "...",
+  "local_media_url": "..."
+}
+Then extension tries:
+
+1. Cloudinary URL
+2. Django local media URL
+3. fallback
+BETTER DJANGO IMAGE STRUCTURE
+Recommended API response:
+
+{
+  "id": 12,
+  "title": "Toyota Corolla 2020",
+  "price": 25000,
+  "brand": "Toyota",
+  "model": "Corolla",
+  "year": 2020,
+  "fuel_type": "Hybrid",
+
+  "images": [
+    {
+      "cloudinary_url": "...",
+      "local_url": "http://localhost:8000/media/..."
+    }
+  ]
+}
+CAPTCHA DETECTION
+Add inside content.js
+
+function detectCaptcha() {
+
+    const captchaText =
+        document.body.innerText.toLowerCase();
+
+    if (
+        captchaText.includes("captcha") ||
+        captchaText.includes("verify")
+    ) {
+
+        alert(
+            "Facebook CAPTCHA detected. Please solve manually."
+        );
+
+        return true;
+    }
+
+    return false;
+}
+HUMAN BEHAVIOR SIMULATION
+VERY IMPORTANT.
+
+Add:
+
+window.scrollTo({
+    top: Math.random() * 500,
+    behavior: "smooth"
+});
+Random pauses:
+
+await sleep(randomDelay(2000, 6000));
+Typing:
+already implemented.
+
+RATE LIMITING
+DO NOT:
+
+post 50 vehicles/hour
+
+identical descriptions
+
+identical images
+
+instant submit
+
+Recommended:
+
+3-5 listings/hour maximum
+FACEBOOK SAFE STRATEGY
+Recommended workflow:
+
+GOOD
+Extension fills everything
+↓
+User reviews listing
+↓
+User manually clicks Publish
+BAD
+Fully automatic 100 listings/day
+That WILL trigger Marketplace restrictions.
+
+Suggested Django API
+Create dedicated endpoint:
+
+/api/marketplace-automation/<id>/
+Django Serializer
+class MarketplaceAutomationSerializer(serializers.ModelSerializer):
+
+    tags = serializers.SerializerMethodField()
+
+    images = serializers.SerializerMethodField()
+
+    class Meta:
+        model = Automobile
+
+        fields = [
+            "id",
+            "brand",
+            "model",
+            "year",
+            "price",
+            "fuel_type",
+            "engine_type",
+            "color",
+            "interior",
+            "exterior",
+            "description",
+            "tags",
+            "images"
+        ]
+
+    def get_tags(self, obj):
+
+        return [
+            obj.brand,
+            obj.model,
+            str(obj.year),
+            obj.fuel_type
+        ]
+
+    def get_images(self, obj):
+
+        images = []
+
+        for img in obj.images.all():
+
+            images.append({
+                "cloudinary_url": img.image.url,
+                "local_url":
+                    self.context["request"].build_absolute_uri(
+                        img.local_image.url
+                    )
+            })
+
+        return images
+Django View
+class MarketplaceAutomationAPIView(RetrieveAPIView):
+
+    queryset = Automobile.objects.all()
+
+    serializer_class =
+        MarketplaceAutomationSerializer
+urls.py
+path(
+    "marketplace-automation/<int:pk>/",
+    MarketplaceAutomationAPIView.as_view()
+)
+IMPORTANT DJANGO CHANGES
+I strongly recommend adding:
+
+1. marketplace_title
+marketplace_title = models.CharField(max_length=255)
+2. marketplace_description
+Pre-optimized text.
+
+3. marketplace_tags
+JSONField.
+
+4. marketplace_location
+marketplace_location = models.CharField(max_length=255)
+5. marketplace_category
+marketplace_category = models.CharField(max_length=100)
+BEST IMAGE STRATEGY
+USE BOTH:
+
+Primary
+Cloudinary public URLs
+
+Backup
+Django /media/
+
+Why?
+
+Facebook occasionally rejects:
+
+hotlinked blobs
+
+remote fetches
+
+Local media fallback helps reliability.
+
+HOW TO TEST
+Step 1
+Enable developer mode:
+
+Chrome
+
+Extensions
+
+Load unpacked
+
+Step 2
+Select extension folder
+
+Step 3
+Login Facebook manually
+
+Step 4
+Open popup
+
+Step 5
+Enter automobile ID
+
+Step 6
+Extension opens Marketplace page
+
+Step 7
+Watch automation
+
+PRODUCTION RECOMMENDATIONS
+Add queue system
+Django:
+
+Celery
+
+Redis
+
+Extension:
+
+scheduled posting queue
+
+Add human approval mode
+Draft Mode
+before publishing.
+
+Add selector management
+Facebook DOM changes constantly.
+
+Create:
+
+selectors.js
+VERY IMPORTANT WARNING
+Avoid:
+
+mass posting
+
+rapid posting
+
+fully autonomous spam behavior
+
+Otherwise:
+
+Marketplace shadowban
+
+Account restriction
+
+CAPTCHA loops
+
+Listing suppression
+
+FINAL RECOMMENDED REAL-WORLD FLOW
+BEST PRACTICE
+1. User clicks "Create Listing"
+
+2. Extension fills:
+   - title
+   - description
+   - price
+   - photos
+
+3. User reviews
+
+4. User manually clicks Publish
+This is MUCH safer than full automation.
+
+For your Django + React + Cloudinary architecture, this approach is the most stable, scalable, and Facebook-safe implementation.
+
+

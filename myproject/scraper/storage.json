@@ -1,0 +1,89 @@
+{
+  "cookies": [
+    {
+      "name": "datr",
+      "value": "Ip7XafMtBIXGGZhC7QgDjLCm",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": 1810298403.195947,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "fr",
+      "value": "0N2ExSfB1o8NuhDg0..Bp154i..AAA.0.0.Bp154i.AWddzOYF2v-r3nWWJ_kdOyubacQ",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": 1783514403.197287,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "sb",
+      "value": "Ip7XaWymNRVnZtWzIfWLMp2Q",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": 1810298403.197616,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "wd",
+      "value": "1280x720",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": 1776343207,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "dpr",
+      "value": "1.0000000298023224",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": 1776343207,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    }
+  ],
+  "origins": [
+    {
+      "origin": "https://www.facebook.com",
+      "localStorage": [
+        {
+          "name": "mutex_falco_queue_log^$^$",
+          "value": "3awwdb:1775738407073"
+        },
+        {
+          "name": "hb_timestamp",
+          "value": "1775738408033"
+        },
+        {
+          "name": "mutex_falco_queue_immediately^$^$",
+          "value": "3awwdb:1775738407073"
+        },
+        {
+          "name": "signal_flush_timestamp",
+          "value": "1775738408192"
+        },
+        {
+          "name": "Session",
+          "value": "rqks1s:1775738462064"
+        },
+        {
+          "name": "banzai:last_storage_flush",
+          "value": "1775738407820.7"
+        },
+        {
+          "name": "mutex_falco_queue_critical^$^$",
+          "value": "3awwdb:1775738407073"
+        }
+      ]
+    }
+  ]
+}

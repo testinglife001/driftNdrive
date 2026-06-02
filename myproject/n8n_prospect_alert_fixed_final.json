@@ -1,0 +1,86 @@
+{
+  "name": "Prospect Alert WhatsApp - Final Simplified",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "prospect-alert",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [100, 300],
+      "webhookId": "prospect-alert-id"
+    },
+    {
+      "parameters": {
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [300, 300]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "from": "whatsapp:+14155238886",
+        "to": "whatsapp:+8801617063739",
+        "message": "=🚀 *{{ $json[\"priority_message\"] || \"New Lead Detected\" }}*\n\n🔥 *Score:* {{ $json[\"score\"] }} / 100\n🌡️ *Temp:* {{ $json[\"lead_temperature\"]?.toUpperCase() }}\n\n📝 *Post Content:*\n{{ $json[\"text\"] }}\n\n🔗 *View Original Post:*\n{{ $json[\"post_url\"] }}\n\n🆔 *Lead ID:* #{{ $json[\"signal_id\"] }}"
+      },
+      "name": "WhatsApp (Twilio)",
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [550, 300],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "functionCode": "return [{ json: { status: \"success\" } }];"
+      },
+      "name": "Log Success",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [800, 300]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond to Webhook": {
+      "main": [
+        [
+          {
+            "node": "WhatsApp (Twilio)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WhatsApp (Twilio)": {
+      "main": [
+        [
+          {
+            "node": "Log Success",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

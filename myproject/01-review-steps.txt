@@ -1,0 +1,24 @@
+APP REVIEW STEPS
+
+Review URL:
+https://that-quickly-imitation.ngrok-free.dev/
+
+Test Account:
+Email: reviewer_test@example.com
+Password: StrongPasswordHere123!
+
+Steps:
+1) Open review URL.
+2) Log in with test account.
+3) Navigate to Social Publishing.
+4) Click Connect Facebook and authorize requested permissions.
+5) Select test Facebook Page.
+6) Create and publish a sample Facebook post.
+7) Navigate to Instagram publish section.
+8) Publish a sample Instagram image post.
+9) Confirm success response and stored post links/IDs in UI or logs.
+
+Expected outcome:
+- Facebook post published successfully.
+- Instagram post published successfully.
+- App displays resulting post identifiers/links.

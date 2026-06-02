@@ -1,0 +1,97 @@
+{
+  "cookies": [
+    {
+      "name": "datr",
+      "value": "rBTfaYlvPVuNhNKGkPWOAiM6",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": 1810787500.574564,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "fr",
+      "value": "08QHWV0xwQYLtAtPi..Bp3xSs..AAA.0.0.Bp3xSs.AWeRZAYYMZckKsdFxefmlBS6IWs",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": 1784003500.90897,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "sb",
+      "value": "rBTfac0wFfJz3zJTyusbhDLP",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": 1810787500.909157,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "wd",
+      "value": "1280x720",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": 1776832338,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "dpr",
+      "value": "1.0000000298023224",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": 1776832338,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "checkpoint",
+      "value": "%7B%22u%22%3A61555300995029%2C%22t%22%3A1776227522%2C%22step%22%3A0%2C%22n%22%3A%22sc%2BI15LWx04%3D%22%2C%22inst%22%3A122254811762176699%2C%22f%22%3A193593390684083%2C%22st%22%3A%22c%22%2C%22aid%22%3Anull%2C%22ca%22%3Anull%2C%22la%22%3A%22%22%2C%22ta%22%3A%221776227529.ch.s%3An619%3Apw.9zBFAiB-UADRpYi4ZZ2YJeDslphRx65mCNflgs6bR0kKZLQTeAIhAMDNB55JiQJP-flndyWDPObsvQolGwEbGLD-ySpsJFCD%22%2C%22tfvaid%22%3Anull%2C%22tfvasec%22%3Anull%2C%22sat%22%3Anull%2C%22idg%22%3Afalse%2C%22cidue%22%3A%22%22%2C%22tfuln%22%3Anull%2C%22tfvri%22%3Anull%2C%22ct%22%3Anull%2C%22aads%22%3Anull%2C%22s%22%3A%22AWWuQUNm7fVZs0oNBoY%22%2C%22cs%22%3A%5B%5D%2C%22ssp%22%3A1%7D",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "locale",
+      "value": "en_GB",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": 1776832332.882578,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    }
+  ],
+  "origins": [
+    {
+      "origin": "https://www.facebook.com",
+      "localStorage": [
+        {
+          "name": "signal_flush_timestamp",
+          "value": "1776227502833"
+        },
+        {
+          "name": "Session",
+          "value": "ta53vo:1776227590612"
+        },
+        {
+          "name": "hb_timestamp",
+          "value": "1776227532813"
+        },
+        {
+          "name": "banzai:last_storage_flush",
+          "value": "1776227503703.2998"
+        }
+      ]
+    }
+  ]
+}

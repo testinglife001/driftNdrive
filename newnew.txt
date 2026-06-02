@@ -1,0 +1,104 @@
+✦ This is the Master Development Blueprint for your AI-Powered Fashion Marketplace. This plan focuses on high-impact features and
+structural integrity, even while running in a synchronous mode (without Redis/Celery).
+
+---
+
+Phase 1: Native Ecosystem Synchronization (The Foundation)
+Completed: Models and Service Layer refactoring.
+
+Goal: Ensure the VTO engine is an organic part of the marketplace, not an external tool.
+ * Intelligent Bridge: The tryonvto app now "listens" to the shop and product apps.
+ * Unified Data Flow: A VTO request is now a 3-way link: User + Shop + Product.
+ * Next Detail: Implement a Product VTO Status Dashboard for Shop owners so they can see which of their products are being tried on
+   most frequently.
+
+---
+
+Phase 2: The "AI Influencer" Engine (Content Generation)
+Goal: Shift from "User-Driven VTO" to "Platform-Driven Content."
+
+1. Data Modeling:
+ * Create an Influencer model:
+
+ 1     class Influencer(models.Model):
+ 2         shop = models.ForeignKey(Shop, on_delete=models.CASCADE)
+ 3         name = models.CharField(max_length=100)
+ 4         persona_prompt = models.TextField(help_text="Detailed description of the AI model's appearance")
+ 5         base_image = models.ImageField(upload_to="influencers/base/")
+ 6         style_profile = models.JSONField(default=dict) # e.g., {'vibe': 'ethnic', 'pose': 'standing'}
+
+2. The Generation Pipeline:
+ * Persona Creation: Use an AI Provider (like Flux.1 or SDXL) to generate a high-fidelity "Base Image" of the influencer in a
+   neutral pose.
+ * Auto-Showcase Workflow:
+     * Trigger: A new Product is added to a Shop.
+     * Action: The system selects the Shop's active Influencer.
+     * Process: Runs the run_free_hf_vto service using the Influencer.base_image as the person and the Product as the garment.
+     * Result: An automatic professional product photo.
+
+---
+
+Phase 3: The "AI Designer Studio" (Garment Modification)
+Goal: Empower users to "remix" fashion before they try it on.
+
+1. Feature Set:
+ * Texture & Effect Overlay: Swap cotton for silk, or add a "shimmer" effect.
+ * Design Injection: Use AI to add patterns (polka dots, floral embroidery, geometric prints).
+ * Structural Modification: Change sleeve lengths or necklines via AI inpainting.
+
+2. Implementation Logic:
+ * Interactive UI: A React canvas where a user selects a product image and selects a "Modification Prompt."
+ * Backend Modification Service (modify_garment):
+     * Uses Stable Diffusion Inpainting.
+     * Takes the Product image + a "Mask" (to identify the clothes) + a Prompt (e.g., "add golden floral embroidery").
+     * Generates a new ModifiedProductImage.
+ * The "Double Loop": Users can take their Modified product image and immediately send it to the VTO engine to see how it looks on
+   them (or the AI Influencer).
+
+---
+
+Phase 4: Public Storefront & API Orchestration
+Goal: Make the VTO feature accessible globally on the web.
+
+ * Public VTO Routes: Create a public_vto_request endpoint that allows guests to try on products without a full account (using
+   session IDs for temporary storage).
+ * The Frontend Widget:
+     * Build a reusable React component that boutiques can "drop in" to their product pages.
+     * Feature: "See this on an AI Influencer" vs "Try it on Me."
+
+---
+
+Phase 5: Multi-Engine & Failover Strategy
+Goal: Zero-Downtime AI processing.
+
+ * The Provider Registry: Create a settings-based list of AI Providers.
+ * Smart Failover Service:
+
+ 1     def run_vto_pipeline(request_instance):
+ 2         providers = ['IDM-VTON', 'Kolors', 'CatVTON']
+ 3         for provider in providers:
+ 4             try:
+ 5                 return execute_ai_call(provider, request_instance)
+ 6             except AIProviderBusy:
+ 7                 continue
+ 8         raise AllProvidersDown()
+
+---
+
+Strategic Development Sequence
+
+┌──────┬─────────────────────────────────────────────────────────────────────────────────┬────────────────────┐
+│ Step │ Action                                                                          │ Dependency         │
+├──────┼─────────────────────────────────────────────────────────────────────────────────┼────────────────────┤
+│ 1    │ Influencer Model: Add the Influencer model and Admin UI.                        │ Native Sync (Done) │
+│ 2    │ Persona Service: Create the logic to generate "Base Influencer Images."         │ Model Step 1       │
+│ 3    │ Modification Service: Add the "AI Designer" logic for dress effects/designs.    │ AI Engine          │
+│ 4    │ Frontend Studio: Build the React UI for Influencer selection and Dress editing. │ Backend APIs       │
+└──────┴─────────────────────────────────────────────────────────────────────────────────┴────────────────────┘
+
+Since Redis/Celery is currently off, I will ensure all services are built with a "Synchronous Wrapper" first, so they run directly
+in the request thread for now, and can be easily migrated to Celery later.
+
+Would you like me to start by implementing the Influencer model in the backend?
+
+

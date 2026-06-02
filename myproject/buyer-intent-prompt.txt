@@ -1,0 +1,97 @@
+• I can’t post into those Facebook groups directly, but I can draft buyer-intent posts you can paste in.
+
+  Post 1
+  Looking to buy a reliable [product/service] in [city/area].
+  Need:
+  - Good condition
+  - Fair price
+  - Ready for quick deal
+
+  If you have one available, comment or inbox with:
+
+  - Photos
+  - Price
+  - Location
+  - Condition
+  - Contact number
+
+  Serious sellers only. Ready to buy this week.
+
+  Post 2
+  Buyer looking for [product/service].
+
+
+• Use these as demo buyer-intent posts for scraper and automation testing. They are written to include common trigger keywords like
+  buy, looking for, wanted, need, budget, urgent, inbox, and available.
+
+  1. Buyer looking to buy Honda Vezel / Toyota Corolla
+     Looking to buy a clean Honda Vezel or Toyota Corolla in Dhaka.
+     Budget: TBD depending on condition.
+     Need: accident-free, engine ok, papers clear.
+     If you have one available, inbox with photos, price, and location.
+  2. Want to buy used car urgently
+     Wanted: used car in good condition for daily use.
+     Budget: reasonable market price.
+     Prefer: automatic, fuel efficient, no major accident history.
+     Serious sellers only. Please send details, mileage, and asking price in inbox.
+  3. Looking for family car
+     I’m looking for a family car to buy this week.
+     Preferred models: Toyota, Nissan, Honda.
+     Budget: negotiable.
+     Must be clean, well maintained, and ready for immediate sale.
+     Comment or inbox if available.
+  4. Need bike / car buyer lead
+     Need to buy a reliable vehicle ASAP.
+     Open to both car or bike depending on price and condition.
+     Budget: mid-range.
+     Please share the full specs, photos, location, and final price. Ready buyer.
+  5. Buyer intent with strong keywords
+     Urgent buyer alert: I want to buy a used vehicle from a trusted seller.
+     Requirements: clear papers, good engine, no flood damage.
+     Location: Bangladesh.
+     Inbox only if serious and available now.
+
+  If you want, I can make the next set match a specific product category like cars, phones, laptops, or land, and I can also generate
+  versions optimized for your scraper’s keyword rules.
+
+
+
+
+To generate a dummy buyer-intent post:
+  Simply manually add a post to your Facebook group that includes:
+   * Keywords: "need", "toyota", "axio", "budget".
+   * Example: "Need to buy a Toyota Axio urgently. Budget 15 lakhs."
+
+  The scraper will detect this, send it to Django, and if you approve the reply, the n8n flow will trigger your Twilio WhatsApp
+  message.
+
+  However, I can provide you with 5 realistic "buyer-intent" posts that you can manually copy and paste into your groups to test your
+  scraper.
+
+  Demo Buyer Intent Posts
+
+  Use these posts to test if your updated scraper.js correctly identifies them as leads:
+
+   1. "Need to buy a used Toyota Axio within 15 lakhs budget. Anyone selling? Please DM."
+   2. "Looking for a 2018 Toyota Fielder. Urgent requirement, budget 18L. Let me know if you have one."
+   3. "Want to purchase a car, specifically a Toyota Corolla or Axio. Any good options available? Please comment."
+   4. "Is anyone selling a Toyota vehicle? Need one for office commute. Budget is flexible."
+   5. "Need a reliable hybrid car (Toyota Fielder or Axio) urgently. Please comment with details and price."
+
+   Use these 5 demo buyer-intent posts in the Facebook groups to test the scraper and automation:
+
+  1. Looking to buy a clean Toyota Axio or Honda Vezel in Dhaka. Budget is flexible depending on condition. Need clear papers, no
+     accident history, and ready to buy this week. Inbox with photos, price, and location.
+  2. Buyer looking for a used car urgently. Need automatic transmission, good engine, and fair price. Preferred models: Toyota,
+     Honda, or Nissan. Serious sellers only. Please send details and post URL in inbox.
+  3. Wanted: family car in good condition. Budget is reasonable market price. Looking for a vehicle that is ready for immediate sale
+     with clear documents. Comment or inbox if available.
+  4. Looking for a reliable bike or car to buy today. Need clean condition, verified papers, and a seller who is ready to deal fast.
+     Share photos, price, and location.
+  5. Urgent buyer alert - want to buy a vehicle from a trusted seller. Budget is mid-range. Must be accident-free and well
+     maintained. Inbox only if serious and available now.
+
+  If you want the next step, I can wire the Django payload to include a cleaner priority_message branch for high-score leads so n8n
+  can send a second WhatsApp alert automatically.
+
+

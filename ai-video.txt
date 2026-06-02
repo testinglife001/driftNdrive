@@ -1,0 +1,80 @@
+Here is a curated list of free or freemium AI video generation, video editing, text-to-video, image-to-video, and video manipulation platforms that can be used online.
+
+AI Text-to-Video Generators
+Platform	Features	Free Plan
+Google Flow	Text-to-video using Veo models, cinematic scenes	Limited free access in some regions
+Google Gemini Video (Veo)	Generate videos from prompts	Limited free credits
+OpenAI Sora	High-quality text-to-video generation	Available through eligible plans
+Pika Labs	Text-to-video, animation, effects	Free credits
+PixVerse AI	AI video generation from text	Free tier
+Hailuo AI Video	Text-to-video and image animation	Free credits
+Luma Dream Machine	Realistic AI video creation	Free generation quota
+Kling AI	Advanced cinematic text-to-video	Free daily credits
+Vidu AI	Long-form video generation	Free credits
+Genmo AI	Motion generation from text	Free tier
+AI Image-to-Video Generators
+Platform	Features	Free Plan
+Runway ML	Image-to-video, motion generation	Free credits
+Pika Labs	Animate images and artwork	Free tier
+Luma Dream Machine	Turn photos into moving scenes	Free quota
+Kling AI	Photo-to-video animation	Free credits
+PixVerse AI	Image animation and effects	Free tier
+Hailuo AI Video	Animate static images	Free credits
+Viggle AI	Character motion transfer	Free plan
+LeiaPix Converter	Convert photos into depth-motion videos	Free
+Kaiber AI	Image-to-video artistic animation	Limited free use
+Immersity AI	Depth-based image animation	Free credits
+AI Video Editors
+Platform	Features	Free Plan
+CapCut Online	AI editing, subtitles, effects	Free
+Canva Video Editor	AI-assisted editing	Free tier
+Clipchamp	Browser video editor with AI tools	Free
+VEED.IO	AI editing and subtitles	Free plan
+Descript	Edit videos by editing text	Free tier
+Kapwing	AI video editing and generation	Free plan
+FlexClip	AI editing suite	Free version
+InVideo AI	AI script-to-video editor	Free plan
+Filmora Online	AI editing features	Free tier
+Adobe Express Video	AI-powered video editing	Free plan
+AI Video Manipulation & Editing Effects
+Platform	Main Capabilities
+Runway ML	Object removal, background replacement, inpainting, motion brush
+Pika Labs	Replace objects, modify scenes, video restyling
+Kling AI	Scene editing and video transformations
+PixVerse AI	Character consistency and effects
+Higgsfield AI	Camera movement control and cinematic effects
+RunComfy	Cloud-hosted ComfyUI workflows
+ComfyUI Online	Node-based AI image/video workflows
+Fal AI	Video generation APIs and online demos
+Replicate	Run open-source video models online
+Hugging Face Spaces	Thousands of free AI video demos
+AI Avatar & Talking Video Generators
+Platform	Features
+HeyGen	AI avatars and talking-head videos
+Synthesia	AI presenters and training videos
+D-ID	Talking photos and avatars
+Vidnoz AI	Free AI avatar videos
+Elai.io	AI spokesperson videos
+Colossyan Creator	AI presenter generation
+Open-Source & Free AI Video Projects
+Project	Website
+ComfyUI	
+Stable Video Diffusion	
+AnimateDiff	
+VideoCrafter	
+CogVideoX	
+Open-Sora	
+Mochi 1	
+Wan Video Model	
+Best Free Choices in 2026
+Text-to-Video: Kling AI, PixVerse AI, Hailuo AI Video
+Image-to-Video: Runway ML, Luma Dream Machine, Viggle AI
+AI Video Editing: CapCut Online, VEED.IO, Descript
+Open Source: ComfyUI, AnimateDiff, Open-Sora
+
+These platforms collectively cover text-to-video, image-to-video, AI video editing, object manipulation, talking avatars, motion transfer, video upscaling, inpainting, outpainting, face swapping (where permitted), background replacement, style transfer, and cinematic video generation.
+
+
+
+
+

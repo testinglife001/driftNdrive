@@ -1,0 +1,42 @@
+Index this repository and build a complete understanding of the Django backend.
+
+STEP 1 — ANALYSIS (DO NOT MODIFY CODE YET)
+
+Analyze:
+
+- project structure (apps, models, views, serializers, urls)
+- broken APIs and logic errors
+- missing validation
+- incorrect serializers
+- URL routing issues
+- authentication/security issues
+- database inefficiencies (N+1 queries, missing select_related)
+- error handling problems
+- code duplication and bad architecture
+
+Output:
+- list all issues grouped by severity (critical, medium, low)
+
+STEP 2 — FIXING
+
+Fix issues step-by-step:
+
+- fix critical bugs first
+- add validation (serializers/forms)
+- optimize queries
+- refactor views
+- add proper error handling
+- improve security
+
+Rules:
+- do not break existing functionality
+- show file-by-file changes
+- explain each fix briefly
+
+STEP 3 — FINAL REPORT
+
+Provide:
+- summary of issues
+- fixes applied
+- remaining risks
+- improvement suggestions

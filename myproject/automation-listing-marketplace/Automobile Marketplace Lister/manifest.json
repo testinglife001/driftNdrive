@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Automobile Marketplace Lister",
+  "version": "1.0",
+  "description": "Automates vehicle listings from Django Automobile app to Facebook Marketplace.",
+  "permissions": [
+    "storage",
+    "tabs",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "http://localhost:8000/*",
+    "https://api.cloudinary.com/*",
+    "https://res.cloudinary.com/*",
+    "https://*.facebook.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  }
+} 

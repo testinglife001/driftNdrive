@@ -1,0 +1,1066 @@
+# 1) cars/models.py
+from django.db import models
+from cloudinary.models import CloudinaryField
+
+
+class PublishStatus(models.TextChoices):
+    DRAFT = "draft", "Draft"
+    PROCESSING = "processing", "Processing"
+    GENERATED = "generated", "Generated"
+    POSTED = "posted", "Posted"
+    SYNCED = "synced", "Catalog Synced"
+    FAILED = "failed", "Failed"
+
+
+class Car(models.Model):
+    title = models.CharField(max_length=255)
+    brand = models.CharField(max_length=100, default="Toyota")
+    model_name = models.CharField(max_length=100)
+    model_year = models.PositiveIntegerField()
+    registration_year = models.PositiveIntegerField(null=True, blank=True)
+
+    chassis_number = models.CharField(max_length=100, unique=True)
+    engine_number = models.CharField(max_length=100, blank=True, default="")
+    auction_point = models.CharField(max_length=20, blank=True, default="")
+    grade = models.CharField(max_length=50, blank=True, default="")
+    mileage = models.PositiveIntegerField(help_text="KM")
+    engine_capacity = models.PositiveIntegerField(help_text="CC")
+
+    color = models.CharField(max_length=50, blank=True, default="")
+    interior_color = models.CharField(max_length=50, blank=True, default="")
+    fuel_type = models.CharField(max_length=100, default="Hybrid/Octane")
+    transmission = models.CharField(max_length=50, default="Auto")
+    seating_capacity = models.PositiveIntegerField(null=True, blank=True)
+    features = models.TextField(blank=True, default="")
+
+    price = models.DecimalField(max_digits=15, decimal_places=2)
+    currency = models.CharField(max_length=10, default="BDT")
+    location = models.CharField(max_length=255, default="Baridhara, Dhaka")
+
+    main_image = CloudinaryField("image", folder="dhakawheels/cars")
+    video_clip = CloudinaryField(
+        "video",
+        folder="dhakawheels/reels",
+        null=True,
+        blank=True,
+    )
+
+    generated_post = models.TextField(blank=True, default="")
+    generated_boost_ad = models.TextField(blank=True, default="")
+    generated_story_copy = models.TextField(blank=True, default="")
+    generated_reel_caption = models.TextField(blank=True, default="")
+    generated_marketplace_copy = models.TextField(blank=True, default="")
+    hashtags = models.JSONField(default=list, blank=True)
+
+    fb_post_id = models.CharField(max_length=100, blank=True, default="")
+    fb_video_id = models.CharField(max_length=100, blank=True, default="")
+    meta_catalog_item_id = models.CharField(max_length=100, blank=True, default="")
+
+    publish_status = models.CharField(
+        max_length=20,
+        choices=PublishStatus.choices,
+        default=PublishStatus.DRAFT,
+        db_index=True,
+    )
+    last_error = models.TextField(blank=True, default="")
+    is_sold = models.BooleanField(default=False)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        indexes = [
+            models.Index(fields=["publish_status"]),
+            models.Index(fields=["brand", "model_name", "model_year"]),
+            models.Index(fields=["created_at"]),
+        ]
+
+    def __str__(self):
+        return f"{self.model_year} {self.brand} {self.model_name} - {self.chassis_number}"
+
+    @property
+    def public_url(self):
+        return f"/cars/{self.pk}/"
+
+    def mark_processing(self):
+        self.publish_status = PublishStatus.PROCESSING
+        self.last_error = ""
+        self.save(update_fields=["publish_status", "last_error", "updated_at"])
+
+    def mark_generated(self):
+        self.publish_status = PublishStatus.GENERATED
+        self.last_error = ""
+        self.save(update_fields=["publish_status", "last_error", "updated_at"])
+
+    def mark_posted(self, post_id="", video_id=""):
+        self.publish_status = PublishStatus.POSTED
+        self.fb_post_id = post_id or self.fb_post_id
+        self.fb_video_id = video_id or self.fb_video_id
+        self.last_error = ""
+        self.save(
+            update_fields=[
+                "publish_status",
+                "fb_post_id",
+                "fb_video_id",
+                "last_error",
+                "updated_at",
+            ]
+        )
+
+    def mark_synced(self, catalog_item_id=""):
+        self.publish_status = PublishStatus.SYNCED
+        self.meta_catalog_item_id = catalog_item_id or self.meta_catalog_item_id
+        self.last_error = ""
+        self.save(
+            update_fields=[
+                "publish_status",
+                "meta_catalog_item_id",
+                "last_error",
+                "updated_at",
+            ]
+        )
+
+    def mark_failed(self, reason):
+        self.publish_status = PublishStatus.FAILED
+        self.last_error = str(reason)
+        self.save(update_fields=["publish_status", "last_error", "updated_at"])
+
+
+# 2) cars/services/helpers.py
+from urllib.parse import urljoin
+from django.conf import settings
+
+
+def get_cloudinary_url(resource) -> str:
+    """
+    Safely extract URL from a CloudinaryField value.
+    """
+    if not resource:
+        return ""
+
+    url = getattr(resource, "url", "")
+    return url or ""
+
+
+def build_absolute_url(path: str) -> str:
+    base = (settings.SITE_BASE_URL or "").rstrip("/") + "/"
+    path = (path or "").lstrip("/")
+    return urljoin(base, path)
+
+
+# 3) cars/services/ai_content.py
+import json
+import re
+
+from django.conf import settings
+
+
+class AIContentError(Exception):
+    pass
+
+
+def _clean_json_text(raw: str) -> str:
+    raw = (raw or "").strip()
+    raw = re.sub(r"^```json\s*", "", raw, flags=re.IGNORECASE)
+    raw = re.sub(r"^```\s*", "", raw)
+    raw = re.sub(r"\s*```$", "", raw)
+    return raw.strip()
+
+
+def _build_prompt(car) -> str:
+    return f"""
+You are an expert Bangladeshi car dealership copywriter for a premium Dhaka showroom.
+
+Return valid JSON only with exactly these keys:
+main_post
+boost_ad
+story_copy
+reel_caption
+marketplace_copy
+hashtags
+
+Vehicle:
+Title: {car.title}
+Brand: {car.brand}
+Model: {car.model_name}
+Year: {car.model_year}
+Registration Year: {car.registration_year or ""}
+Chassis Number: {car.chassis_number}
+Engine Number: {car.engine_number}
+Auction Point: {car.auction_point}
+Grade: {car.grade}
+Mileage: {car.mileage} KM
+Engine: {car.engine_capacity} CC
+Fuel: {car.fuel_type}
+Transmission: {car.transmission}
+Color: {car.color}
+Interior: {car.interior_color}
+Seating Capacity: {car.seating_capacity or ""}
+Price: {car.price} {car.currency}
+Location: {car.location}
+Features: {car.features}
+
+Rules:
+- main_post: premium Facebook page post for Dhaka audience, persuasive, clean, natural
+- boost_ad: short paid ad copy, max 80 words
+- story_copy: concise vertical story text with CTA
+- reel_caption: short reel caption with CTA
+- marketplace_copy: structured sales copy suitable for listing
+- hashtags: array of exactly 10 hashtags
+- no markdown
+- no explanation
+- JSON only
+""".strip()
+
+
+def _generate_with_gemini(prompt: str) -> dict:
+    if not settings.GEMINI_API_KEY:
+        raise AIContentError("GEMINI_API_KEY is missing.")
+
+    from google import genai
+
+    client = genai.Client(api_key=settings.GEMINI_API_KEY)
+    response = client.models.generate_content(
+        model="gemini-2.0-flash",
+        contents=prompt,
+    )
+    raw = _clean_json_text(getattr(response, "text", "") or "")
+    try:
+        return json.loads(raw)
+    except Exception as exc:
+        raise AIContentError(f"Gemini returned invalid JSON: {exc}") from exc
+
+
+def _generate_with_openai(prompt: str) -> dict:
+    if not settings.OPENAI_API_KEY:
+        raise AIContentError("OPENAI_API_KEY is missing.")
+
+    from openai import OpenAI
+
+    client = OpenAI(api_key=settings.OPENAI_API_KEY)
+    response = client.chat.completions.create(
+        model="gpt-4o-mini",
+        temperature=0.5,
+        response_format={"type": "json_object"},
+        messages=[
+            {
+                "role": "system",
+                "content": (
+                    "You are a car dealership marketing copywriter. "
+                    "Always return valid JSON only."
+                ),
+            },
+            {"role": "user", "content": prompt},
+        ],
+    )
+
+    raw = _clean_json_text(response.choices[0].message.content or "")
+    try:
+        return json.loads(raw)
+    except Exception as exc:
+        raise AIContentError(f"OpenAI returned invalid JSON: {exc}") from exc
+
+
+def generate_car_marketing_content(car) -> dict:
+    provider = getattr(settings, "AI_PROVIDER", "openai").lower().strip()
+    prompt = _build_prompt(car)
+
+    if provider == "gemini":
+        return _generate_with_gemini(prompt)
+
+    if provider == "openai":
+        return _generate_with_openai(prompt)
+
+    raise AIContentError(f"Unsupported AI_PROVIDER: {provider}")
+
+# 4) cars/services/facebook_publisher.py
+import requests
+from django.conf import settings
+
+from .helpers import get_cloudinary_url
+
+
+class FacebookPublisherError(Exception):
+    pass
+
+
+def graph_url(path: str) -> str:
+    version = settings.FACEBOOK_API_VERSION.strip("/")
+    return f"https://graph.facebook.com/{version}/{path.lstrip('/')}"
+
+
+def _parse_response(response: requests.Response) -> dict:
+    try:
+        data = response.json()
+    except Exception:
+        data = {"raw_text": response.text}
+
+    if not response.ok or "error" in data:
+        raise FacebookPublisherError(str(data))
+
+    return data
+
+
+def _get_page_token() -> str:
+    token = getattr(settings, "FACEBOOK_ACCESS_TOKEN", "")
+    if not token:
+        raise FacebookPublisherError("FACEBOOK_ACCESS_TOKEN is missing.")
+    return token
+
+
+def _get_page_id() -> str:
+    page_id = getattr(settings, "FACEBOOK_PAGE_ID", "")
+    if not page_id:
+        raise FacebookPublisherError("FACEBOOK_PAGE_ID is missing.")
+    return page_id
+
+
+def publish_page_photo(car) -> str:
+    page_id = _get_page_id()
+    access_token = _get_page_token()
+
+    image_url = get_cloudinary_url(car.main_image)
+    if not image_url:
+        raise FacebookPublisherError("Car main_image is missing.")
+
+    message = car.generated_post or car.generated_marketplace_copy or car.title
+
+    payload = {
+        "url": image_url,
+        "message": message,
+        "access_token": access_token,
+        "published": "true",
+    }
+
+    response = requests.post(
+        graph_url(f"{page_id}/photos"),
+        data=payload,
+        timeout=30,
+    )
+    data = _parse_response(response)
+    return data.get("post_id") or data.get("id") or ""
+
+
+def publish_page_video(car) -> str:
+    page_id = _get_page_id()
+    access_token = _get_page_token()
+
+    video_url = get_cloudinary_url(car.video_clip)
+    if not video_url:
+        return ""
+
+    payload = {
+        "file_url": video_url,
+        "description": car.generated_reel_caption or car.generated_post or car.title,
+        "access_token": access_token,
+        "published": "true",
+    }
+
+    response = requests.post(
+        graph_url(f"{page_id}/videos"),
+        data=payload,
+        timeout=90,
+    )
+    data = _parse_response(response)
+    return data.get("id", "")
+
+
+def publish_story_placeholder(car) -> dict:
+    """
+    Meta does not provide a simple general-purpose Page Story publishing flow
+    like a standard feed photo post in this architecture.
+    Keep AI-generated story copy in admin/API for manual use or future extension.
+    """
+    return {
+        "success": True,
+        "message": "Story copy generated and ready for manual publishing.",
+        "story_copy": car.generated_story_copy,
+    }
+
+
+
+
+# 5) cars/services/meta_catalog.py
+import requests
+from django.conf import settings
+
+from .helpers import build_absolute_url, get_cloudinary_url
+
+
+class MetaCatalogError(Exception):
+    pass
+
+
+def graph_url(path: str) -> str:
+    version = settings.FACEBOOK_API_VERSION.strip("/")
+    return f"https://graph.facebook.com/{version}/{path.lstrip('/')}"
+
+
+def sync_car_to_catalog(car) -> str:
+    catalog_id = getattr(settings, "META_CATALOG_ID", "")
+    access_token = getattr(settings, "FACEBOOK_ACCESS_TOKEN", "")
+
+    if not catalog_id:
+        raise MetaCatalogError("META_CATALOG_ID is missing.")
+    if not access_token:
+        raise MetaCatalogError("FACEBOOK_ACCESS_TOKEN is missing.")
+
+    image_url = get_cloudinary_url(car.main_image)
+    if not image_url:
+        raise MetaCatalogError("Car main_image is missing.")
+
+    retailer_id = f"car-{car.pk}"
+
+    item = {
+        "retailer_id": retailer_id,
+        "name": f"{car.model_year} {car.brand} {car.model_name}",
+        "description": car.generated_marketplace_copy or car.generated_post or car.title,
+        "availability": "out of stock" if car.is_sold else "in stock",
+        "condition": "used",
+        "price": f"{car.price} {car.currency}",
+        "url": build_absolute_url(car.public_url),
+        "image_url": image_url,
+        "brand": car.brand,
+    }
+
+    payload = {
+        "requests": [
+            {
+                "method": "UPDATE",
+                "retailer_id": retailer_id,
+                "data": item,
+            }
+        ],
+        "access_token": access_token,
+    }
+
+    response = requests.post(
+        graph_url(f"{catalog_id}/items_batch"),
+        json=payload,
+        timeout=60,
+    )
+
+    try:
+        data = response.json()
+    except Exception:
+        data = {"raw_text": response.text}
+
+    if not response.ok or "error" in data:
+        raise MetaCatalogError(str(data))
+
+    return retailer_id
+
+
+# 6) cars/serializers.py
+from rest_framework import serializers
+from .models import Car
+
+
+class CarSerializer(serializers.ModelSerializer):
+    main_image_url = serializers.SerializerMethodField()
+    video_clip_url = serializers.SerializerMethodField()
+
+    class Meta:
+        model = Car
+        fields = "__all__"
+
+    def get_main_image_url(self, obj):
+        return getattr(obj.main_image, "url", "") if obj.main_image else ""
+
+    def get_video_clip_url(self, obj):
+        return getattr(obj.video_clip, "url", "") if obj.video_clip else ""
+
+
+
+# 7) cars/tasks.py
+from celery import shared_task
+from django.db import transaction
+
+from .models import Car, PublishStatus
+from .services.ai_content import generate_car_marketing_content
+from .services.facebook_publisher import publish_page_photo, publish_page_video
+from .services.meta_catalog import sync_car_to_catalog
+
+
+@shared_task
+def generate_marketing_content_task(car_id: int):
+    car = Car.objects.get(pk=car_id)
+    car.publish_status = PublishStatus.PROCESSING
+    car.last_error = ""
+    car.save(update_fields=["publish_status", "last_error", "updated_at"])
+
+    try:
+        content = generate_car_marketing_content(car)
+
+        with transaction.atomic():
+            car.generated_post = content.get("main_post", "")
+            car.generated_boost_ad = content.get("boost_ad", "")
+            car.generated_story_copy = content.get("story_copy", "")
+            car.generated_reel_caption = content.get("reel_caption", "")
+            car.generated_marketplace_copy = content.get("marketplace_copy", "")
+            car.hashtags = content.get("hashtags", [])
+            car.publish_status = PublishStatus.GENERATED
+            car.last_error = ""
+            car.save()
+
+        return {"success": True, "car_id": car.pk}
+    except Exception as exc:
+        car.publish_status = PublishStatus.FAILED
+        car.last_error = str(exc)
+        car.save(update_fields=["publish_status", "last_error", "updated_at"])
+        raise
+
+
+@shared_task
+def publish_to_facebook_task(car_id: int):
+    car = Car.objects.get(pk=car_id)
+
+    try:
+        if not car.generated_post and not car.generated_marketplace_copy:
+            raise ValueError("Generate AI content before publishing to Facebook.")
+
+        post_id = publish_page_photo(car)
+        video_id = publish_page_video(car) if car.video_clip else ""
+
+        car.fb_post_id = post_id
+        car.fb_video_id = video_id
+        car.publish_status = PublishStatus.POSTED
+        car.last_error = ""
+        car.save(
+            update_fields=[
+                "fb_post_id",
+                "fb_video_id",
+                "publish_status",
+                "last_error",
+                "updated_at",
+            ]
+        )
+        return {"success": True, "car_id": car.pk, "post_id": post_id, "video_id": video_id}
+    except Exception as exc:
+        car.publish_status = PublishStatus.FAILED
+        car.last_error = str(exc)
+        car.save(update_fields=["publish_status", "last_error", "updated_at"])
+        raise
+
+
+@shared_task
+def sync_catalog_task(car_id: int):
+    car = Car.objects.get(pk=car_id)
+
+    try:
+        retailer_id = sync_car_to_catalog(car)
+        car.meta_catalog_item_id = retailer_id
+        car.publish_status = PublishStatus.SYNCED
+        car.last_error = ""
+        car.save(
+            update_fields=[
+                "meta_catalog_item_id",
+                "publish_status",
+                "last_error",
+                "updated_at",
+            ]
+        )
+        return {"success": True, "car_id": car.pk, "retailer_id": retailer_id}
+    except Exception as exc:
+        car.publish_status = PublishStatus.FAILED
+        car.last_error = str(exc)
+        car.save(update_fields=["publish_status", "last_error", "updated_at"])
+        raise
+
+
+
+# # 8) cars/views.py
+from xml.etree.ElementTree import Element, SubElement, tostring
+
+from django.conf import settings
+from django.http import HttpResponse
+from django_filters.rest_framework import DjangoFilterBackend
+from rest_framework import generics, status, filters
+from rest_framework.decorators import api_view, permission_classes, throttle_classes
+from rest_framework.permissions import IsAuthenticatedOrReadOnly, IsAdminUser
+from rest_framework.response import Response
+from rest_framework.throttling import ScopedRateThrottle
+
+from .models import Car
+from .serializers import CarSerializer
+from .services.helpers import build_absolute_url, get_cloudinary_url
+from .tasks import (
+    generate_marketing_content_task,
+    publish_to_facebook_task,
+    sync_catalog_task,
+)
+
+
+def _run_or_delay(task_func, car_id: int):
+    """
+    Run immediately if USE_CELERY=False, otherwise queue with Celery.
+    """
+    if getattr(settings, "USE_CELERY", False):
+        task = task_func.delay(car_id)
+        return {
+            "mode": "queued",
+            "task_id": getattr(task, "id", None),
+        }
+
+    result = task_func(car_id)
+    return {
+        "mode": "executed",
+        "result": result,
+    }
+
+
+class CarListView(generics.ListAPIView):
+    queryset = Car.objects.all().order_by("-created_at")
+    serializer_class = CarSerializer
+    permission_classes = [IsAuthenticatedOrReadOnly]
+    filter_backends = [DjangoFilterBackend, filters.SearchFilter, filters.OrderingFilter]
+
+    filterset_fields = [
+        "brand",
+        "model_name",
+        "model_year",
+        "registration_year",
+        "fuel_type",
+        "transmission",
+        "publish_status",
+        "is_sold",
+        "currency",
+    ]
+    search_fields = [
+        "title",
+        "brand",
+        "model_name",
+        "chassis_number",
+        "engine_number",
+        "grade",
+        "color",
+        "interior_color",
+        "features",
+        "location",
+    ]
+    ordering_fields = [
+        "created_at",
+        "updated_at",
+        "price",
+        "model_year",
+        "mileage",
+    ]
+    ordering = ["-created_at"]
+
+
+class CarDetailView(generics.RetrieveAPIView):
+    queryset = Car.objects.all()
+    serializer_class = CarSerializer
+    permission_classes = [IsAuthenticatedOrReadOnly]
+
+
+@api_view(["POST"])
+@permission_classes([IsAdminUser])
+@throttle_classes([ScopedRateThrottle])
+def generate_content_view(request, pk):
+    """
+    Generate AI marketing content for a single car.
+    """
+    generate_content_view.throttle_scope = "generate_ad"
+
+    try:
+        car = Car.objects.get(pk=pk)
+    except Car.DoesNotExist:
+        return Response(
+            {"detail": "Car not found."},
+            status=status.HTTP_404_NOT_FOUND,
+        )
+
+    try:
+        result = _run_or_delay(generate_marketing_content_task, car.pk)
+
+        if result["mode"] == "queued":
+            return Response(
+                {
+                    "success": True,
+                    "message": "AI content generation queued.",
+                    "car_id": car.pk,
+                    "task_id": result.get("task_id"),
+                    "publish_status": car.publish_status,
+                },
+                status=status.HTTP_202_ACCEPTED,
+            )
+
+        car.refresh_from_db()
+        return Response(
+            {
+                "success": True,
+                "message": "AI content generated successfully.",
+                "car_id": car.pk,
+                "publish_status": car.publish_status,
+                "data": CarSerializer(car).data,
+            },
+            status=status.HTTP_200_OK,
+        )
+    except Exception as exc:
+        car.refresh_from_db()
+        return Response(
+            {
+                "success": False,
+                "message": "AI content generation failed.",
+                "car_id": car.pk,
+                "error": str(exc),
+                "publish_status": car.publish_status,
+                "last_error": car.last_error,
+            },
+            status=status.HTTP_500_INTERNAL_SERVER_ERROR,
+        )
+
+
+@api_view(["POST"])
+@permission_classes([IsAdminUser])
+def publish_car_view(request, pk):
+    """
+    Publish a car to Facebook Page as photo post and optional video post.
+    """
+    try:
+        car = Car.objects.get(pk=pk)
+    except Car.DoesNotExist:
+        return Response(
+            {"detail": "Car not found."},
+            status=status.HTTP_404_NOT_FOUND,
+        )
+
+    try:
+        result = _run_or_delay(publish_to_facebook_task, car.pk)
+
+        if result["mode"] == "queued":
+            return Response(
+                {
+                    "success": True,
+                    "message": "Facebook publishing queued.",
+                    "car_id": car.pk,
+                    "task_id": result.get("task_id"),
+                },
+                status=status.HTTP_202_ACCEPTED,
+            )
+
+        car.refresh_from_db()
+        return Response(
+            {
+                "success": True,
+                "message": "Car published to Facebook successfully.",
+                "car_id": car.pk,
+                "publish_status": car.publish_status,
+                "fb_post_id": car.fb_post_id,
+                "fb_video_id": car.fb_video_id,
+                "data": CarSerializer(car).data,
+            },
+            status=status.HTTP_200_OK,
+        )
+    except Exception as exc:
+        car.refresh_from_db()
+        return Response(
+            {
+                "success": False,
+                "message": "Facebook publishing failed.",
+                "car_id": car.pk,
+                "error": str(exc),
+                "publish_status": car.publish_status,
+                "last_error": car.last_error,
+            },
+            status=status.HTTP_500_INTERNAL_SERVER_ERROR,
+        )
+
+
+@api_view(["POST"])
+@permission_classes([IsAdminUser])
+def sync_catalog_view(request, pk):
+    """
+    Sync a single car to Meta catalog.
+    """
+    try:
+        car = Car.objects.get(pk=pk)
+    except Car.DoesNotExist:
+        return Response(
+            {"detail": "Car not found."},
+            status=status.HTTP_404_NOT_FOUND,
+        )
+
+    try:
+        result = _run_or_delay(sync_catalog_task, car.pk)
+
+        if result["mode"] == "queued":
+            return Response(
+                {
+                    "success": True,
+                    "message": "Catalog sync queued.",
+                    "car_id": car.pk,
+                    "task_id": result.get("task_id"),
+                },
+                status=status.HTTP_202_ACCEPTED,
+            )
+
+        car.refresh_from_db()
+        return Response(
+            {
+                "success": True,
+                "message": "Car synced to Meta catalog successfully.",
+                "car_id": car.pk,
+                "publish_status": car.publish_status,
+                "meta_catalog_item_id": car.meta_catalog_item_id,
+                "data": CarSerializer(car).data,
+            },
+            status=status.HTTP_200_OK,
+        )
+    except Exception as exc:
+        car.refresh_from_db()
+        return Response(
+            {
+                "success": False,
+                "message": "Catalog sync failed.",
+                "car_id": car.pk,
+                "error": str(exc),
+                "publish_status": car.publish_status,
+                "last_error": car.last_error,
+            },
+            status=status.HTTP_500_INTERNAL_SERVER_ERROR,
+        )
+
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticatedOrReadOnly])
+def automotive_feed(request):
+    root = Element("listings")
+
+    for car in Car.objects.filter(is_sold=False).order_by("-created_at"):
+        item = SubElement(root, "listing")
+
+        SubElement(item, "vehicle_id").text = str(car.pk)
+        SubElement(item, "title").text = f"{car.model_year} {car.brand} {car.model_name}"
+        SubElement(item, "description").text = car.generated_marketplace_copy or car.title
+        SubElement(item, "url").text = build_absolute_url(car.public_url)
+        SubElement(item, "image").text = get_cloudinary_url(car.main_image)
+        SubElement(item, "price").text = f"{car.price} {car.currency}"
+        SubElement(item, "make").text = car.brand
+        SubElement(item, "model").text = car.model_name
+        SubElement(item, "year").text = str(car.model_year)
+        SubElement(item, "state_of_vehicle").text = "used"
+        SubElement(item, "transmission").text = (car.transmission or "").lower()
+        SubElement(item, "fuel_type").text = car.fuel_type
+        SubElement(item, "mileage").text = str(car.mileage)
+        SubElement(item, "color").text = car.color
+        SubElement(item, "condition").text = "used"
+        SubElement(item, "availability").text = "out of stock" if car.is_sold else "in stock"
+
+    xml_bytes = tostring(root, encoding="utf-8")
+    return HttpResponse(xml_bytes, content_type="application/xml")
+
+
+# 9) cars/admin.py
+from django.conf import settings
+from django.contrib import admin, messages
+
+from .models import Car
+from .tasks import (
+    generate_marketing_content_task,
+    publish_to_facebook_task,
+    sync_catalog_task,
+)
+
+
+def _run_or_delay(task_func, *args):
+    if getattr(settings, "USE_CELERY", False):
+        task_func.delay(*args)
+    else:
+        task_func(*args)
+
+
+@admin.action(description="Generate AI content")
+def generate_ai_content(modeladmin, request, queryset):
+    count = 0
+    for car in queryset:
+        _run_or_delay(generate_marketing_content_task, car.pk)
+        count += 1
+
+    mode = "queued" if getattr(settings, "USE_CELERY", False) else "completed"
+    modeladmin.message_user(
+        request,
+        f"AI generation {mode} for {count} car(s).",
+        level=messages.SUCCESS,
+    )
+
+
+@admin.action(description="Publish selected cars to Facebook Page")
+def publish_selected_cars(modeladmin, request, queryset):
+    count = 0
+    for car in queryset:
+        _run_or_delay(publish_to_facebook_task, car.pk)
+        count += 1
+
+    mode = "queued" if getattr(settings, "USE_CELERY", False) else "completed"
+    modeladmin.message_user(
+        request,
+        f"Facebook publishing {mode} for {count} car(s).",
+        level=messages.SUCCESS,
+    )
+
+
+@admin.action(description="Sync selected cars to Meta catalog")
+def sync_selected_cars(modeladmin, request, queryset):
+    count = 0
+    for car in queryset:
+        _run_or_delay(sync_catalog_task, car.pk)
+        count += 1
+
+    mode = "queued" if getattr(settings, "USE_CELERY", False) else "completed"
+    modeladmin.message_user(
+        request,
+        f"Catalog sync {mode} for {count} car(s).",
+        level=messages.SUCCESS,
+    )
+
+
+@admin.register(Car)
+class CarAdmin(admin.ModelAdmin):
+    list_display = (
+        "id",
+        "title",
+        "brand",
+        "model_name",
+        "model_year",
+        "price",
+        "location",
+        "publish_status",
+        "fb_post_id",
+        "meta_catalog_item_id",
+        "is_sold",
+        "created_at",
+    )
+    list_filter = ("brand", "model_year", "publish_status", "is_sold", "created_at")
+    search_fields = ("title", "brand", "model_name", "chassis_number", "engine_number")
+    readonly_fields = (
+        "fb_post_id",
+        "fb_video_id",
+        "meta_catalog_item_id",
+        "publish_status",
+        "last_error",
+        "created_at",
+        "updated_at",
+    )
+    actions = [generate_ai_content, publish_selected_cars, sync_selected_cars]
+
+    fieldsets = (
+        (
+            "Basic Info",
+            {
+                "fields": (
+                    "title",
+                    "brand",
+                    "model_name",
+                    "model_year",
+                    "registration_year",
+                )
+            },
+        ),
+        (
+            "Import / Specs",
+            {
+                "fields": (
+                    "chassis_number",
+                    "engine_number",
+                    "auction_point",
+                    "grade",
+                    "mileage",
+                    "engine_capacity",
+                    "fuel_type",
+                    "transmission",
+                    "seating_capacity",
+                    "color",
+                    "interior_color",
+                    "features",
+                )
+            },
+        ),
+        (
+            "Pricing / Location",
+            {
+                "fields": (
+                    "price",
+                    "currency",
+                    "location",
+                    "is_sold",
+                )
+            },
+        ),
+        (
+            "Media",
+            {
+                "fields": (
+                    "main_image",
+                    "video_clip",
+                )
+            },
+        ),
+        (
+            "Generated Content",
+            {
+                "fields": (
+                    "generated_post",
+                    "generated_boost_ad",
+                    "generated_story_copy",
+                    "generated_reel_caption",
+                    "generated_marketplace_copy",
+                    "hashtags",
+                )
+            },
+        ),
+        (
+            "Meta / Facebook",
+            {
+                "fields": (
+                    "fb_post_id",
+                    "fb_video_id",
+                    "meta_catalog_item_id",
+                    "publish_status",
+                    "last_error",
+                )
+            },
+        ),
+        (
+            "Timestamps",
+            {
+                "fields": (
+                    "created_at",
+                    "updated_at",
+                )
+            },
+        ),
+    )
+
+from django.apps import AppConfig
+
+
+class CarsConfig(AppConfig):
+    default_auto_field = "django.db.models.BigAutoField"
+    name = "cars"
+
+
+
+# 10) cars/urls.py
+from django.urls import path
+from .views import (
+    CarListView,
+    CarDetailView,
+    generate_content_view,
+    publish_car_view,
+    sync_catalog_view,
+    automotive_feed,
+)
+
+urlpatterns = [
+    path("", CarListView.as_view(), name="car-list"),
+    path("<int:pk>/", CarDetailView.as_view(), name="car-detail"),
+    path("<int:pk>/generate-content/", generate_content_view, name="car-generate-content"),
+    path("<int:pk>/publish/", publish_car_view, name="car-publish"),
+    path("<int:pk>/sync-catalog/", sync_catalog_view, name="car-sync-catalog"),
+    path("feed/automotive.xml", automotive_feed, name="automotive-feed"),
+]
+
+

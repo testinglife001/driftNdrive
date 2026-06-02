@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "Auto Poster - Facebook Group Automation",
+  "version": "1.0.0",
+  "description": "Automates posting automobile listings to multiple Facebook groups via a Django backend. Simulates user actions in compliance with Facebook policies.",
+
+  "permissions": [
+    "tabs",
+    "activeTab",
+    "storage",
+    "scripting",
+    "clipboardWrite"
+  ],
+
+  "host_permissions": [
+    "*://*.facebook.com/*",
+    "http://localhost:8000/*",
+    "http://127.0.0.1:8000/*"
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Auto Poster"
+  },
+
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.facebook.com/groups/*"
+      ],
+      "js": [
+        "utils.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "web_accessible_resources": [
+    {
+      "resources": ["utils.js"],
+      "matches": ["*://*.facebook.com/*"]
+    }
+  ]
+}

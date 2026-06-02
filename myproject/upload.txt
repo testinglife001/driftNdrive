@@ -1,0 +1,113 @@
+# 2) Full content for files to upload
+
+  Upload these 4 files.
+
+  ### File A: 01-review-steps.txt
+
+  APP REVIEW STEPS
+
+  Review URL:
+  https://that-quickly-imitation.ngrok-free.dev/
+
+  Test Account:
+  Email: reviewer_test@example.com
+  Password: StrongPasswordHere123!
+
+  Steps:
+  1) Open review URL.
+  2) Log in with test account.
+  3) Navigate to Social Publishing.
+  4) Click Connect Facebook and authorize requested permissions.
+  5) Select test Facebook Page.
+  6) Create and publish a sample Facebook post.
+  7) Navigate to Instagram publish section.
+  8) Publish a sample Instagram image post.
+  9) Confirm success response and stored post links/IDs in UI or logs.
+
+  Expected outcome:
+  - Facebook post published successfully.
+  - Instagram post published successfully.
+  - App displays resulting post identifiers/links.
+
+  ### File B: 02-permissions-mapping.txt
+
+  PERMISSIONS TO FEATURE MAPPING
+
+  1) public_profile
+  Used for basic Facebook Login identity.
+
+  2) pages_show_list
+  Used to list Pages the logged-in user manages.
+
+  3) pages_read_engagement
+  Used to read Page metadata and engagement-related data required by the app flow.
+
+  4) pages_manage_posts
+  Used to create/publish posts to the selected Facebook Page.
+
+  5) instagram_basic
+  Used to access Instagram Professional account basic information.
+
+  6) instagram_content_publish
+  Used to create and publish media to the connected Instagram Professional account.
+
+  Notes:
+  - The app does not request user_friends, user_gender, or user_birthday.
+  - Permissions are limited to publishing workflow requirements.
+
+  ### File C: 03-review-evidence-checklist.txt
+
+  REVIEW EVIDENCE CHECKLIST
+
+  Include screenshots or recording that show:
+
+  1) App Settings Basic
+  - Website Site URL = https://that-quickly-imitation.ngrok-free.dev/
+
+  2) Facebook Login Settings
+  - Client OAuth Login ON
+  - Web OAuth Login ON
+  - Enforce HTTPS ON
+  - Strict Mode ON
+  - Valid OAuth Redirect URI:
+    https://that-quickly-imitation.ngrok-free.dev/api/marketing/oauth/callback/
+
+  3) Login flow
+  - Reviewer logs into web app
+  - Connect Facebook screen visible
+
+  4) Facebook publish
+  - Sample post submitted
+  - Success response visible
+
+  5) Instagram publish
+  - Sample IG post submitted
+  - Success response visible
+
+  ### File D: 04-test-account-and-access.txt
+
+  TEST ACCESS DETAILS
+
+  Web App URL:
+  https://that-quickly-imitation.ngrok-free.dev/
+
+  Reviewer Credentials:
+  Email: reviewer_test@example.com
+  Password: StrongPasswordHere123!
+
+  Payment Requirement:
+  None
+
+  Membership Requirement:
+  None
+
+  Geo Restriction:
+  None
+
+  Additional Notes:
+  - App is configured for review with Facebook Login.
+  - Test user and app roles are preconfigured for review access.
+
+  ———
+
+  ## 3) Critical conp

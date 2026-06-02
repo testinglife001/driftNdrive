@@ -1,0 +1,197 @@
+{
+  "cookies": [
+    {
+      "name": "datr",
+      "value": "btr3aVu5dpMnQVcvY4-EtaA-",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": 1812410990.439481,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "sb",
+      "value": "btr3aXYpO6qRXV_ZmTpu1AZd",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": 1812411090.670925,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "locale",
+      "value": "en_GB",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": 1778455833.963839,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "wd",
+      "value": "1600x900",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": 1778455957,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "c_user",
+      "value": "61589011478335",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": 1809387091.0321,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "xs",
+      "value": "45%3AjxAN_CO9GjFIYg%3A2%3A1777851084%3A-1%3A-1%3A%3AAcxxxGU5rThlRFnQdAnk28GNvaS517zr8b9ppfrc6Q",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": 1809387091.032912,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "dpr",
+      "value": "0.8000000556310027",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": 1778455957,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "fr",
+      "value": "1nCHI3ewOeVlcgEBz.AWfzHHjoZOUGLkbstGHiHrtVKt4f-Jd_B7947WVlZ4dOTsisIBw.Bp99rT..AAA.0.0.Bp99sP.AWcMUixnd0Q6no-Djavpk5XgpzU",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": 1785627151.570995,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "presence",
+      "value": "C%7B%22t3%22%3A%5B%5D%2C%22utc3%22%3A1777851167396%2C%22v%22%3A1%7D",
+      "domain": ".facebook.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    }
+  ],
+  "origins": [
+    {
+      "origin": "https://www.facebook.com",
+      "localStorage": [
+        {
+          "name": "mutex_falco_queue_critical^$61589011478335^#61589011478335^#^#hmac_ttl.1777851091.AR1EEQhl5UZMuW65aSN5ST3TRYX8G-zKYUkoK-64ojX7DzSZ^$",
+          "value": "6aab8q:1777851156496"
+        },
+        {
+          "name": "mw_encrypted_backups_restore_upsell_first_impression_time_key",
+          "value": "1777851095791"
+        },
+        {
+          "name": "Session",
+          "value": "7ynpch:1777851202426"
+        },
+        {
+          "name": "falco_queue_critical^$61589011478335^#61589011478335^#^#hmac_ttl.1777851091.AR1EEQhl5UZMuW65aSN5ST3TRYX8G-zKYUkoK-64ojX7DzSZ^$f25758dae86650232",
+          "value": "{\"items\":[{\"name\":\"ods_web_batch\",\"policy\":{\"r\":1,\"s\":1},\"time\":1777851152090.7,\"extra\":\"{\\\"batch\\\":{\\\"3589\\\":{\\\"dgw_web_client\\\":{\\\"realtime.WebStreamAckManager.ack_expected\\\":{\\\"n\\\":2,\\\"d\\\":null},\\\"realtime.DGWPinger.reset\\\":{\\\"n\\\":4,\\\"d\\\":null},\\\"realtime.DGWPinger.reset.newtimeout\\\":{\\\"n\\\":4,\\\"d\\\":null},\\\"realtime.GroupedWebStream.ack_received\\\":{\\\"n\\\":2,\\\"d\\\":null},\\\"realtime.WebStreamAckManager.ack_received\\\":{\\\"n\\\":2,\\\"d\\\":null},\\\"realtime.GroupedWebStream.data_received\\\":{\\\"n\\\":2,\\\"d\\\":null},\\\"realtime.GroupedWebStream.ack_sent\\\":{\\\"n\\\":2,\\\"d\\\":null}}},\\\"6653\\\":{\\\"shared_worker_infra\\\":{\\\"worker_uptime.MAWMainWebWorkerV2Bundle\\\":{\\\"n\\\":1,\\\"d\\\":1},\\\"worker_uptime_elapsed_time_to_response_sec.0.MAWMainWebWorkerV2Bundle\\\":{\\\"n\\\":1,\\\"d\\\":null}}},\\\"7173\\\":{\\\"entities.ff_js_web.web_time_spent_bit_array.2220391788200892.1038.C3\\\":{\\\"event.logged\\\":{\\\"n\\\":1,\\\"d\\\":null},\\\"event.info.upload_method.streaming.log_immediately\\\":{\\\"n\\\":1,\\\"d\\\":null},\\\"event.info.streaming.batched\\\":{\\\"n\\\":1,\\\"d\\\":null},\\\"event.captured\\\":{\\\"n\\\":1,\\\"d\\\":null},\\\"event.info.streaming.batch_processing\\\":{\\\"n\\\":1,\\\"d\\\":null},\\\"event.info.streaming.queue_processing\\\":{\\\"n\\\":1,\\\"d\\\":null},\\\"event.streamed.with_ack\\\":{\\\"n\\\":1,\\\"d\\\":null},\\\"event.uploaded\\\":{\\\"n\\\":1,\\\"d\\\":null},\\\"event.info.streaming.enqueued\\\":{\\\"n\\\":1,\\\"d\\\":null}},\\\"entities.ff_js_web.two_step_verification_event.2220391788200892.1038.C3\\\":{\\\"event.logged\\\":{\\\"n\\\":1,\\\"d\\\":null},\\\"event.info.upload_method.streaming.log\\\":{\\\"n\\\":1,\\\"d\\\":null},\\\"event.info.streaming.batched\\\":{\\\"n\\\":1,\\\"d\\\":null},\\\"event.captured\\\":{\\\"n\\\":1,\\\"d\\\":null},\\\"event.info.streaming.batch_processing\\\":{\\\"n\\\":1,\\\"d\\\":null},\\\"event.info.streaming.queue_processing\\\":{\\\"n\\\":1,\\\"d\\\":null},\\\"event.streamed.with_ack\\\":{\\\"n\\\":1,\\\"d\\\":null},\\\"event.uploaded\\\":{\\\"n\\\":1,\\\"d\\\":null},\\\"event.info.streaming.enqueued\\\":{\\\"n\\\":1,\\\"d\\\":null}},\\\"entities.ff_js_web.perf.2220391788200892.1038.C3\\\":{\\\"event.logged\\\":{\\\"n\\\":1,\\\"d\\\":null},\\\"event.info.upload_method.streaming.log_immediately\\\":{\\\"n\\\":1,\\\"d\\\":null},\\\"event.info.streaming.batched\\\":{\\\"n\\\":1,\\\"d\\\":null},\\\"event.captured\\\":{\\\"n\\\":1,\\\"d\\\":null},\\\"event.info.streaming.batch_processing\\\":{\\\"n\\\":1,\\\"d\\\":null},\\\"event.info.streaming.queue_processing\\\":{\\\"n\\\":1,\\\"d\\\":null},\\\"event.streamed.with_ack\\\":{\\\"n\\\":1,\\\"d\\\":null},\\\"event.uploaded\\\":{\\\"n\\\":1,\\\"d\\\":null},\\\"event.info.streaming.enqueued\\\":{\\\"n\\\":1,\\\"d\\\":null}}}}}\",\"tags\":[1,128],\"sessionId\":\"7ynpch:uixan9:kv0e1q\",\"deviceId\":\"fd.ARvk2xlqFE3_DenSHwp1eyd-m6dzHc7I6L6SCWTkOPxZehKDIAyBYlAORtTuc1UsiN6JKCXVxnx-hSKIm0gZe0sD\",\"appVersion\":\"1038.698.783.0 (1038698783)\"}],\"ts\":1777851151703.4}"
+        },
+        {
+          "name": "mutex_screen_time_period_logging_mutex_61589011478335_facebook",
+          "value": "6aab8q:1777851182880"
+        },
+        {
+          "name": "mutex_falco_queue_critical^$^$",
+          "value": "6aab8q:1777851156496"
+        },
+        {
+          "name": "last_headload_time",
+          "value": "1777851157081"
+        },
+        {
+          "name": "mutex_falco_queue_immediately^$61589011478335^#61589011478335^#^#hmac_ttl.1777851091.AR1EEQhl5UZMuW65aSN5ST3TRYX8G-zKYUkoK-64ojX7DzSZ^$",
+          "value": "6aab8q:1777851156495"
+        },
+        {
+          "name": "mutex_falco_queue_critical^$61589011478335^#61589011478335^#^#hmac_ttl.1777851151.AR3-yVOqBAu2nSTvFNBAZx3bI7F8ddLiczC2AM5TdH_fgbGE^$",
+          "value": "6aab8q:1777851156496"
+        },
+        {
+          "name": "falco_queue_immediately^$^$faf694a7acd15ad52",
+          "value": "{\"items\":[{\"name\":\"web_time_spent_navigation\",\"policy\":{\"r\":1},\"time\":1777851091898.3,\"extra\":\"{\\\"cause\\\":\\\"unload\\\",\\\"custom_data_json\\\":\\\"{\\\\\\\"source_pa\\\\\\\":\\\\\\\"{\\\\\\\\\\\\\\\"0\\\\\\\\\\\\\\\":{\\\\\\\\\\\\\\\"bookmark_id\\\\\\\\\\\\\\\":\\\\\\\\\\\\\\\"tp-two_step_verification.two_factor_login\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"bookmark_type_name\\\\\\\\\\\\\\\":\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"session\\\\\\\\\\\\\\\":\\\\\\\\\\\\\\\"ud07rz:uixan9:1whsf0\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"subsession\\\\\\\\\\\\\\\":1,\\\\\\\\\\\\\\\"tap_point\\\\\\\\\\\\\\\":\\\\\\\\\\\\\\\"via_cold_start\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"timestamp\\\\\\\\\\\\\\\":1777851036544,\\\\\\\\\\\\\\\"trace_policy\\\\\\\\\\\\\\\":\\\\\\\\\\\\\\\"two_step_verification.two_factor_login\\\\\\\\\\\\\\\"}}\\\\\\\",\\\\\\\"source_pav2\\\\\\\":\\\\\\\"TwoStepVerificationRoot.react,two_step_verification.two_factor_login,via_cold_start,1777851036544,289543,,,\\\\\\\",\\\\\\\"source_uri\\\\\\\":\\\\\\\"/two_step_verification/two_factor/?encrypted_context=AWSGVrR5D-IHLu9sCckVuD9vrIpb7jen0QX3BpzQayKcEfgL36aFSmVu7n-RTl0N4NP_QybK6m03bQrkxguSBUQqqf5xPTxdz8HN362ZaMQHTkYO0pTxu1-XkFVZo76RxDsUI1M4ya7yrErQDu5i7nMsbzS78bXvbP2V2WDjhMfbHUEn-rLWSX4btWG4uyyYkQyObgSAtYW7L4ZNqzieSqzCKrLvnyDPqjqzIeG4ucQrOGuStN_hhC9aS8kBn1QXBEecOX6OtYwv2323kSVEVnNFr2isVtyfAgtnLz8bMJfKz3FNAmExAhUwylY-oYw2DrhUlSoPNCpuaIOVwP2F9vpceLfOd_j2-Rh-z88xgL9UTTtzK7xTmOpf7JMhAt7zcyZq297CTKKBcMjcaea3ZEw6OSg6Bpo9moYsmtxjt9RK4nzl1vAfMB6LtUStCmqpiWOlIGQDRjjEEFE9a7GAiIGS5nU95f3-CIAoojMxupEAZCQnktmfsdbgOOxsBiMQODptzzYaQhnHkI_GZSi-jAV8QO4Ab1CSB1HGrT_IoZSQOv-3TaQ2yvO8bnQPqN6Vy9FMeWpJV2NEVQXivevYRgr96czngOkV9SPACC8y-y731rJMYiXLsqYRCrFAZCUwZOwH0If5RrVKBnRJ5KBGpmCRTY-WB2icq-dukumRLGAV-odm&flow=two_factor_login&next&lsrc=cf\\\\\\\",\\\\\\\"source_imp_id\\\\\\\":\\\\\\\"0bwu3Zt5lrJHdiXjm\\\\\\\",\\\\\\\"source_visitation_id\\\\\\\":\\\\\\\"two_step_verification.two_factor_login:1whsf0:1:1777851036.548\\\\\\\"}\\\",\\\"sid_raw\\\":\\\"ud07rz:uixan9:1whsf0\\\",\\\"source_path\\\":\\\"two_step_verification.two_factor_login\\\"}\",\"tags\":[1,128],\"sessionId\":\"ud07rz:uixan9:1whsf0\",\"deviceId\":\"fd.ARu0y8FlLV1u4OZcHEvBSO5Hx4zYUBi_ij5K2WKc7JlrnoTCybr3GDYTDJeQ7jQoRd2Bff2Wdynve89PzkosPiz7\",\"appVersion\":\"1038.698.783.0 (1038698783)\"},{\"name\":\"web_time_spent_bit_array\",\"policy\":{\"r\":1},\"time\":1777851091899.2,\"extra\":\"{\\\"sid_raw\\\":\\\"ud07rz:uixan9:1whsf0\\\",\\\"start_endpoint\\\":\\\"two_step_verification.two_factor_login\\\",\\\"start_event\\\":\\\"mousemove\\\",\\\"start_time\\\":1777851052,\\\"tos_array\\\":[947909399,12],\\\"tos_cum\\\":24,\\\"tos_id\\\":\\\"1whsf0\\\",\\\"tos_len\\\":40,\\\"tos_seq\\\":1}\",\"tags\":[1,128],\"sessionId\":\"ud07rz:uixan9:1whsf0\",\"deviceId\":\"fd.ARu0y8FlLV1u4OZcHEvBSO5Hx4zYUBi_ij5K2WKc7JlrnoTCybr3GDYTDJeQ7jQoRd2Bff2Wdynve89PzkosPiz7\",\"appVersion\":\"1038.698.783.0 (1038698783)\"}],\"ts\":1777851091566.4001}"
+        },
+        {
+          "name": "ares_last_signal_flush",
+          "value": "1776987098909"
+        },
+        {
+          "name": "falco_queue_critical^$^$f0e54201fa8a1a6b0",
+          "value": "{\"items\":[{\"name\":\"ods_web_batch\",\"policy\":{\"r\":1,\"s\":1},\"time\":1777851091896.7,\"extra\":\"{\\\"batch\\\":{\\\"7173\\\":{\\\"entities.ff_js_web.perf.2220391788200892.1038.C3\\\":{\\\"event.logged\\\":{\\\"n\\\":2,\\\"d\\\":null},\\\"event.info.upload_method.banzai.log_immediately\\\":{\\\"n\\\":2,\\\"d\\\":null},\\\"event.info.banzai.log_immediately.upload_processing\\\":{\\\"n\\\":2,\\\"d\\\":null},\\\"event.uploaded\\\":{\\\"n\\\":2,\\\"d\\\":null},\\\"event.captured\\\":{\\\"n\\\":2,\\\"d\\\":null}}}}}\",\"tags\":[1,128],\"sessionId\":\"ud07rz:uixan9:1whsf0\",\"deviceId\":\"fd.ARu0y8FlLV1u4OZcHEvBSO5Hx4zYUBi_ij5K2WKc7JlrnoTCybr3GDYTDJeQ7jQoRd2Bff2Wdynve89PzkosPiz7\",\"appVersion\":\"1038.698.783.0 (1038698783)\"}],\"ts\":1777851091564.1}"
+        },
+        {
+          "name": "armadillo_msgr_data_loss_stats",
+          "value": "{}"
+        },
+        {
+          "name": "mutex_falco_queue_immediately^$61589011478335^#61589011478335^#^#hmac_ttl.1777851151.AR3-yVOqBAu2nSTvFNBAZx3bI7F8ddLiczC2AM5TdH_fgbGE^$",
+          "value": "6aab8q:1777851156495"
+        },
+        {
+          "name": "mutex_banzai",
+          "value": "6aab8q:1777851156662"
+        },
+        {
+          "name": "falco_queue_immediately^$61589011478335^#61589011478335^#^#hmac_ttl.1777851091.AR1EEQhl5UZMuW65aSN5ST3TRYX8G-zKYUkoK-64ojX7DzSZ^$f80ab85ace2274015",
+          "value": "{\"items\":[{\"name\":\"web_time_spent_navigation\",\"policy\":{\"r\":1},\"time\":1777851152097.2,\"extra\":\"{\\\"cause\\\":\\\"unload\\\",\\\"custom_data_json\\\":\\\"{\\\\\\\"source_pa\\\\\\\":\\\\\\\"{\\\\\\\\\\\\\\\"0\\\\\\\\\\\\\\\":{\\\\\\\\\\\\\\\"bookmark_id\\\\\\\\\\\\\\\":\\\\\\\\\\\\\\\"tp-two_step_verification.two_factor_login.remember_browser\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"bookmark_type_name\\\\\\\\\\\\\\\":\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"session\\\\\\\\\\\\\\\":\\\\\\\\\\\\\\\"ud07rz:uixan9:kv0e1q\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"subsession\\\\\\\\\\\\\\\":1,\\\\\\\\\\\\\\\"tap_point\\\\\\\\\\\\\\\":\\\\\\\\\\\\\\\"via_cold_start\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"timestamp\\\\\\\\\\\\\\\":1777851093626,\\\\\\\\\\\\\\\"trace_policy\\\\\\\\\\\\\\\":\\\\\\\\\\\\\\\"two_step_verification.two_factor_login.remember_browser\\\\\\\\\\\\\\\"}}\\\\\\\",\\\\\\\"source_pav2\\\\\\\":\\\\\\\"TwoStepVerificationTwoFactorRememberBrowserRoot.react,two_step_verification.two_factor_login.remember_browser,via_cold_start,1777851093626,704889,,,\\\\\\\",\\\\\\\"source_uri\\\\\\\":\\\\\\\"/two_factor/remember_browser/?encrypted_context=AWSGVrR5D-IHLu9sCckVuD9vrIpb7jen0QX3BpzQayKcEfgL36aFSmVu7n-RTl0N4NP_QybK6m03bQrkxguSBUQqqf5xPTxdz8HN362ZaMQHTkYO0pTxu1-XkFVZo76RxDsUI1M4ya7yrErQDu5i7nMsbzS78bXvbP2V2WDjhMfbHUEn-rLWSX4btWG4uyyYkQyObgSAtYW7L4ZNqzieSqzCKrLvnyDPqjqzIeG4ucQrOGuStN_hhC9aS8kBn1QXBEecOX6OtYwv2323kSVEVnNFr2isVtyfAgtnLz8bMJfKz3FNAmExAhUwylY-oYw2DrhUlSoPNCpuaIOVwP2F9vpceLfOd_j2-Rh-z88xgL9UTTtzK7xTmOpf7JMhAt7zcyZq297CTKKBcMjcaea3ZEw6OSg6Bpo9moYsmtxjt9RK4nzl1vAfMB6LtUStCmqpiWOlIGQDRjjEEFE9a7GAiIGS5nU95f3-CIAoojMxupEAZCQnktmfsdbgOOxsBiMQODptzzYaQhnHkI_GZSi-jAV8QO4Ab1CSB1HGrT_IoZSQOv-3TaQ2yvO8bnQPqN6Vy9FMeWpJV2NEVQXivevYRgr96czngOkV9SPACC8y-y731rJMYiXLsqYRCrFAZCUwZOwH0If5RrVKBnRJ5KBGpmCRTY-WB2icq-dukumRLGAV-odm&next=%2F\\\\\\\",\\\\\\\"source_imp_id\\\\\\\":\\\\\\\"0nQy4cLBJbW6nW9PH\\\\\\\",\\\\\\\"source_visitation_id\\\\\\\":\\\\\\\"two_step_verification.two_factor_login.remember_browser:kv0e1q:1:1777851093.63\\\\\\\"}\\\",\\\"sid_raw\\\":\\\"7ynpch:uixan9:kv0e1q\\\",\\\"source_path\\\":\\\"two_step_verification.two_factor_login.remember_browser\\\"}\",\"tags\":[1,128],\"sessionId\":\"7ynpch:uixan9:kv0e1q\",\"deviceId\":\"fd.ARvk2xlqFE3_DenSHwp1eyd-m6dzHc7I6L6SCWTkOPxZehKDIAyBYlAORtTuc1UsiN6JKCXVxnx-hSKIm0gZe0sD\",\"appVersion\":\"1038.698.783.0 (1038698783)\"},{\"name\":\"web_time_spent_bit_array\",\"policy\":{\"r\":1},\"time\":1777851152098,\"extra\":\"{\\\"sid_raw\\\":\\\"7ynpch:uixan9:kv0e1q\\\",\\\"start_endpoint\\\":\\\"two_step_verification.two_factor_login.remember_browser\\\",\\\"start_event\\\":\\\"mousemove\\\",\\\"start_time\\\":1777851149,\\\"tos_array\\\":[7,0],\\\"tos_cum\\\":6,\\\"tos_id\\\":\\\"kv0e1q\\\",\\\"tos_len\\\":3,\\\"tos_seq\\\":2}\",\"tags\":[1,128],\"sessionId\":\"7ynpch:uixan9:kv0e1q\",\"deviceId\":\"fd.ARvk2xlqFE3_DenSHwp1eyd-m6dzHc7I6L6SCWTkOPxZehKDIAyBYlAORtTuc1UsiN6JKCXVxnx-hSKIm0gZe0sD\",\"appVersion\":\"1038.698.783.0 (1038698783)\"}],\"ts\":1777851151710.5}"
+        },
+        {
+          "name": "banzai:last_storage_flush",
+          "value": "1777850995566.9"
+        },
+        {
+          "name": "mutex_falco_queue_log^$61589011478335^#61589011478335^#^#hmac_ttl.1777851151.AR3-yVOqBAu2nSTvFNBAZx3bI7F8ddLiczC2AM5TdH_fgbGE^$",
+          "value": "6aab8q:1777851156495"
+        },
+        {
+          "name": "screen_time_period_logging_facebook",
+          "value": "{\"actorId\":\"61589011478335\",\"currentIntervalLastTick\":1777851150,\"currentIntervalStart\":1777851097,\"initRemoteAgg\":{\"timestamp\":1777850425,\"today_s\":652},\"intervals\":[],\"lastCallbackAttempt\":1777851097,\"localStorageId\":\"48846052\",\"syncedL24HS\":null,\"syncedTodayS\":null}"
+        },
+        {
+          "name": "RSTData",
+          "value": "{}"
+        },
+        {
+          "name": "hb_timestamp",
+          "value": "1777851024568"
+        },
+        {
+          "name": "bdz_playback_state",
+          "value": "{\"session_key\":\"moc48krh\",\"buffer_length\":60}"
+        },
+        {
+          "name": "signal_flush_timestamp",
+          "value": "1777850994651"
+        },
+        {
+          "name": "mutex_falco_queue_immediately^$^$",
+          "value": "6aab8q:1777851156495"
+        }
+      ]
+    }
+  ]
+}

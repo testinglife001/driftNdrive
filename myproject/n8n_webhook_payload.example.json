@@ -1,0 +1,9 @@
+{
+  "priority_message": "Hot Lead Found",
+  "score": 87,
+  "lead_temperature": "hot",
+  "text": "Customer asked for latest price and financing options.",
+  "suggested_reply": "Thanks for your interest. I can share full details now.",
+  "post_url": "https://facebook.com/some-post-id",
+  "signal_id": 12345
+}

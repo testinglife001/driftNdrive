@@ -1,0 +1,84 @@
+/* content/fb-marketplace.css */
+
+#auto-fb-overlay {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 999999;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  pointer-events: auto;
+}
+
+.auto-fb-overlay-content {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 20px 24px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15), 0 2px 8px rgba(0, 0, 0, 0.1);
+  max-width: 380px;
+  border: 1px solid #e4e6eb;
+}
+
+.auto-fb-logo {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1877f2;
+  margin-bottom: 8px;
+}
+
+.auto-fb-message {
+  font-size: 14px;
+  color: #1c1e21;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.auto-fb-message.error {
+  color: #e41e3f;
+}
+
+.auto-fb-progress {
+  height: 3px;
+  background: #e4e6eb;
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+
+.auto-fb-progress::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 40%;
+  background: #1877f2;
+  border-radius: 2px;
+  animation: auto-fb-slide 1.5s ease-in-out infinite;
+}
+
+@keyframes auto-fb-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(350%);
+  }
+}
+
+.auto-fb-dismiss {
+  margin-top: 12px;
+  background: #e4e6eb;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1c1e21;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.auto-fb-dismiss:hover {
+  background: #d8dadf;
+}

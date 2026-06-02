@@ -1,0 +1,434 @@
+<!-- 📁 extension/popup.html v3 -->
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 500px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #1a1a1a;
+      color: #fff;
+      padding: 12px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .tab-buttons {
+      display: flex;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      padding: 4px 10px;
+      border: none;
+      background: #333;
+      color: #fff;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .tab-btn.active {
+      background: #16a34a;
+    }
+
+    .tab-btn:hover {
+      background: #444;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Preview Tab */
+    #preview {
+      width: 100%;
+      height: 120px;
+      background: #222;
+      border: 1px solid #444;
+      color: #fff;
+      border-radius: 4px;
+      padding: 8px;
+      font-size: 12px;
+      font-family: monospace;
+      resize: vertical;
+    }
+
+    .button-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .button-group.full {
+      grid-template-columns: 1fr;
+    }
+
+    button {
+      padding: 8px 12px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    button:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: #16a34a;
+      color: white;
+    }
+
+    .btn-secondary {
+      background: #3b82f6;
+      color: white;
+    }
+
+    .btn-danger {
+      background: #dc2626;
+      color: white;
+    }
+
+    #status {
+      padding: 8px;
+      border-radius: 4px;
+      background: #333;
+      font-size: 12px;
+      margin: 8px 0;
+      min-height: 20px;
+    }
+
+    #status.success {
+      background: #15803d;
+    }
+
+    #status.error {
+      background: #7f1d1d;
+    }
+
+    /* Groups Tab */
+    .groups-container {
+      border: 1px solid #444;
+      border-radius: 4px;
+      background: #222;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .group-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px;
+      border-bottom: 1px solid #333;
+    }
+
+    .group-item:last-child {
+      border-bottom: none;
+    }
+
+    .group-item input {
+      flex: 1;
+      background: #333;
+      border: 1px solid #444;
+      color: #fff;
+      padding: 6px;
+      border-radius: 3px;
+      font-size: 11px;
+    }
+
+    .group-item button {
+      margin-left: 8px;
+      padding: 4px 8px;
+      font-size: 11px;
+    }
+
+    .add-group-row {
+      display: flex;
+      gap: 6px;
+      padding: 8px;
+      border-top: 1px solid #444;
+    }
+
+    .add-group-row input {
+      flex: 1;
+      background: #333;
+      border: 1px solid #444;
+      color: #fff;
+      padding: 6px;
+      border-radius: 3px;
+      font-size: 11px;
+    }
+
+    .add-group-row button {
+      padding: 6px 8px;
+      font-size: 11px;
+    }
+
+    .settings-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid #444;
+    }
+
+    .settings-row:last-child {
+      border-bottom: none;
+    }
+
+    .settings-row label {
+      font-size: 12px;
+    }
+
+    .settings-row input[type="checkbox"] {
+      cursor: pointer;
+    }
+
+    .settings-row input[type="number"] {
+      width: 60px;
+      background: #333;
+      border: 1px solid #444;
+      color: #fff;
+      padding: 4px;
+      border-radius: 3px;
+    }
+
+    .counter {
+      font-size: 11px;
+      color: #888;
+    }
+
+    .fetch-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .fetch-row input {
+      flex: 1;
+      background: #222;
+      border: 1px solid #444;
+      color: #fff;
+      padding: 8px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h2>🚀 Group Blast Pro v4</h2>
+    <div class="tab-buttons">
+      <button class="tab-btn active" data-tab="blast">Blast</button>
+      <button class="tab-btn" data-tab="marketplace">🛒</button>
+      <button class="tab-btn" data-tab="groups">Groups</button>
+      <button class="tab-btn" data-tab="settings">⚙️</button>
+    </div>
+  </div>
+
+  <!-- TAB: Blast/Post -->
+  <div id="blast" class="tab-content active">
+    <div class="fetch-row">
+      <input type="number" id="autoId" placeholder="Enter Automobile ID (e.g. 1)" />
+      <button class="btn-secondary" id="fetchData">📥 Fetch Content</button>
+    </div>
+
+    <label style="font-size: 11px; color: #888;">Caption Preview (with tracking links):</label>
+    <textarea id="preview" placeholder="Caption will appear here..."></textarea>
+    <div id="captionSourceDebug" style="margin-top:6px;font-size:11px;color:#9ca3af;line-height:1.4;">Caption source: none</div>
+
+    <label style="display:block;font-size: 11px; color: #888; margin-top: 8px;">Image URLs for Facebook Group Preview</label>
+    <textarea id="groupImageUrls" style="width: 100%; height: 58px; background: #222; border: 1px solid #444; color: #fff; border-radius: 4px; padding: 8px; font-size: 10px; resize: vertical; margin-bottom: 8px;" placeholder="One image URL per line. These are pasted first to trigger the Facebook composer image preview."></textarea>
+    <div id="groupImagePreview" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px;"></div>
+
+    <div id="status">Ready</div>
+
+    <div class="button-group">
+      <button class="btn-primary" id="openTwoGroups" style="background: #2563eb;">🚀 Open & Auto-Paste (2 Groups)</button>
+      <button class="btn-primary" id="openGroups" style="background: #ea580c;">📂 Start Blast Loop</button>
+    </div>
+    <div class="button-group">
+      <button class="btn-secondary" id="pasteToActive">✏️ Paste to Active</button>
+      <button class="btn-secondary" id="reloadClipboard">📋 From Clipboard</button>
+    </div>
+
+    <p style="font-size: 10px; color: #888; margin-top: 8px;">
+      💡 <b>Pro Tip:</b> Use "Start Blast Loop" to iterate through all 50-100 groups automatically.
+    </p>
+  </div>
+
+  <!-- TAB: Marketplace Listing -->
+  <div id="marketplace" class="tab-content">
+    <div class="fetch-row">
+      <input type="number" id="mpAutoId" placeholder="Enter Automobile ID (e.g. 1)" />
+      <button class="btn-secondary" id="mpFetchData">📥 Fetch Vehicle</button>
+    </div>
+
+    <label style="font-size: 11px; color: #888;">Title</label>
+    <input type="text" id="mpTitlePreview" style="width: 100%; background: #222; border: 1px solid #444; color: #fff; padding: 8px; border-radius: 4px; font-size: 12px; margin-bottom: 8px;" />
+
+    <label style="font-size: 11px; color: #888;">Description</label>
+    <textarea id="mpDescPreview" style="width: 100%; height: 80px; background: #222; border: 1px solid #444; color: #fff; border-radius: 4px; padding: 8px; font-size: 11px; resize: vertical; margin-bottom: 8px;"></textarea>
+    <div id="mpCaptionSourceDebug" style="margin-top:6px;font-size:11px;color:#9ca3af;line-height:1.4;">Marketplace source: none</div>
+
+    <label style="font-size: 11px; color: #888;">Location</label>
+    <input type="text" id="mpLocation" style="width: 100%; background: #222; border: 1px solid #444; color: #fff; padding: 8px; border-radius: 4px; font-size: 12px; margin-bottom: 8px;" />
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+      <div>
+        <label style="font-size: 11px; color: #888;">Make</label>
+        <input type="text" id="mpMake" style="width:100%; background:#222; border:1px solid #444; color:#fff; padding:8px; border-radius:4px; font-size:12px;" />
+      </div>
+      <div>
+        <label style="font-size: 11px; color: #888;">Model</label>
+        <input type="text" id="mpModel" style="width:100%; background:#222; border:1px solid #444; color:#fff; padding:8px; border-radius:4px; font-size:12px;" />
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px;">
+      <div>
+        <label style="font-size: 11px; color: #888;">Price</label>
+        <input type="number" id="mpPrice" style="width:100%; background:#222; border:1px solid #444; color:#fff; padding:8px; border-radius:4px; font-size:12px;" />
+      </div>
+      <div>
+        <label style="font-size: 11px; color: #888;">Vehicle Type</label>
+        <input type="text" id="mpVehicleType" style="width:100%; background:#222; border:1px solid #444; color:#fff; padding:8px; border-radius:4px; font-size:12px;" />
+      </div>
+      <div>
+        <label style="font-size: 11px; color: #888;">Year</label>
+        <input type="text" id="mpYear" style="width:100%; background:#222; border:1px solid #444; color:#fff; padding:8px; border-radius:4px; font-size:12px;" />
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px;">
+      <div>
+        <label style="font-size: 11px; color: #888;">Mileage</label>
+        <input type="number" id="mpMileage" style="width:100%; background:#222; border:1px solid #444; color:#fff; padding:8px; border-radius:4px; font-size:12px;" />
+      </div>
+      <div>
+        <label style="font-size: 11px; color: #888;">Body Style</label>
+        <input type="text" id="mpBodyStyle" style="width:100%; background:#222; border:1px solid #444; color:#fff; padding:8px; border-radius:4px; font-size:12px;" />
+      </div>
+      <div>
+        <label style="font-size: 11px; color: #888;">Condition</label>
+        <input type="text" id="mpCondition" style="width:100%; background:#222; border:1px solid #444; color:#fff; padding:8px; border-radius:4px; font-size:12px;" />
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+      <div>
+        <label style="font-size: 11px; color: #888;">Fuel Type</label>
+        <input type="text" id="mpFuelType" style="width:100%; background:#222; border:1px solid #444; color:#fff; padding:8px; border-radius:4px; font-size:12px;" />
+      </div>
+      <div>
+        <label style="font-size: 11px; color: #888;">Transmission</label>
+        <input type="text" id="mpTransmission" style="width:100%; background:#222; border:1px solid #444; color:#fff; padding:8px; border-radius:4px; font-size:12px;" />
+      </div>
+    </div>
+
+    <label style="font-size: 11px; color: #888;">Image URLs for Add Photos</label>
+    <textarea id="mpImageUrls" style="width: 100%; height: 58px; background: #222; border: 1px solid #444; color: #fff; border-radius: 4px; padding: 8px; font-size: 10px; resize: vertical; margin-bottom: 8px;" placeholder="One image URL per line"></textarea>
+    <div id="mpImagePreview" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px;"></div>
+
+    <div id="mpStatus" style="padding: 8px; border-radius: 4px; background: #333; font-size: 12px; margin: 8px 0; min-height: 20px;">Ready</div>
+
+    <div class="button-group">
+      <button class="btn-primary" id="mpOpenCreate" style="background: #2563eb;">🛒 Open Marketplace Create</button>
+      <button class="btn-primary" id="mpAutoFill" style="background: #16a34a;">🤖 Auto-Fill Form</button>
+    </div>
+    <div class="button-group">
+      <button class="btn-secondary" id="mpHumanMode">👤 Human Review Mode</button>
+      <button class="btn-secondary" id="mpTestConnection">🔗 Test Backend</button>
+    </div>
+
+    <div style="margin-top: 12px; padding: 8px; background: #1a2e1a; border: 1px solid #2d5a2d; border-radius: 4px;">
+      <label style="font-size: 11px; color: #8f8;">
+        <input type="checkbox" id="mpAutoPublish" checked /> Auto-click "Publish" (uncheck for human review)
+      </label>
+    </div>
+
+    <p style="font-size: 10px; color: #888; margin-top: 8px;">
+      💡 <b>Tip:</b> "Human Review Mode" fills the form but stops before publishing. You must click Publish manually.
+    </p>
+  </div>
+
+  <!-- TAB: Groups Management -->
+  <div id="groups" class="tab-content">
+    <div style="margin-bottom: 8px;">
+      <label style="font-size: 11px; color: #888;">Managed Groups (Sync from Django):</label>
+      <span class="counter" id="groupCount">0 groups</span>
+    </div>
+
+    <div class="groups-container" id="groupsList"></div>
+
+    <div class="add-group-row">
+      <input
+        type="text"
+        id="newGroupUrl"
+        placeholder="https://www.facebook.com/groups/..."
+      />
+      <button class="btn-secondary" id="addGroup">Add</button>
+    </div>
+
+    <div class="button-group full" style="margin-top: 12px;">
+      <button class="btn-danger" id="clearAllGroups">🗑️ Clear All</button>
+    </div>
+  </div>
+
+  <!-- TAB: Settings -->
+  <div id="settings" class="tab-content">
+    <div style="padding: 8px 0;">
+      <h3 style="font-size: 13px; margin-bottom: 12px;">Automated Loop Settings</h3>
+
+      <div class="settings-row">
+        <label>Wait for page load (ms)</label>
+        <input type="number" id="groupDelay" value="8000" min="3000" step="1000" />
+      </div>
+
+      <div class="settings-row">
+        <label>Auto-Close tab after paste</label>
+        <input type="checkbox" id="autoClose" checked />
+      </div>
+
+      <div class="settings-row">
+        <label>🚀 Auto-Click "Post" button</label>
+        <input type="checkbox" id="autoPost" checked />
+      </div>
+
+      <h3 style="font-size: 13px; margin-top: 16px; margin-bottom: 12px;">Backend URL</h3>
+      <input type="text" id="apiEndpoint" value="http://127.0.0.1:8000" style="width: 100%; background: #333; border: 1px solid #444; color: #fff; padding: 6px; border-radius: 3px; font-size: 11px; margin-bottom: 12px;" />
+      <button class="btn-secondary" id="testConnection" style="width: 100%;">🔗 Test Connection</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

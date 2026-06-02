@@ -1,0 +1,86 @@
+{% extends "admin/change_form.html" %}
+{% load admin_urls %}
+
+{% block extrastyle %}
+  {{ block.super }}
+  <style>
+    .codex-action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 12px;
+      margin-bottom: 12px;
+    }
+    .codex-action-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      padding: 10px 12px;
+      border: 1px solid var(--border-color, #d4d4d8);
+      border-radius: 10px;
+      background: var(--body-bg, #fff);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.03);
+    }
+    .codex-action-group__label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--body-quiet-color, #6b7280);
+      margin-right: 4px;
+    }
+    .codex-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none !important;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .codex-btn--primary {
+      background: #1d4ed8;
+      color: #fff !important;
+    }
+    .codex-btn--warning {
+      background: #f59e0b;
+      color: #111827 !important;
+    }
+    .codex-btn--danger {
+      background: #dc2626;
+      color: #fff !important;
+    }
+    .codex-btn--secondary {
+      background: #e5e7eb;
+      color: #111827 !important;
+      border-color: #d1d5db;
+    }
+    .codex-btn:hover {
+      filter: brightness(0.97);
+    }
+  </style>
+{% endblock %}
+
+{% block object-tools-items %}
+  {{ block.super }}
+  {% if custom_buttons %}
+    {% regroup custom_buttons by group as grouped_buttons %}
+    {% for group in grouped_buttons %}
+      <li style="display:block; width:100%; margin:0; padding:0;">
+        <div class="codex-action-group">
+          <span class="codex-action-group__label">{{ group.grouper }}</span>
+          {% for button in group.list %}
+            <a href="{{ button.url }}" class="codex-btn codex-btn--{{ button.variant }} {{ button.class|default:'historylink' }}"{% if button.confirm %} onclick="return confirm('{{ button.confirm|escapejs }}');"{% endif %}>
+              {{ button.label }}
+            </a>
+          {% endfor %}
+        </div>
+      </li>
+    {% endfor %}
+  {% endif %}
+{% endblock %}

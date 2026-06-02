@@ -1,0 +1,10 @@
+
+# 📁 celery beat config
+CELERY_BEAT_SCHEDULE = {
+    "auto-post-every-hour": {
+        "task": "marketing.tasks.auto_publish",
+        "schedule": 3600,
+    }
+}
+
+

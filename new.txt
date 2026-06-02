@@ -1,0 +1,278 @@
+Based on the project files I inspected, this is a Django + React boutique marketplace with a newly added AI Virtual Try-On VTO
+system.
+
+What The Project Does
+The project has two main parts:
+
+Backend: /E:/audwit/coding dj-react/bootique-marketplace/marketplace/manage.py
+Frontend: /E:/audwit/coding dj-react/bootique-marketplace/my-marketplace/src/App.jsx
+
+It works like an online boutique marketplace where:
+
+- Users can register/login.
+- Users can be customers or sellers.
+- Sellers can create vendor profiles.
+- Sellers can create shops/boutique houses.
+- Sellers can add products like clothes, tops, shirts, sarees, salwar kameez, skirts, etc.
+- Products can have categories, images, prices, stock, variants, SEO data, and contact/social information.
+- Customers can browse marketplace pages and manage their profile.
+- Seller/customer dashboards are separated by role.
+
+The backend uses:
+
+- Django
+- Django REST Framework
+- JWT authentication
+- SQLite currently
+- Media uploads
+- Apps for accounts, shops, products, categories, tags, and VTO
+
+The frontend uses:
+
+- React
+- Vite
+- React Router
+- Axios
+- MUI/lucide/react-icons
+- Dashboard layouts and public pages
+
+VTO Virtual Try-On Feature
+Your VTO feature is implemented in:
+
+/E:/audwit/coding dj-react/bootique-marketplace/marketplace/tryonvto/models.py
+/E:/audwit/coding dj-react/bootique-marketplace/marketplace/tryonvto/views.py
+/E:/audwit/coding dj-react/bootique-marketplace/marketplace/tryonvto/services.py
+/E:/audwit/coding dj-react/bootique-marketplace/my-marketplace/src/services/api.js
+
+The VTO app has three important models:
+
+- Store: represents a boutique/store using the VTO system. It has a domain and API key.
+- Garment: stores clothing items for VTO, linked to a store with an external product ID and garment image.
+- TryOnResult: stores each try-on request, uploaded user photo, generated result image, status, and error log.
+
+The backend exposes:
+
+POST /api/vto/initiate/
+GET  /api/vto/status/<id>/
+
+The current VTO process is:
+
+1. Frontend sends store API key, garment external ID, and user photo.
+2. Backend validates the store API key.
+3. Backend finds the matching garment image.
+4. Backend creates a TryOnResult.
+5. Backend calls Hugging Face yisol/IDM-VTON using gradio_client.
+6. The generated try-on image is saved into media storage.
+7. Frontend displays the result.
+
+You also added two frontend VTO screens:
+
+/E:/audwit/coding dj-react/bootique-marketplace/my-marketplace/src/components/tryonvto/VTODashboard.jsx
+/E:/audwit/coding dj-react/bootique-marketplace/my-marketplace/src/components/tryonvto/VTOTryOnStudio.jsx
+
+VTODashboard is a simple testing/control panel.
+
+VTOTryOnStudio is a richer studio interface with:
+
+- Human image upload
+- Garment preview upload
+- Store key input
+- Garment external ID input
+- Engine selection UI
+- Denoise/seed controls
+- Processing logs
+- Result history
+- Image effects like brightness, contrast, saturation, blur, hue rotation, and filters
+
+One important note: in the current studio, the uploaded garment preview is mostly visual. The actual backend generation still uses
+the garment saved in Django through external_garment_id.
+
+Current Issues / Risks
+There are some things that should be improved before production:
+
+- Hugging Face token is hardcoded in /E:/audwit/coding dj-react/bootique-marketplace/marketplace/marketplace/settings.py. It should
+  be moved to .env and rotated.
+
+- VTO generation runs synchronously inside the API request. It should move to a background worker.
+- VTO endpoint uses public access plus store API key. That needs rate limiting and better key management.
+- The frontend has some broken encoded characters in UI text.
+- VTO status polling exists in the service, but the UI mostly waits for the synchronous response.
+- Product and VTO garment models are separate. They should be connected more tightly.
+- Uploaded garment image in the VTO studio does not directly drive the backend generation yet.
+- There is no payment/order/cart flow visible from the inspected files.
+- No clear production storage setup yet for generated images.
+
+Improvement Plan
+Phase 1: Clean Up And Stabilize
+
+- Move all secrets to .env.
+- Remove hardcoded Hugging Face token.
+- Add .env.example.
+- Fix broken UI text/encoding.
+- Add proper error messages for VTO failures.
+- Add upload validation for image type and size.
+- Add loading/progress state in VTO UI.
+- Add status polling using checkTryOnStatus.
+- Add tests for VTO API create/status flow.
+
+Phase 2: Improve Marketplace Core
+
+- Add cart system.
+- Add order management.
+- Add checkout/payment integration.
+- Add wishlist/favorites.
+- Add product reviews.
+- Add product search/filter by category, price, shop, size, color.
+- Add seller analytics dashboard.
+- Add shop public pages with products, banners, sections, and featured items.
+- Add product variant UI for size/color.
+- Add inventory alerts.
+
+Phase 3: Improve VTO
+
+- Connect Product directly with VTO garment data.
+- Add “Try On” button on product detail pages.
+- Allow sellers to mark which products are VTO-enabled.
+- Support clothing categories: tops, shirts, sarees, salwar kameez, skirts, dresses.
+- Store every generated try-on result per user/session.
+- Add before/after comparison.
+- Add result download/share.
+- Add background job system with Celery or RQ.
+- Add queue status: pending, processing, completed, failed.
+- Add retry button.
+- Add admin monitoring for failed jobs.
+
+Phase 4: AI Influencer Feature
+
+You can build an AI Influencer / AI Model Try-On system on top of the current VTO feature.
+
+The idea:
+
+A seller or admin creates an AI influencer/model persona. That AI influencer can virtually wear boutique products and generate
+promotional images for shops.
+
+Example:
+
+- Boutique uploads saree/product image.
+- Seller selects AI influencer model: “Modern Bangladeshi fashion model”, “Traditional saree model”, “Hijab fashion model”,
+  “Western casual model”, etc.
+
+- System generates or uses the influencer’s base image.
+- VTO applies selected garment onto that AI influencer.
+- Final image can be used for product listing, campaign, social media, or shop banner.
+
+AI Influencer Data Model
+You can add models like:
+
+class AIInfluencer(models.Model):
+    owner = models.ForeignKey(User, on_delete=models.CASCADE)
+    name = models.CharField(max_length=255)
+    gender = models.CharField(max_length=50, blank=True)
+    style = models.CharField(max_length=100, blank=True)
+    body_type = models.CharField(max_length=100, blank=True)
+    skin_tone = models.CharField(max_length=100, blank=True)
+    age_range = models.CharField(max_length=100, blank=True)
+    base_image = models.ImageField(upload_to="ai_influencers/")
+    prompt = models.TextField(blank=True)
+    is_public = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+And:
+
+class AIInfluencerTryOn(models.Model):
+    influencer = models.ForeignKey(AIInfluencer, on_delete=models.CASCADE)
+    product = models.ForeignKey(Product, on_delete=models.CASCADE)
+    garment = models.ForeignKey(Garment, on_delete=models.SET_NULL, null=True, blank=True)
+    result_image = models.ImageField(upload_to="ai_influencer_tryons/", blank=True, null=True)
+    status = models.CharField(max_length=20, default="PENDING")
+    prompt = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+AI Influencer Workflow
+Recommended workflow:
+
+1. Seller creates an AI influencer profile.
+2. Seller chooses model style:
+    - saree model
+    - salwar kameez model
+    - western top model
+    - skirt model
+    - modest fashion model
+    - luxury boutique model
+
+3. AI provider generates a consistent base model image.
+4. Seller selects one or more products.
+5. VTO engine applies garments to the AI influencer.
+6. Seller gets generated campaign images.
+7. Seller can save, download, publish, or attach result to product page.
+
+Possible AI Providers
+You can support multiple providers later:
+
+- Hugging Face for open-source VTO models.
+- Replicate for hosted image/VTO models.
+- Stability AI for image generation.
+- OpenAI image generation for AI influencer/persona concepts and marketing visuals.
+- RunPod or Modal for custom hosted VTO models.
+- Local ComfyUI workflow for advanced generation pipelines.
+
+Best Implementation Direction
+For this project, the best next technical direction is:
+
+1. Keep Hugging Face IDM-VTON for current VTO.
+2. Add background jobs.
+3. Connect products to garments.
+4. Add AI influencer model records.
+5. Add AI influencer creation UI.
+6. Add “Generate Try-On Campaign” flow.
+7. Save generated influencer try-on images into product/shop media.
+8. Later add multiple AI providers through a provider abstraction.
+
+For example:
+
+class AIProvider:
+    def generate_model_image(self, prompt):
+        pass
+
+    def run_virtual_tryon(self, human_image, garment_image):
+        pass
+
+Then providers can be switched:
+
+HuggingFaceProvider
+ReplicateProvider
+OpenAIImageProvider
+RunPodProvider
+
+High-Value New Features
+The most useful new features for this marketplace would be:
+
+- Product page “Try On” button.
+- AI influencer campaign generator.
+- Seller product photoshoot generator.
+- Shop social media post generator.
+- Auto product description generator.
+- Size recommendation.
+- Customer saved try-on gallery.  
+- Seller dashboard for generated VTO assets.
+- Bulk try-on generation for all products in a shop.
+- “Model this collection” feature for boutique owners.
+- Product image enhancement/background remover.
+- Public share link for generated try-on images.
+
+Recommended Roadmap
+Start with this order:
+
+1. Secure secrets and clean settings.
+2. Move VTO to background task processing.
+3. Connect Product and Garment.
+4. Add VTO button to product detail page.
+5. Add customer try-on gallery.
+6. Add AI influencer model database.
+7. Add AI influencer creation UI.
+8. Add influencer try-on generation.
+9. Add seller campaign/gallery dashboard.
+10. Add multi-provider AI architecture.
+
+This would turn the project from a normal boutique marketplace into an AI-powered boutique marketplace, where sellers can sell
+products, customers can try clothes virtually, and boutiques can generate AI influencer/model photoshoots for their garments.

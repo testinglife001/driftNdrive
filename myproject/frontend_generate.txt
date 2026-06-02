@@ -1,0 +1,40 @@
+Now analyze the Django backend APIs and generate a React frontend using Tailwind CSS.
+
+STEP 1 — DISCOVER APIs
+
+- read all urls.py
+- list endpoints with method + request + response
+
+STEP 2 — FRONTEND STRUCTURE
+
+Create:
+- pages/
+- components/
+- services/api.js
+- hooks/
+
+Use:
+- React functional components
+- Tailwind CSS
+- axios
+
+STEP 3 — GENERATE ROUTE-BY-ROUTE
+
+For each endpoint:
+
+1. explain endpoint
+2. create React component
+3. integrate API
+4. add loading/error states
+5. style with Tailwind
+
+IMPORTANT:
+- generate ONE route at a time
+- wait for confirmation before next
+
+STEP 4 — OUTPUT
+
+- explanation
+- component code
+- API code
+- UI (Tailwind)

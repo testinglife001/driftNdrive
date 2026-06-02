@@ -1,0 +1,26 @@
+REVIEW EVIDENCE CHECKLIST
+
+Include screenshots or recording that show:
+
+1) App Settings Basic
+- Website Site URL = https://that-quickly-imitation.ngrok-free.dev/
+
+2) Facebook Login Settings
+- Client OAuth Login ON
+- Web OAuth Login ON
+- Enforce HTTPS ON
+- Strict Mode ON
+- Valid OAuth Redirect URI:
+  https://that-quickly-imitation.ngrok-free.dev/api/marketing/oauth/callback/
+
+3) Login flow
+- Reviewer logs into web app
+- Connect Facebook screen visible
+
+4) Facebook publish
+- Sample post submitted
+- Success response visible
+
+5) Instagram publish
+- Sample IG post submitted
+- Success response visible

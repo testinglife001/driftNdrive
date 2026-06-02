@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoPoster</title>
+  <style>
+    /* ───────── Reset & Base ───────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 440px;
+      min-height: 480px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-size: 13px;
+      color: #1c1e21;
+      background: #ffffff;
+    }
+
+    /* ───────── Header ───────── */
+    .header {
+      background: #1877f2;
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .header-icon { font-size: 22px; }
+    .header-title { font-size: 16px; font-weight: 700; }
+    .header-subtitle { font-size: 11px; opacity: 0.85; margin-top: 2px; }
+
+    /* ───────── Sections ───────── */
+    .section {
+      padding: 12px 16px;
+      border-bottom: 1px solid #e4e6eb;
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: #606770;
+      margin-bottom: 8px;
+      letter-spacing: 0.3px;
+    }
+
+    /* ───────── Inputs ───────── */
+    input[type="text"], input[type="number"] {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #dddfe2;
+      border-radius: 6px;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    input:focus { border-color: #1877f2; }
+
+    /* ───────── Group URL List ───────── */
+    .group-url-list { display: flex; flex-direction: column; gap: 6px; }
+
+    .group-url-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      animation: fadeSlideIn 0.25s ease;
+    }
+    .group-url-item input { flex: 1; }
+
+    .btn-remove {
+      width: 28px;
+      height: 28px;
+      border: none;
+      background: #fa383e;
+      color: #fff;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+      flex-shrink: 0;
+    }
+    .btn-remove:hover { background: #d32f2f; }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn-add-group {
+      background: none;
+      border: 1px dashed #1877f2;
+      color: #1877f2;
+      padding: 7px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 6px;
+      width: 100%;
+      transition: background 0.15s;
+    }
+    .btn-add-group:hover { background: #e7f0ff; }
+
+    /* ───────── Fetch Row ───────── */
+    .fetch-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .fetch-row input { flex: 1; }
+
+    /* ───────── Buttons ───────── */
+    .btn {
+      padding: 9px 16px;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, opacity 0.15s;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary { background: #1877f2; color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: #1565c0; }
+
+    .btn-secondary { background: #e4e6eb; color: #1c1e21; }
+    .btn-secondary:hover:not(:disabled) { background: #d8dadf; }
+
+    .btn-success { background: #31a24c; color: #fff; }
+    .btn-success:hover:not(:disabled) { background: #27863c; }
+
+    .btn-post {
+      width: 100%;
+      padding: 11px;
+      font-size: 14px;
+    }
+
+    /* ───────── Auto Preview Card ───────── */
+    .auto-preview {
+      background: #f0f2f5;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      display: none;
+    }
+    .auto-preview.visible { display: block; }
+    .auto-preview-title { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+    .auto-preview-detail { color: #606770; font-size: 12px; line-height: 1.5; }
+    .auto-preview-images { color: #1877f2; font-size: 12px; margin-top: 4px; }
+
+    /* ───────── Status / Log ───────── */
+    .status-area {
+      background: #f0f2f5;
+      border-radius: 8px;
+      padding: 10px 12px;
+      max-height: 150px;
+      overflow-y: auto;
+      font-size: 12px;
+      line-height: 1.6;
+      color: #606770;
+    }
+    .status-area .log-success { color: #31a24c; }
+    .status-area .log-error   { color: #fa383e; }
+    .status-area .log-warn    { color: #f7b928; }
+    .status-area .log-info    { color: #1877f2; }
+
+    .progress-bar-container {
+      height: 4px;
+      background: #e4e6eb;
+      border-radius: 2px;
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      background: #1877f2;
+      border-radius: 2px;
+      transition: width 0.3s;
+      width: 0%;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ──────────── Header ──────────── -->
+  <div class="header">
+    <span class="header-icon">🚗</span>
+    <div>
+      <div class="header-title">AutoPoster</div>
+      <div class="header-subtitle">Facebook Group Listing Automation</div>
+    </div>
+  </div>
+
+  <!-- ──────────── API Configuration ──────────── -->
+  <div class="section">
+    <div class="section-label">API Configuration</div>
+    <input type="text" id="apiBaseUrl" placeholder="http://localhost:8000" />
+  </div>
+
+  <!-- ──────────── Facebook Group URLs ──────────── -->
+  <div class="section">
+    <div class="section-label">Facebook Group URLs</div>
+    <div class="group-url-list" id="groupUrlList">
+      <!-- Dynamic group URL input rows are inserted here -->
+    </div>
+    <button class="btn-add-group" id="btnAddGroup">+ Add Group URL</button>
+  </div>
+
+  <!-- ──────────── Automobile Fetch ──────────── -->
+  <div class="section">
+    <div class="section-label">Automobile Listing</div>
+    <div class="fetch-row">
+      <input type="number" id="autoIdInput" placeholder="Automobile ID" min="1" />
+      <button class="btn btn-secondary" id="btnFetchAuto">Fetch</button>
+    </div>
+    <div class="auto-preview" id="autoPreview">
+      <div class="auto-preview-title" id="previewTitle"></div>
+      <div class="auto-preview-detail" id="previewDetail"></div>
+      <div class="auto-preview-images" id="previewImages"></div>
+    </div>
+  </div>
+
+  <!-- ──────────── Post Action ──────────── -->
+  <div class="section">
+    <button class="btn btn-primary btn-post" id="btnPostToGroups" disabled>
+      🚀 Post to Groups
+    </button>
+  </div>
+
+  <!-- ──────────── Status / Log ──────────── -->
+  <div class="section" style="border-bottom: none;">
+    <div class="section-label">Status</div>
+    <div class="progress-bar-container">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <div class="status-area" id="statusArea">
+      <div class="log-info">Ready. Add group URLs and fetch an automobile listing to begin.</div>
+    </div>
+  </div>
+
+  <!-- ──────────── Scripts ──────────── -->
+  <script src="popup.js"></script>
+</body>
+</html>

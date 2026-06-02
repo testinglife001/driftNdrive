@@ -1,0 +1,81 @@
+{
+  "name": "Prospect Alert WhatsApp",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "prospect-alert",
+        "responseMode": "lastNode"
+      },
+      "id": "webhook",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [300, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "number": [
+            {
+              "value1": "={{ Number($json.body.confidence || 0) }}",
+              "operation": "largerEqual",
+              "value2": 0.7
+            }
+          ],
+          "string": [
+            {
+              "value1": "={{ $json.body.detected_intent || '' }}",
+              "operation": "equal",
+              "value2": "buy"
+            }
+          ]
+        }
+      },
+      "id": "if",
+      "name": "Filter Buyers",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [550, 300]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "create",
+        "from": "whatsapp:+14155238886",
+        "to": "whatsapp:+8801617063739",
+        "message": "🚗 New Buyer Alert\n\n{{$json.body.raw_text}}\n\nAI Reply:\n{{$json.body.suggested_reply}}\n\nLink:\n{{$json.body.post_url}}"
+      },
+      "id": "twilio",
+      "name": "Send WhatsApp",
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [800, 300]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Filter Buyers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Buyers": {
+      "main": [
+        [
+          {
+            "node": "Send WhatsApp",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  }
+}

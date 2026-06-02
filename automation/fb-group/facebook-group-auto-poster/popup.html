@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Facebook Auto Poster</title>
+
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Facebook Group Auto Poster</h2>
+
+        <div class="form-group">
+
+            <label>Automobile ID</label>
+
+            <input type="text" id="automobileId" placeholder="Enter automobile ID">
+
+            <button id="fetchBtn">Fetch Automobile</button>
+
+        </div>
+
+        <div id="automobilePreview"></div>
+
+        <hr>
+
+        <div id="groupContainer">
+
+            <div class="group-input-row">
+
+                <input
+                    type="text"
+                    class="group-url"
+                    placeholder="Facebook Group URL"
+                >
+            </div>
+
+        </div>
+
+        <button id="addGroupBtn">
+            Add Another Group
+        </button>
+
+        <button id="postBtn">
+            Post To Groups
+        </button>
+
+        <div id="status"></div>
+
+    </div>
+
+    <script src="popup.js"></script>
+
+</body>
+</html>

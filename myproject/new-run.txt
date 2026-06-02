@@ -1,0 +1,247 @@
+✦ Complete Setup Instructions for Marketplace Automation
+
+  Prerequisites
+  - Python 3.10+
+  - Node.js 18+
+  - Chrome browser
+  - PostgreSQL (optional, can use SQLite for dev)
+
+  ---
+
+  1. Backend Setup
+
+  Create Virtual Environment
+   1 cd "E:\audwit\coding dj-react\djreact-driftNdrive\myproject"
+   2
+   3 # Create venv
+   4 python -m venv venv
+   5
+   6 # Activate venv
+   7 # Windows:
+   8 venv\Scripts\activate
+   9 # Mac/Linux:
+  10 source venv/bin/activate
+
+  Install Dependencies
+  1 pip install django djangorestframework celery redis playwright beautifulsoup4 requests pillow opencv-python
+  2
+  3 # Install Playwright browsers
+  4 playwright install chromium
+
+  Environment Variables (.env)
+   1 # Create in project root
+   2 DEBUG=True
+   3 SECRET_KEY=your-secret-key-here
+   4 DATABASE_URL=sqlite:///db.sqlite3
+   5 REDIS_URL=redis://localhost:6379/0
+   6 FB_PROXY=
+   7 FACEBOOK_PAGE_ID=
+   8 FACEBOOK_ACCESS_TOKEN=
+   9 ALLOWED_HOSTS=127.0.0.1,localhost
+  10 CORS_ALLOWED_ORIGINS=http://127.0.0.1:8000,http://localhost:8000
+
+  Run Migrations
+  1 python manage.py makemigrations cars automobile
+  2 python manage.py migrate
+
+  Create Superuser
+  1 python manage.py createsuperuser
+
+  ---
+  2. Celery Setup (Background Tasks)
+
+  Start Redis
+  1 # Windows (download from https://redis.io/download)
+  2 redis-server.exe
+  3
+  4 # Or use Docker:
+  5 docker run -d -p 6379:6379 redis
+
+  Start Celery Worker
+  1 # Terminal 1 - Start Celery
+  2 celery -A backend worker -l info
+  3
+  4 # Or with beat for scheduled tasks:
+  5 celery -A backend worker -l info -B
+
+  ---
+
+  3. Run Django Server
+
+  Terminal 2 - Start Server
+  1 python manage.py runserver 127.0.0.1:8000
+
+  ---
+
+  4. Chrome Extension Setup
+
+  Load Extension in Chrome
+  1. Open chrome://extensions/
+  2. Enable "Developer mode" (top right)
+  3. Click "Load unpacked"
+  4. Select: E:\audwit\coding dj-react\djreact-driftNdrive\myproject\marketplace-bot
+
+  Configure Extension
+  - The extension reads from chrome.storage.local
+  - Backend writes job data via /api/cars/marketplace/extension/ endpoint
+
+  ---
+
+  5. Full Commands to Start Everything
+
+  Create startup script (start_marketplace.sh)
+   1 #!/bin/bash
+   2 # start_marketplace.sh
+   3
+   4 echo "Starting Marketplace Automation..."
+   5
+   6 # Terminal 1: Redis
+   7 echo "Starting Redis..."
+   8 redis-server.exe --daemonize yes
+   9
+  10 # Terminal 2: Celery
+  11 echo "Starting Celery worker..."
+  12 cd "E:\audwit\coding dj-react\djreact-driftNdrive\myproject"
+  13 celery -A backend worker -l info &
+  14
+  15 # Terminal 3: Django
+  16 echo "Starting Django server..."
+  17 python manage.py runserver 127.0.0.1:8000
+
+  Windows batch script (start_marketplace.bat)
+
+   1 @echo off
+   2 echo Starting Marketplace Automation...
+   3
+   4 REM Start Redis (assumes redis-server in PATH)
+   5 start "Redis" redis-server.exe --daemonize yes
+   6
+   7 REM Start Celery
+   8 start "Celery" cmd /k "celery -A backend worker -l info"
+   9
+  10 REM Start Django
+  11 start "Django" cmd /k "python manage.py runserver 127.0.0.1:8000"
+  12
+  13 echo All services started!
+  14 echo.
+  15 echo Django: http://127.0.0.1:8000
+  16 echo Admin:  http://127.0.0.1:8000/admin
+  17 echo API:    http://127.0.0.1:8000/api/cars/
+  18 pause
+
+  ---
+
+  6. Using the Marketplace Automation
+
+  Step 1: Add a Car
+
+   1 # Via Admin: http://127.0.0.1:8000/admin
+   2 # Or via API:
+   3 curl -X POST http://127.0.0.1:8000/api/cars/ \
+   4   -H "Content-Type: application/json" \
+   5   -H "Authorization: Token YOUR_TOKEN" \
+   6   -d '{
+   7     "title": "2019 Toyota Camry",
+   8     "brand": "Toyota",
+   9     "model_name": "Camry",
+  10     "model_year": 2019,
+  11     "price": 25000,
+  12     "location": "Dhaka, Bangladesh",
+  13     "mileage": 45000,
+  14     "fuel_type": "Petrol",
+  15     "transmission": "Automatic"
+  16   }'
+
+  Step 2: Generate Marketplace Content
+
+  1 # Generate AI content (includes marketplace copy)
+  2 curl -X POST http://127.0.0.1:8000/api/cars/1/generate-content/ \
+  3   -H "Authorization: Token YOUR_TOKEN"
+
+  Step 3: Queue for Marketplace
+   1 # Enqueue car for marketplace listing
+   2 curl -X POST http://127.0.0.1:8000/api/cars/marketplace/queue/enqueue/ \
+   3   -H "Content-Type: application/json" \
+   4   -H "Authorization: Token YOUR_TOKEN" \
+   5   -d '{"car_id": 1}'
+   6
+   7 # Response:
+   8 # {
+   9 #   "message": "Car already in queue",
+  10 #   "listing": {...}
+  11 # }
+
+  Step 4: Trigger Extension
+  - Open the Chrome extension popup
+  - Click "Start Listing"
+
+  Check Status
+  1 # List queued listings
+  2 curl http://127.0.0.1:8000/api/cars/marketplace/queue/ \
+  3   -H "Authorization: Token YOUR_TOKEN"
+  4
+  5 # Get statistics
+  6 curl http://127.0.0.1:8000/api/cars/marketplace/stats/ \
+  7   -H "Authorization: Token YOUR_TOKEN"
+
+  ---
+
+  7. Quick Reference Commands
+
+
+  ┌───────────────────┬───────────────────────────────────────────┐
+  │ Action            │ Command                                   │
+  ├───────────────────┼───────────────────────────────────────────┤
+  │ Start server      │ python manage.py runserver 127.0.0.1:8000 │
+  │ Start Celery      │ celery -A backend worker -l info          │
+  │ Start Redis       │ redis-server.exe                          │
+  │ Create migrations │ python manage.py makemigrations           │
+  │ Run migrations    │ python manage.py migrate                  │
+  │ Create superuser  │ python manage.py createsuperuser          │
+  │ Collect static    │ python manage.py collectstatic            │
+  │ Test API          │ curl http://127.0.0.1:8000/api/cars/      │
+  └───────────────────┴───────────────────────────────────────────┘
+
+  ---
+
+  8. Testing the Complete Flow
+
+   1 # 1. Get API token
+   2 curl -X POST http://127.0.0.1:8000/api/auth/login/ \
+   3   -H "Content-Type: application/json" \
+   4   -d '{"username": "admin", "password": "password"}'
+   5
+   6 # 2. Generate content for a car
+   7 curl -X POST http://127.0.0.1:8000/api/cars/1/generate-content/ \
+   8   -H "Authorization: Token YOUR_TOKEN"
+   9
+  10 # 3. Queue for marketplace
+  11 curl -X POST http://127.0.0.1:8000/api/cars/marketplace/queue/enqueue/ \
+  12   -H "Content-Type: application/json" \
+  13   -H "Authorization: Token YOUR_TOKEN" \
+  14   -d '{"car_id": 1}'
+  15
+  16 # 4. Get extension data (this is called by extension)
+  17 curl http://127.0.0.1:8000/api/cars/marketplace/extension/ \
+  18   -H "Authorization: Token YOUR_TOKEN"
+
+  ---
+
+  9. Access URLs
+
+
+  ┌───────────────────┬───────────────────────────────────────────────────────┐
+  │ Service           │ URL                                                   │
+  ├───────────────────┼───────────────────────────────────────────────────────┤
+  │ Django Server     │ http://127.0.0.1:8000                                 │
+  │ Admin Panel       │ http://127.0.0.1:8000/admin                           │
+  │ API Root          │ http://127.0.0.1:8000/api/cars/                       │
+  │ Marketplace Queue │ http://127.0.0.1:8000/api/cars/marketplace/queue/     │
+  │ Extension Data    │ http://127.0.0.1:8000/api/cars/marketplace/extension/ │
+  │ Celery Flower     │ http://127.0.0.1:5555 (if installed)                  │
+  └───────────────────┴───────────────────────────────────────────────────────┘
+
+  ---
+
+  Run the Windows batch script and everything starts automatically!
+  

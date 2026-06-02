@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Automobile Group Poster",
+  "version": "1.0",
+  "description": "Automates automobile listings from Django API to Facebook Groups.",
+  "permissions": [
+    "tabs",
+    "storage",
+    "scripting",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "http://localhost:8000/*",
+    "https://*.facebook.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.facebook.com/groups/*"],
+      "js": ["utils.js", "content.js"]
+    }
+  ]
+}
